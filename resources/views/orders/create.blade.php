@@ -1005,38 +1005,44 @@
                             class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
                     </div>
 
-               <div>
-    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }} <span class="text-rose-500">*</span></label>
-    
-    <select name="status" required class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
-        <!-- Creative Order Statuses -->
-        <template x-if="orderType === 'creative'">
-            <optgroup label="Creative Statuses">
-                @foreach (['Pending', 'Working', 'Re-working', 'Pused', 'Complete', 'Delivery', 'Delay', 'Closed'] as $st)
-                    <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>{{ __($st) }}</option>
-                @endforeach
-            </optgroup>
-        </template>
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }}
+                            <span class="text-rose-500">*</span></label>
 
-        <!-- Ads Campaign Statuses -->
-        <template x-if="orderType === 'ads'">
-            <optgroup label="Ads Statuses">
-                @foreach (['Pending', 'Pused', 'Active', 'Closed'] as $st)
-                    <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>{{ __($st) }}</option>
-                @endforeach
-            </optgroup>
-        </template>
+                        <select name="status" required
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
+                            <!-- Creative Order Statuses -->
+                            <template x-if="orderType === 'creative'">
+                                <optgroup label="Creative Statuses">
+                                    @foreach (['Pending', 'Working', 'Re-working', 'Pused', 'Complete', 'Delivery', 'Delay', 'Closed'] as $st)
+                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>
+                                            {{ __($st) }}</option>
+                                    @endforeach
+                                </optgroup>
+                            </template>
 
-        <!-- Website & Software Statuses -->
-        <template x-if="orderType === 'web_software'">
-            <optgroup label="Software & Web Statuses">
-                @foreach (['New Order', 'Requirements', 'Planning/ SRS', 'UI/UX Design', 'On Hold', 'In Development', 'Dev. Review', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivery Ready', 'Delivered', 'Active', 'Cancel', 'Support'] as $st)
-                    <option value="{{ $st }}" @selected(old('status', $order->status ?? 'New Order') === $st)>{{ __($st) }}</option>
-                @endforeach
-            </optgroup>
-        </template>
-    </select>
-</div>
+                            <!-- Ads Campaign Statuses -->
+                            <template x-if="orderType === 'ads'">
+                                <optgroup label="Ads Statuses">
+                                    @foreach (['Pending', 'Pused', 'Active', 'Closed'] as $st)
+                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>
+                                            {{ __($st) }}</option>
+                                    @endforeach
+                                </optgroup>
+                            </template>
+
+                            <!-- Website & Software Statuses -->
+                            <template x-if="orderType === 'web_software'">
+                                <optgroup label="Software & Web Statuses">
+                                    @foreach (['New Order', 'Requirements', 'Planning/ SRS', 'UI/UX Design', 'On Hold', 'In Development', 'Dev. Review', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivery Ready', 'Delivered', 'Active', 'Cancel', 'Support'] as $st)
+                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'New Order') === $st)>
+                                            {{ __($st) }}</option>
+                                    @endforeach
+                                </optgroup>
+                            </template>
+                        </select>
+                    </div>
 
                     <div>
                         <label
@@ -1106,7 +1112,7 @@
         </form>
     </div>
 
-    <!-- Alpine.js script for live customer WhatsApp searching & calculations -->
+    <!-- Alpine.js script with robust old() values & state binding -->
     <script>
         function orderForm() {
             const allCustomers = @json($customers);
@@ -1123,7 +1129,7 @@
                 orderTitle: @json(old('title', $preselectedQuotation?->title ?? '')),
                 serviceCategory: @json(old('service_category', 'Video Edit')),
 
-                // Customer live search (AJAX across all Customers & Leads)
+                // Customer live search state
                 initialCustomers: allCustomers,
                 searchResults: allCustomers,
                 selectedCustomer: preselected || null,
@@ -1133,8 +1139,8 @@
                 searchTimer: null,
                 searchAbortController: null,
 
-                // Creative amounts
-                creativeTotal: {{ $oldOrderType === 'creative' ? floatval(old('total_amount', 0)) : 0 }},
+                // Creative amounts & installments
+                creativeTotal: {{ floatval(old('total_amount', $oldOrderType === 'creative' ? 0 : 0)) }},
                 creativePayments: @json($oldCreativePayments),
                 addCreativePayment() {
                     this.creativePayments.push({
@@ -1154,11 +1160,8 @@
                 },
 
                 // Ads amounts
-                adsDailyCost: 0,
                 adsTotalDays: {{ is_numeric(old('meta.total_days')) ? floatval(old('meta.total_days')) : 0 }},
-                adsTotalDollar: 0,
-                adsTotalAmount: {{ $oldOrderType === 'ads' ? floatval(old('total_amount', 0)) : 0 }},
-                adsPaidAmount: 0,
+                adsTotalAmount: {{ floatval(old('total_amount', $oldOrderType === 'ads' ? 0 : 0)) }},
                 adsPreviousDollar: {{ floatval(old('meta.previous_dollar', 0)) }},
                 adsRunningDollar: {{ floatval(old('meta.running_dollar', 0)) }},
                 adsTotalDollarCost() {
@@ -1172,8 +1175,8 @@
                     return (budgetDollar - costDollar).toFixed(2);
                 },
 
-                // Soft amounts
-                softTotal: {{ $oldOrderType === 'web_software' ? floatval(old('total_amount', 0)) : 0 }},
+                // Software & Web amounts & installments
+                softTotal: {{ floatval(old('total_amount', $oldOrderType === 'web_software' ? 0 : 0)) }},
                 softPayments: @json($oldSoftPayments),
                 addSoftPayment() {
                     this.softPayments.push({

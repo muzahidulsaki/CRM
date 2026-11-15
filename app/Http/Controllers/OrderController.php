@@ -308,8 +308,6 @@ class OrderController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-
-
         // Auto-convert lead to customer if a lead was selected in the Client selection dropdown
         $this->resolveClientSelection($request);
 
@@ -554,7 +552,6 @@ class OrderController extends Controller
         $receiptTotal = floatval($order->clientPayments()->sum('amount'));
         $hasReceipts = $order->clientPayments()->exists();
         if ($orderType === 'ads') {
-            // Sync paid_amount to existing receipts first; any remaining total gets an auto receipt below
             $paid = $receiptTotal;
         } else {
             $paid = $hasReceipts
