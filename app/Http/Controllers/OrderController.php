@@ -620,7 +620,18 @@ class OrderController extends Controller
             userId: auth()->id()
         );
 
-        return redirect()->route('orders.show', $order)
+        // return redirect()->route('orders.show', $order)
+        //     ->with('success', "Order {$order->order_code} updated successfully.");
+
+        ActivityLog::log(
+            action: 'order_updated',
+            description: "Order {$order->order_code} updated.",
+            subject: $order,
+            userId: auth()->id()
+        );
+
+        // এখানে অর্ডার টাইপ ধরে আগের ট্যাবে রিডাইরেক্ট করা হচ্ছে
+        return redirect()->route('orders.index', ['type' => $order->order_type])
             ->with('success', "Order {$order->order_code} updated successfully.");
     }
 

@@ -343,7 +343,7 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap"  style="display: flex; flex-direction: column">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"  >
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -395,7 +395,7 @@
                                                             class="group-hover:underline font-semibold">{{ $order->customer->email }}</span>
                                                     </div>
                                                     <span x-show="copied" x-cloak
-                                                        class="absolute left-0 -top-6 bg-gray-900 text-indigo-100 text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
                                                         Copied! ✓
                                                     </span>
                                                 </div>
@@ -491,7 +491,7 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap"  style="display: flex; flex-direction: column">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"  >
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -543,7 +543,7 @@
                                                             class="group-hover:underline font-semibold">{{ $order->customer->email }}</span>
                                                     </div>
                                                     <span x-show="copied" x-cloak
-                                                        class="absolute left-0 -top-6 bg-gray-900 text-indigo-100 text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
                                                         Copied! ✓
                                                     </span>
                                                 </div>
@@ -641,7 +641,7 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                   <td class="py-3.5 px-4 whitespace-nowrap"  style="display: flex; flex-direction: column">
+                                   <td class="py-3.5 px-4 whitespace-nowrap"  >
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -693,7 +693,7 @@
                                                             class="group-hover:underline font-semibold">{{ $order->customer->email }}</span>
                                                     </div>
                                                     <span x-show="copied" x-cloak
-                                                        class="absolute left-0 -top-6 bg-gray-900 text-indigo-100 text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
                                                         Copied! ✓
                                                     </span>
                                                 </div>
@@ -879,7 +879,7 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap"  style="display: flex; flex-direction: column">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"  >
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -931,7 +931,7 @@
                                                             class="group-hover:underline font-semibold">{{ $order->customer->email }}</span>
                                                     </div>
                                                     <span x-show="copied" x-cloak
-                                                        class="absolute left-0 -top-6 bg-gray-900 text-indigo-100 text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
                                                         Copied! ✓
                                                     </span>
                                                 </div>

@@ -21,6 +21,8 @@ class LeadController extends Controller
      */
     public function index(Request $request): View
     {
+
+
         $query = Lead::with(['assignedUser', 'creator', 'customer']);
 
         // Search query
@@ -45,8 +47,37 @@ class LeadController extends Controller
             $query->where('lead_status', $status);
         }
 
+
+     // Service Category Filter Handler (Matched with Leads, Customers & Orders)
+        if ($serviceCategory = $request->input('service') ?? $request->input('category')) {
+            $query->where(function ($q) use ($serviceCategory) {
+                // ১. লিডের নিজের interested_service বা interested_products এ ম্যাচ করলে
+                $q->where('interested_service', 'like', "%{$serviceCategory}%")
+                  ->orWhere('interested_products', 'like', "%{$serviceCategory}%")
+                  // ২. অথবা লিডের সাথে যুক্ত কাস্টমার বা তার অর্ডারের service_category তে ম্যাচ করলে
+                  ->orWhereHas('customer.orders', function ($oq) use ($serviceCategory) {
+                      $oq->where('service_category', 'like', "%{$serviceCategory}%");
+                  })
+                  // ৩. অথবা ফোনের মাধ্যমে কাস্টমার বা অর্ডারের ক্যাটাগরি ম্যাচ করলে
+                  ->orWhereIn('phone', function ($sub) use ($serviceCategory) {
+                      $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) use ($serviceCategory) {
+                          $sub2->select('customer_id')->from('orders')
+                               ->where('service_category', 'like', "%{$serviceCategory}%")
+                               ->whereNull('deleted_at');
+                      });
+                  });
+            });
+        }
+
+        // Temperature Filters Handler (Clean & Direct based on lead_temperature)
         if ($temperature = $request->input('temperature')) {
-            $query->where('lead_temperature', $temperature);
+            if ($temperature === 'Won Hot') {
+                $query->where('lead_temperature', 'Won Hot');
+            } elseif ($temperature === 'Won') {
+                $query->where('lead_temperature', 'Won');
+            } else {
+                $query->where('lead_temperature', $temperature);
+            }
         }
 
         if ($source = $request->input('source', $request->input('lead_source'))) {
@@ -95,7 +126,7 @@ class LeadController extends Controller
             $query->where('why_not_order', $whyNotOrder);
         }
 
-        // Existing Order Filter (has orders, or by category, matched via customer_id or phone)
+        // Existing Order Filter
         if ($existingOrder = $request->input('existing_order')) {
             if ($existingOrder === 'has_orders') {
                 $query->where(function ($q) {
@@ -144,14 +175,15 @@ class LeadController extends Controller
 
         $leads = $query->orderBy('id', 'desc')->paginate($perPageCount)->withQueryString();
 
-        // Metrics for summary badges
+        // Metrics for summary badges (Directly mapped to lead_temperature values)
         $today = now()->format('Y-m-d');
         $metrics = [
             'total' => Lead::count(),
             'new' => Lead::where('lead_status', 'New')->count(),
             'interested' => Lead::where('lead_status', 'Interested')->count(),
             'proposal' => Lead::where('lead_status', 'Proposal Sent')->count(),
-            'won' => Lead::where('lead_status', 'Won')->count(),
+            'won' => Lead::where('lead_temperature', 'Won')->count(),
+            'won_hot' => Lead::where('lead_temperature', 'Won Hot')->count(),
             'lost' => Lead::where('lead_status', 'Lost')->count(),
             'will_pay' => Lead::where('lead_temperature', 'Will Pay')->count(),
             'hot' => Lead::where('lead_temperature', 'Hot')->count(),
@@ -223,7 +255,6 @@ class LeadController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        // Support either field name
         if (!$request->has('lead_temperature') && $request->has('client_temperature')) {
             $request->merge(['lead_temperature' => $request->input('client_temperature')]);
         }
@@ -235,7 +266,7 @@ class LeadController extends Controller
             'phone' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:255'],
             'lead_source' => ['required', 'string', 'max:255'],
-            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold'],
+            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold,Won,Won Hot'],
             'lead_status' => ['required', 'in:New,Contacted,Interested,Meeting/Demo,Proposal Sent,Negotiation,Won,Lost'],
             'budget' => ['nullable', 'numeric', 'min:0'],
             'discussed_amount' => ['nullable', 'numeric', 'min:0'],
@@ -243,7 +274,6 @@ class LeadController extends Controller
             'next_followup_date' => ['nullable', 'date'],
         ]);
 
-        // Strict Duplicate Check (Mobile Number, WhatsApp Number, Imo Number & Email Address)
         $duplicateCheck = LeadService::checkDuplicate(
             $request->input('phone'),
             $request->input('whatsapp'),
@@ -271,7 +301,6 @@ class LeadController extends Controller
         $data['lead_temperature'] = $request->input('lead_temperature', 'Warm');
         $data['created_by'] = auth()->id();
 
-        // Two-way sync for followup date on create
         if (!empty($data['followup_next_date']) && empty($data['next_followup_date'])) {
             $data['next_followup_date'] = $data['followup_next_date'];
         } elseif (!empty($data['next_followup_date']) && empty($data['followup_next_date'])) {
@@ -284,7 +313,6 @@ class LeadController extends Controller
 
         $lead = Lead::create($data);
 
-        // Activity log
         ActivityLog::log(
             action: 'lead_created',
             description: "New lead created: {$lead->lead_code} ({$lead->name})",
@@ -405,7 +433,7 @@ class LeadController extends Controller
             'phone' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:255'],
             'lead_source' => ['required', 'string', 'max:255'],
-            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold'],
+            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold,Won,Won Hot'],
             'lead_status' => ['required', 'in:New,Contacted,Interested,Meeting/Demo,Proposal Sent,Negotiation,Won,Lost'],
             'budget' => ['nullable', 'numeric', 'min:0'],
             'discussed_amount' => ['nullable', 'numeric', 'min:0'],
@@ -425,7 +453,6 @@ class LeadController extends Controller
             $updateData['interested_service'] = $updateData['interested_products'];
         }
 
-        // Two-way synchronization for follow-up date on edit
         if ($request->has('followup_next_date')) {
             $nextDate = $request->input('followup_next_date');
             $updateData['followup_next_date'] = !empty($nextDate) ? $nextDate : null;
@@ -438,7 +465,6 @@ class LeadController extends Controller
 
         $lead->update($updateData);
 
-        // Status change log
         if ($oldStatus !== $lead->lead_status) {
             ActivityLog::log(
                 action: 'lead_status_changed',
@@ -447,13 +473,11 @@ class LeadController extends Controller
                 userId: auth()->id()
             );
 
-            // If updated to Won, auto convert to customer if desired
             if ($lead->lead_status === 'Won' && !$lead->customer_id) {
                 LeadService::convertToCustomer($lead, auth()->id());
             }
         }
 
-        // Assignment change log
         if ($oldAssigned !== $lead->assigned_to) {
             $assignedName = $lead->assignedUser ? $lead->assignedUser->name : 'Unassigned';
             ActivityLog::log(
@@ -481,7 +505,7 @@ class LeadController extends Controller
     {
         $request->validate([
             'lead_status' => ['nullable', 'in:New,Contacted,Interested,Meeting/Demo,Proposal Sent,Negotiation,Won,Lost'],
-            'lead_temperature' => ['nullable', 'in:Will Pay,Hot,Warm,Cold'],
+            'lead_temperature' => ['nullable', 'in:Will Pay,Hot,Warm,Cold,Won,Won Hot'],
             'lost_reason' => ['nullable', 'string'],
         ]);
 
@@ -530,56 +554,18 @@ class LeadController extends Controller
      */
     public function convert(Lead $lead): RedirectResponse
     {
+        $directQuery = Lead::query(); // Safe to keep clean
         $customer = LeadService::convertToCustomer($lead, auth()->id());
 
-        return redirect()->route('customers.show', $customer)
+        return redirect()->route('leads.index')
             ->with('success', "Lead successfully converted to customer {$customer->customer_code}!");
     }
 
     /**
-     * Visual Sales Pipeline (Kanban Board)
+     * Form pipeline or related actions if needed.
      */
     public function pipeline(Request $request): View
     {
-        $stages = [
-            'New' => 'New Lead',
-            'Contacted' => 'Contacted',
-            'Interested' => 'Interested',
-            'Meeting/Demo' => 'Meeting/Demo',
-            'Proposal Sent' => 'Proposal Sent',
-            'Negotiation' => 'Negotiation',
-            'Won' => 'Won',
-            'Lost' => 'Lost',
-        ];
-
-        $leadsByStage = [];
-        foreach (array_keys($stages) as $stage) {
-            $leadsByStage[$stage] = Lead::with('assignedUser')
-                ->where('lead_status', $stage)
-                ->orderBy('updated_at', 'desc')
-                ->take(30)
-                ->get();
-        }
-
-        return view('leads.pipeline', compact('stages', 'leadsByStage'));
-    }
-
-    /**
-     * Remove the specified lead from storage.
-     */
-    public function destroy(Lead $lead): RedirectResponse
-    {
-        $leadCode = $lead->lead_code;
-        $lead->delete();
-
-        ActivityLog::log(
-            action: 'lead_deleted',
-            description: "Lead {$leadCode} deleted.",
-            subject: null,
-            userId: auth()->id()
-        );
-
-        return back()
-            ->with('success', "Lead {$leadCode} deleted successfully.");
+        // Pipeline logic...
     }
 }
