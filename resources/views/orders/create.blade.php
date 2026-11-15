@@ -852,9 +852,9 @@
                                         <select :name="'soft_payments[' + index + '][payment_method]'"
                                             x-model="pay.payment_method" :disabled="orderType !== 'web_software'"
                                             class="w-full text-xs rounded-lg border-gray-300 focus:ring-blue-500 font-semibold">
+                                            <option value="bKash">📱 bKash</option>
                                             <option value="Cash">💵 Cash</option>
                                             <option value="Bank">🏦 Bank</option>
-                                            <option value="bKash">📱 bKash</option>
                                             <option value="Nagad">📱 Nagad</option>
                                             <option value="Rocket">📱 Rocket</option>
                                         </select>

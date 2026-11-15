@@ -22,6 +22,10 @@ class OrderController extends Controller
     /**
      * Display a listing of orders with metrics and filters.
      */
+
+    /**
+     * Display a listing of orders with metrics and filters.
+     */
     public function index(Request $request): View
     {
         $query = Order::with(['customer', 'salesPerson', 'projectManager', 'project']);
@@ -74,7 +78,18 @@ class OrderController extends Controller
             }
         }
 
-        $orders = $query->orderBy('id', 'desc')->paginate(15)->withQueryString();
+        // Per Page & Pagination Handler (Matching Leads Module)
+        $perPageInput = $request->input('per_page', 15);
+        if (strtolower((string)$perPageInput) === 'all') {
+            $totalCount = (clone $query)->count();
+            $perPageCount = max(1, $totalCount);
+        } elseif (is_numeric($perPageInput) && intval($perPageInput) > 0) {
+            $perPageCount = min(1000, intval($perPageInput));
+        } else {
+            $perPageCount = 15;
+        }
+
+        $orders = $query->orderBy('id', 'desc')->paginate($perPageCount)->withQueryString();
 
         $activeOrders = Order::where('status', '!=', 'Cancelled')->get();
         $initialDue = floatval($activeOrders->sum('due_amount'));
