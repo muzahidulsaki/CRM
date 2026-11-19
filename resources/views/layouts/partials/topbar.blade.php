@@ -40,7 +40,7 @@
         <div class="relative" x-data="{ openLang: false }" @click.outside="openLang = false">
 
             <button @click="openLang = !openLang" type="button"
-                class="hidden sm:inline-flex  items-center gap-1.5 px-2.5 py-1.5 bg-slate-100/80 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition border border-slate-200/80 focus:outline-none"
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100/80 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition border border-slate-200/80 focus:outline-none"
                 title="{{ __('Language') }}">
                 @if ($currentLocale === 'en')
                     <span class="text-xs font-bold text-slate-500">GB</span>

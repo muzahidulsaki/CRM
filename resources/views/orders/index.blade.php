@@ -593,20 +593,63 @@
                                         </div>
                                     </td>
 
-                                    <!-- 4. Client & Contact Info -->
+                                    <!-- Customer & Click-to-Copy Contact Info Column -->
                                     <td class="py-3.5 px-4 whitespace-nowrap">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
                                                 {{ $order->customer->name ?: $order->customer->company_name }}
                                             </a>
+
                                             @if (!empty($order->customer->whatsapp))
-                                                <div class="text-2xs font-mono text-emerald-700">💬
-                                                    {{ $order->customer->whatsapp }}</div>
+                                                <div x-data="{ copied: false }"
+                                                    class="relative inline-block mt-0.5 block">
+                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group"
+                                                        @click="navigator.clipboard.writeText('{{ $order->customer->whatsapp }}'); copied = true; setTimeout(() => copied = false, 2000)"
+                                                        title="Click to copy WhatsApp">
+                                                        <span>💬</span>
+                                                        <span
+                                                            class="group-hover:underline font-semibold">{{ $order->customer->whatsapp }}</span>
+                                                    </div>
+                                                    <span x-show="copied" x-cloak
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        Copied! ✓
+                                                    </span>
+                                                </div>
                                             @endif
+
                                             @if (!empty($order->customer->phone))
-                                                <div class="text-2xs font-mono text-gray-700">📞
-                                                    {{ $order->customer->phone }}</div>
+                                                <div x-data="{ copied: false }"
+                                                    class="relative inline-block mt-0.5 block">
+                                                    <div class="text-2xs font-mono text-gray-700 flex items-center gap-1 cursor-pointer group"
+                                                        @click="navigator.clipboard.writeText('{{ $order->customer->phone }}'); copied = true; setTimeout(() => copied = false, 2000)"
+                                                        title="Click to copy Phone">
+                                                        <span>📞</span>
+                                                        <span
+                                                            class="group-hover:underline font-semibold">{{ $order->customer->phone }}</span>
+                                                    </div>
+                                                    <span x-show="copied" x-cloak
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        Copied! ✓
+                                                    </span>
+                                                </div>
+                                            @endif
+
+                                            @if (!empty($order->customer->email))
+                                                <div x-data="{ copied: false }"
+                                                    class="relative inline-block mt-0.5 block">
+                                                    <div class="text-2xs font-mono text-indigo-600 flex items-center gap-1 cursor-pointer group"
+                                                        @click="navigator.clipboard.writeText('{{ $order->customer->email }}'); copied = true; setTimeout(() => copied = false, 2000)"
+                                                        title="Click to copy Email">
+                                                        <span>✉️</span>
+                                                        <span
+                                                            class="group-hover:underline font-semibold">{{ $order->customer->email }}</span>
+                                                    </div>
+                                                    <span x-show="copied" x-cloak
+                                                        class="absolute left-0 -top-6 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded shadow-md font-sans">
+                                                        Copied! ✓
+                                                    </span>
+                                                </div>
                                             @endif
                                         @else
                                             <span class="text-gray-400">-</span>
@@ -670,13 +713,13 @@
                                     <!-- 14. Developer Assign -->
                                     <td
                                         class="py-3 px-3 whitespace-nowrap font-semibold text-indigo-900 bg-indigo-50/10">
-                                         {{ $developerName }}
+                                        {{ $developerName }}
                                     </td>
 
                                     <!-- 15. Customization Assign -->
                                     <td
                                         class="py-3 px-3 whitespace-nowrap font-semibold text-purple-900 bg-purple-50/10">
-                                         {{ $customizationName }}
+                                        {{ $customizationName }}
                                     </td>
 
                                     <!-- 16. Renew Status -->

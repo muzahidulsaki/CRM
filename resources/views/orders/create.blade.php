@@ -1035,7 +1035,7 @@
                             <!-- Website & Software Statuses -->
                             <template x-if="orderType === 'web_software'">
                                 <optgroup label="Software & Web Statuses">
-                                    @foreach (['New Order', 'Requirements', 'Planning/ SRS', 'UI/UX Design', 'On Hold', 'In Development', 'Dev. Review', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivery Ready', 'Delivered', 'Active', 'Cancel', 'Support'] as $st)
+                                    @foreach (['New Order', 'Planning/ SRS', 'On Hold', 'In Development', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivered', 'Active','Deactivated ', 'Cancel', 'Support'] as $st)
                                         <option value="{{ $st }}" @selected(old('status', $order->status ?? 'New Order') === $st)>
                                             {{ __($st) }}</option>
                                     @endforeach

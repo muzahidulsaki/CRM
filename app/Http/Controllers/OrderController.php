@@ -323,6 +323,9 @@ class OrderController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+
+    dd($request->all());
+    
         // Auto-convert lead to customer if a lead was selected in the Client selection dropdown
         $this->resolveClientSelection($request);
 

@@ -149,563 +149,552 @@
                         </label>
                         <select name="lead_temperature" required
                             class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-
                             <option value="Will Pay" {{ old('lead_temperature') === 'Will Pay' ? 'selected' : '' }}>
                                 💰 Will Pay
                             </option>
-
                             <option value="Warm" {{ old('lead_temperature', 'Warm') === 'Warm' ? 'selected' : '' }}>
                                 🔥 Warm
                             </option>
-
                             <option value="Hot" {{ old('lead_temperature') === 'Hot' ? 'selected' : '' }}>
                                 ⚡ Hot
                             </option>
-
                             <option value="Cold" {{ old('lead_temperature') === 'Cold' ? 'selected' : '' }}>
                                 ❄️ Cold
                             </option>
-
                             <option value="Won" {{ old('lead_temperature') === 'Won' ? 'selected' : '' }}>
                                 🏆 Won
                             </option>
-
                             <option value="Won Hot" {{ old('lead_temperature') === 'Won Hot' ? 'selected' : '' }}>
                                 🌟 Won Hot
                             </option>
                         </select>
-
                         @error('lead_temperature')
                             <span class="text-rose-600 text-xs">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    <!-- Client Name, Business Name & Pipeline Status -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Name (Person)') }}</label>
-                            <input type="text" name="name" value="{{ old('name') }}"
-                                placeholder="e.g. Bashir Ahmed (Optional)"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                            @error('name')
-                                <span class="text-rose-600 text-xs">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Business Name (Company)') }}</label>
-                            <input type="text" name="company_name" value="{{ old('company_name') }}"
-                                placeholder="e.g. Moonway Tour & Travels"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Pipeline Status') }}
-                                <span class="text-rose-500">*</span></label>
-                            <select name="lead_status" required
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 font-semibold">
-                                @foreach (['New', 'Contacted', 'Interested', 'Meeting/Demo', 'Proposal Sent', 'Negotiation', 'Won', 'Lost'] as $st)
-                                    <option value="{{ $st }}"
-                                        {{ old('lead_status', 'New') === $st ? 'selected' : '' }}>{{ $st }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('lead_status')
-                                <span class="text-rose-600 text-xs">{{ $message }}</span>
-                            @enderror
-                        </div>
+                    <!-- Client Name -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Name (Person)') }}</label>
+                        <input type="text" name="name" value="{{ old('name') }}"
+                            placeholder="e.g. Bashir Ahmed"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        @error('name')
+                            <span class="text-rose-600 text-xs">{{ $message }}</span>
+                        @enderror
                     </div>
-                </div>
 
-                <!-- Section 2: Contact Channels & Live Status -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
-                        <span
-                            class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">2</span>
-                        {{ __('Contact Numbers & Messaging Channels') }}
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <!-- WhatsApp -->
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
-                                🟢 {{ __('WhatsApp Number') }}
-                            </label>
-                            <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}"
-                                placeholder="966 56 858 3441 / 017..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('whatsapp') border-rose-500 @enderror">
-                            @error('whatsapp')
-                                <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
-                                    <span>⚠️</span> {{ $message }}
-                                </p>
-                            @enderror
-                            <p id="whatsapp-dup-msg"
-                                class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
-                        </div>
-
-                        <!-- WhatsApp Status -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('WhatsApp Status') }}</label>
-                            <select name="whatsapp_status"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Select Status') }}</option>
-                                @foreach ($whatsappStatuses as $st)
-                                    <option value="{{ $st }}"
-                                        {{ old('whatsapp_status') === $st ? 'selected' : '' }}>{{ $st }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Imo Number -->
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
-                                🟣 {{ __('Imo Number') }}
-                            </label>
-                            <input type="text" id="imo_number" name="imo_number" value="{{ old('imo_number') }}"
-                                placeholder="Imo contact number"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('imo_number') border-rose-500 @enderror">
-                            @error('imo_number')
-                                <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
-                                    <span>⚠️</span> {{ $message }}
-                                </p>
-                            @enderror
-                            <p id="imo-dup-msg"
-                                class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
-                        </div>
-
-                        <!-- Mobile / Primary Phone -->
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
-                                📞 {{ __('Mobile (Phone)') }} <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
-                                required placeholder="Primary call number"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('phone') border-rose-500 @enderror">
-                            @error('phone')
-                                <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
-                                    <span>⚠️</span> {{ $message }}
-                                </p>
-                            @enderror
-                            <p id="phone-dup-msg"
-                                class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
-                        </div>
-
-                        <!-- Email Address -->
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
-                                ✉️ {{ __('Email Address') }}
-                            </label>
-                            <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                placeholder="client@example.com"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('email') border-rose-500 @enderror">
-                            @error('email')
-                                <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
-                                    <span>⚠️</span> {{ $message }}
-                                </p>
-                            @enderror
-                            <p id="email-dup-msg"
-                                class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
-                        </div>
-
-                        <!-- Email Status -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Email Status') }}</label>
-                            <select name="email_status"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Select Status') }}</option>
-                                @foreach ($emailStatuses as $st)
-                                    <option value="{{ $st }}"
-                                        {{ old('email_status') === $st ? 'selected' : '' }}>{{ $st }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Messenger Link -->
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
-                                💬 {{ __('Messenger Link') }}
-                            </label>
-                            <input type="text" name="messenger_link" value="{{ old('messenger_link') }}"
-                                placeholder="m.me/pagename"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <!-- Messenger Status -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Messenger Status') }}</label>
-                            <select name="messenger_status"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Select Status') }}</option>
-                                @foreach ($messengerStatuses as $st)
-                                    <option value="{{ $st }}"
-                                        {{ old('messenger_status') === $st ? 'selected' : '' }}>{{ $st }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                    <!-- Business Name -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Business Name (Company)') }}</label>
+                        <input type="text" name="company_name" value="{{ old('company_name') }}"
+                            placeholder="e.g. Moonway Tour & Travels"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                     </div>
-                </div>
 
-                <!-- Section 3: Web & Social Media Links -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
-                        <span
-                            class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">3</span>
-                        {{ __('Website & Social Media Links') }}
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🌐
-                                {{ __('Website / Domain') }}</label>
-                            <input type="text" name="website" value="{{ old('website') }}"
-                                placeholder="https://example.com"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📘
-                                {{ __('FB Page') }}</label>
-                            <input type="text" name="facebook" value="{{ old('facebook') }}"
-                                placeholder="https://facebook.com/..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📸
-                                {{ __('Instagram') }}</label>
-                            <input type="text" name="instagram" value="{{ old('instagram') }}"
-                                placeholder="https://instagram.com/..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🔴
-                                {{ __('YouTube') }}</label>
-                            <input type="text" name="youtube" value="{{ old('youtube') }}"
-                                placeholder="https://youtube.com/@..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🎵
-                                {{ __('TikTok') }}</label>
-                            <input type="text" name="tiktok" value="{{ old('tiktok') }}"
-                                placeholder="https://tiktok.com/@..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🐦
-                                {{ __('Twitter / X') }}</label>
-                            <input type="text" name="twitter" value="{{ old('twitter') }}"
-                                placeholder="https://x.com/..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">👻
-                                {{ __('Snapchat') }}</label>
-                            <input type="text" name="snapchat" value="{{ old('snapchat') }}"
-                                placeholder="Snapchat link or username"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">💼
-                                {{ __('LinkedIn') }}</label>
-                            <input type="text" name="linkedin" value="{{ old('linkedin') }}"
-                                placeholder="https://linkedin.com/in/..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🔗
-                                {{ __('Others Link') }}</label>
-                            <input type="text" name="other_socials" value="{{ old('other_socials') }}"
-                                placeholder="Google Drive, Portfolio, etc."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 4: Geographical Location & Maps -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
-                        <span
-                            class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">4</span>
-                        {{ __('Location & Geographical Intelligence') }}
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📍
-                                {{ __('Current Country') }}</label>
-                            <input list="countries_list" name="current_country"
-                                value="{{ old('current_country') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
-                                placeholder="e.g. Saudi Arab">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🏢
-                                {{ __('Business Country') }}</label>
-                            <input list="countries_list" name="business_country"
-                                value="{{ old('business_country') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
-                                placeholder="e.g. Saudi Arab">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🗺️
-                                {{ __('Google Maps Link') }}</label>
-                            <input type="text" name="google_maps_link" value="{{ old('google_maps_link') }}"
-                                placeholder="https://maps.app.goo.gl/..."
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <datalist id="countries_list">
-                            @foreach ($countries as $cnt)
-                                <option value="{{ $cnt }}"></option>
+                    <!-- Pipeline Status -->
+                    <div class="sm:col-span-2 lg:col-span-2">
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Pipeline Status') }}
+                            <span class="text-rose-500">*</span></label>
+                        <select name="lead_status" required
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 font-semibold">
+                            @foreach (['New', 'Contacted', 'Interested', 'Meeting/Demo', 'Proposal Sent', 'Negotiation', 'Won', 'Lost'] as $st)
+                                <option value="{{ $st }}"
+                                    {{ old('lead_status', 'New') === $st ? 'selected' : '' }}>{{ $st }}
+                                </option>
                             @endforeach
-                        </datalist>
+                        </select>
+                        @error('lead_status')
+                            <span class="text-rose-600 text-xs">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Contact Channels & Live Status -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">2</span>
+                    {{ __('Contact Numbers & Messaging Channels') }}
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- WhatsApp -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                            🟢 {{ __('WhatsApp Number') }}
+                        </label>
+                        <input type="text" id="whatsapp" name="whatsapp" value="{{ old('whatsapp') }}"
+                            placeholder="966 56 858 3441 / 017..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('whatsapp') border-rose-500 @enderror">
+                        @error('whatsapp')
+                            <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
+                                <span>⚠️</span> {{ $message }}
+                            </p>
+                        @enderror
+                        <p id="whatsapp-dup-msg"
+                            class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
+                    </div>
+
+                    <!-- WhatsApp Status -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('WhatsApp Status') }}</label>
+                        <select name="whatsapp_status"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select Status') }}</option>
+                            @foreach ($whatsappStatuses as $st)
+                                <option value="{{ $st }}"
+                                    {{ old('whatsapp_status') === $st ? 'selected' : '' }}>{{ $st }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Imo Number -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                            🟣 {{ __('Imo Number') }}
+                        </label>
+                        <input type="text" id="imo_number" name="imo_number" value="{{ old('imo_number') }}"
+                            placeholder="Imo contact number"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('imo_number') border-rose-500 @enderror">
+                        @error('imo_number')
+                            <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
+                                <span>⚠️</span> {{ $message }}
+                            </p>
+                        @enderror
+                        <p id="imo-dup-msg"
+                            class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
+                    </div>
+
+                    <!-- Mobile / Primary Phone -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                            📞 {{ __('Mobile (Phone)') }} <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="phone" name="phone" value="{{ old('phone') }}" required
+                            placeholder="Primary call number"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('phone') border-rose-500 @enderror">
+                        @error('phone')
+                            <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
+                                <span>⚠️</span> {{ $message }}
+                            </p>
+                        @enderror
+                        <p id="phone-dup-msg"
+                            class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                            ✉️ {{ __('Email Address') }}
+                        </label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}"
+                            placeholder="client@example.com"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 @error('email') border-rose-500 @enderror">
+                        @error('email')
+                            <p class="text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1">
+                                <span>⚠️</span> {{ $message }}
+                            </p>
+                        @enderror
+                        <p id="email-dup-msg"
+                            class="hidden text-rose-600 text-xs font-semibold mt-1 flex items-center gap-1"></p>
+                    </div>
+
+                    <!-- Email Status -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Email Status') }}</label>
+                        <select name="email_status"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select Status') }}</option>
+                            @foreach ($emailStatuses as $st)
+                                <option value="{{ $st }}"
+                                    {{ old('email_status') === $st ? 'selected' : '' }}>{{ $st }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Messenger Link -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                            💬 {{ __('Messenger Link') }}
+                        </label>
+                        <input type="text" name="messenger_link" value="{{ old('messenger_link') }}"
+                            placeholder="m.me/pagename"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Messenger Status -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Messenger Status') }}</label>
+                        <select name="messenger_status"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select Status') }}</option>
+                            @foreach ($messengerStatuses as $st)
+                                <option value="{{ $st }}"
+                                    {{ old('messenger_status') === $st ? 'selected' : '' }}>{{ $st }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Web & Social Media Links -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">3</span>
+                    {{ __('Website & Social Media Links') }}
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🌐
+                            {{ __('Website / Domain') }}</label>
+                        <input type="text" name="website" value="{{ old('website') }}"
+                            placeholder="https://example.com"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📘
+                            {{ __('FB Page') }}</label>
+                        <input type="text" name="facebook" value="{{ old('facebook') }}"
+                            placeholder="https://facebook.com/..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📸
+                            {{ __('Instagram') }}</label>
+                        <input type="text" name="instagram" value="{{ old('instagram') }}"
+                            placeholder="https://instagram.com/..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🔴
+                            {{ __('YouTube') }}</label>
+                        <input type="text" name="youtube" value="{{ old('youtube') }}"
+                            placeholder="https://youtube.com/@..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🎵
+                            {{ __('TikTok') }}</label>
+                        <input type="text" name="tiktok" value="{{ old('tiktok') }}"
+                            placeholder="https://tiktok.com/@..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🐦
+                            {{ __('Twitter / X') }}</label>
+                        <input type="text" name="twitter" value="{{ old('twitter') }}"
+                            placeholder="https://x.com/..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">👻
+                            {{ __('Snapchat') }}</label>
+                        <input type="text" name="snapchat" value="{{ old('snapchat') }}"
+                            placeholder="Snapchat link or username"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">💼
+                            {{ __('LinkedIn') }}</label>
+                        <input type="text" name="linkedin" value="{{ old('linkedin') }}"
+                            placeholder="https://linkedin.com/in/..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🔗
+                            {{ __('Others Link') }}</label>
+                        <input type="text" name="other_socials" value="{{ old('other_socials') }}"
+                            placeholder="Google Drive, Portfolio, etc."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Geographical Location & Maps -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">4</span>
+                    {{ __('Location & Geographical Intelligence') }}
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📍
+                            {{ __('Current Country') }}</label>
+                        <input list="countries_list" name="current_country" value="{{ old('current_country') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+                            placeholder="e.g. Saudi Arab">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🏢
+                            {{ __('Business Country') }}</label>
+                        <input list="countries_list" name="business_country" value="{{ old('business_country') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+                            placeholder="e.g. Saudi Arab">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🗺️
+                            {{ __('Google Maps Link') }}</label>
+                        <input type="text" name="google_maps_link" value="{{ old('google_maps_link') }}"
+                            placeholder="https://maps.app.goo.gl/..."
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <datalist id="countries_list">
+                        @foreach ($countries as $cnt)
+                            <option value="{{ $cnt }}"></option>
+                        @endforeach
+                    </datalist>
+                </div>
+
+                <div>
+                    <label
+                        class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Full Physical Address') }}</label>
+                    <textarea name="address" rows="2" placeholder="Street, Suite, District, Postal Code..."
+                        class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">{{ old('address') }}</textarea>
+                </div>
+            </div>
+
+            <!-- Section 5: Follow-up & Meeting Operations -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">5</span>
+                    {{ __('Follow-up & Meeting Operations') }}
+                </h3>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📝
+                        {{ __('Follow-up Comment / Note') }}</label>
+                    <textarea name="followup_comment" rows="2"
+                        placeholder="{{ __('Client feedback, objections, discussion recap...') }}"
+                        class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">{{ old('followup_comment') }}</textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Follow-up 1st Date') }}</label>
+                        <input type="date" name="followup_first_date" value="{{ old('followup_first_date') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                     </div>
 
                     <div>
                         <label
-                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Full Physical Address') }}</label>
-                        <textarea name="address" rows="2" placeholder="Street, Suite, District, Postal Code..."
-                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">{{ old('address') }}</textarea>
-                    </div>
-                </div>
-
-                <!-- Section 5: Follow-up & Meeting Operations -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
-                        <span
-                            class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">5</span>
-                        {{ __('Follow-up & Meeting Operations') }}
-                    </h3>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📝
-                            {{ __('Follow-up Comment / Note') }}</label>
-                        <textarea name="followup_comment" rows="2"
-                            placeholder="{{ __('Client feedback, objections, discussion recap...') }}"
-                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">{{ old('followup_comment') }}</textarea>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Follow-up 1st Date') }}</label>
-                            <input type="date" name="followup_first_date"
-                                value="{{ old('followup_first_date') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Follow-up Last Date') }}</label>
-                            <input type="date" name="followup_last_date" value="{{ old('followup_last_date') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Follow-up Next Date') }}</label>
-                            <input type="date" name="followup_next_date" value="{{ old('followup_next_date') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">💻
-                                {{ __('Meeting Platform') }}</label>
-                            <select name="meeting_platform"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Select Meeting Platform') }}</option>
-                                @foreach ($meetingPlatforms as $mp)
-                                    <option value="{{ $mp }}"
-                                        {{ old('meeting_platform') === $mp ? 'selected' : '' }}>{{ $mp }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">⏰
-                                {{ __('Next Meeting Date & Time') }}</label>
-                            <input type="datetime-local" name="next_meeting_datetime"
-                                value="{{ old('next_meeting_datetime') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 6: SRS, Product Interest & Sales Pipeline -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
-                        <span
-                            class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">6</span>
-                        {{ __('SRS, Product Interest & Sales Pipeline') }}
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <!-- SRS Status -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('SRS Status') }}</label>
-                            <select name="srs_status"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Select SRS Status') }}</option>
-                                @foreach ($srsStatuses as $st)
-                                    <option value="{{ $st }}"
-                                        {{ old('srs_status') === $st ? 'selected' : '' }}>{{ $st }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- SRS Number -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('SRS Number') }}</label>
-                            <input type="text" name="srs_number" value="{{ old('srs_number') }}"
-                                placeholder="SRS-2026-001"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <!-- Interested Product -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Interested Product / Service') }}</label>
-                            <input type="text" name="interested_products"
-                                value="{{ old('interested_products') }}"
-                                placeholder="{{ __('Type interested product or service...') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <!-- Potential Order -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Potential Order') }}</label>
-                            <input type="text" name="potential_order" value="{{ old('potential_order') }}"
-                                placeholder="{{ __('e.g. ERP software, 3 promo videos') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <!-- Why Not Order -->
-                        <div class="sm:col-span-2">
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1 text-rose-700">{{ __('Why Not Order (Reason if Lost or Delayed)') }}</label>
-                            <select name="why_not_order"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Select Reason (or leave blank if ongoing)') }}</option>
-                                @foreach ($whyNotOrderOptions as $reason)
-                                    <option value="{{ $reason }}"
-                                        {{ old('why_not_order') === $reason ? 'selected' : '' }}>{{ $reason }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Retentions Marketing -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Retentions Marketing') }}</label>
-                            <input type="text" name="retentions_marketing"
-                                value="{{ old('retentions_marketing') }}"
-                                placeholder="{{ __('e.g. Call after Eid offer') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <!-- Repeat Marketing -->
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Repeat Marketing') }}</label>
-                            <input type="text" name="repeat_marketing" value="{{ old('repeat_marketing') }}"
-                                placeholder="{{ __('e.g. Next month website redesign pitch') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 7: Assignment & Financial Estimation -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
-                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
-                        <span
-                            class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">7</span>
-                        {{ __('Staff Assignment & Budget Estimation') }}
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Assigned Sales / Account Manager') }}</label>
-                            <select name="assigned_to"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                                <option value="">{{ __('Unassigned') }}</option>
-                                @foreach ($users as $user)
-                                    <option value="{{ $user->id }}"
-                                        {{ old('assigned_to', auth()->id()) == $user->id ? 'selected' : '' }}>
-                                        {{ $user->name }} ({{ $user->role->name ?? 'Staff' }})
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Budget') }}
-                                ({{ __('BDT') }})</label>
-                            <input type="number" step="0.01" name="budget" value="{{ old('budget') }}"
-                                placeholder="e.g. 50000"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Discussed Amount') }}
-                                ({{ __('BDT') }})</label>
-                            <input type="number" step="0.01" name="discussed_amount"
-                                value="{{ old('discussed_amount') }}" placeholder="e.g. 45000"
-                                class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-                        </div>
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Follow-up Last Date') }}</label>
+                        <input type="date" name="followup_last_date" value="{{ old('followup_last_date') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                     </div>
 
                     <div>
                         <label
-                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Internal Notes') }}</label>
-                        <textarea name="notes" rows="2" placeholder="{{ __('Internal staff notes...') }}"
-                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">{{ old('notes') }}</textarea>
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Follow-up Next Date') }}</label>
+                        <input type="date" name="followup_next_date" value="{{ old('followup_next_date') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                     </div>
                 </div>
 
-                <!-- Submit Button -->
-                <div class="flex items-center justify-end gap-3 pt-4">
-                    <a href="{{ route('leads.index') }}"
-                        class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg text-sm transition">
-                        {{ __('Cancel') }}
-                    </a>
-                    <button type="submit" id="submit-lead-btn"
-                        class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg text-sm shadow-sm transition flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M5 13l4 4L19 7" />
-                        </svg>
-                        <span>{{ __('Save Lead Entry') }}</span>
-                    </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">💻
+                            {{ __('Meeting Platform') }}</label>
+                        <select name="meeting_platform"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select Meeting Platform') }}</option>
+                            @foreach ($meetingPlatforms as $mp)
+                                <option value="{{ $mp }}"
+                                    {{ old('meeting_platform') === $mp ? 'selected' : '' }}>{{ $mp }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">⏰
+                            {{ __('Next Meeting Date & Time') }}</label>
+                        <input type="datetime-local" name="next_meeting_datetime"
+                            value="{{ old('next_meeting_datetime') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
                 </div>
+            </div>
+
+            <!-- Section 6: SRS, Product Interest & Sales Pipeline -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">6</span>
+                    {{ __('SRS, Product Interest & Sales Pipeline') }}
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- SRS Status -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('SRS Status') }}</label>
+                        <select name="srs_status"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select SRS Status') }}</option>
+                            @foreach ($srsStatuses as $st)
+                                <option value="{{ $st }}"
+                                    {{ old('srs_status') === $st ? 'selected' : '' }}>{{ $st }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- SRS Number -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('SRS Number') }}</label>
+                        <input type="text" name="srs_number" value="{{ old('srs_number') }}"
+                            placeholder="SRS-2026-001"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Interested Product -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Interested Product / Service') }}</label>
+                        <input type="text" name="interested_products" value="{{ old('interested_products') }}"
+                            placeholder="{{ __('Type interested product or service...') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Potential Order -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Potential Order') }}</label>
+                        <input type="text" name="potential_order" value="{{ old('potential_order') }}"
+                            placeholder="{{ __('e.g. ERP software, 3 promo videos') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Why Not Order -->
+                    <div class="sm:col-span-2">
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1 text-rose-700">{{ __('Why Not Order (Reason if Lost or Delayed)') }}</label>
+                        <select name="why_not_order"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select Reason (or leave blank if ongoing)') }}</option>
+                            @foreach ($whyNotOrderOptions as $reason)
+                                <option value="{{ $reason }}"
+                                    {{ old('why_not_order') === $reason ? 'selected' : '' }}>{{ $reason }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Retentions Marketing -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Retentions Marketing') }}</label>
+                        <input type="text" name="retentions_marketing" value="{{ old('retentions_marketing') }}"
+                            placeholder="{{ __('e.g. Call after Eid offer') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- Repeat Marketing -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Repeat Marketing') }}</label>
+                        <input type="text" name="repeat_marketing" value="{{ old('repeat_marketing') }}"
+                            placeholder="{{ __('e.g. Next month website redesign pitch') }}"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Assignment & Financial Estimation -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+                <h3 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">7</span>
+                    {{ __('Staff Assignment & Budget Estimation') }}
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Assigned Sales / Account Manager') }}</label>
+                        <select name="assigned_to"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Unassigned') }}</option>
+                            @foreach ($users as $user)
+                                <option value="{{ $user->id }}"
+                                    {{ old('assigned_to', auth()->id()) == $user->id ? 'selected' : '' }}>
+                                    {{ $user->name }} ({{ $user->role->name ?? 'Staff' }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Budget') }}
+                            ({{ __('BDT') }})</label>
+                        <input type="number" step="0.01" name="budget" value="{{ old('budget') }}"
+                            placeholder="e.g. 50000"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Discussed Amount') }}
+                            ({{ __('BDT') }})</label>
+                        <input type="number" step="0.01" name="discussed_amount"
+                            value="{{ old('discussed_amount') }}" placeholder="e.g. 45000"
+                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Internal Notes') }}</label>
+                    <textarea name="notes" rows="2" placeholder="{{ __('Internal staff notes...') }}"
+                        class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">{{ old('notes') }}</textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex items-center justify-end gap-3 pt-4">
+                <a href="{{ route('leads.index') }}"
+                    class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg text-sm transition">
+                    {{ __('Cancel') }}
+                </a>
+                <button type="submit" id="submit-lead-btn"
+                    class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg text-sm shadow-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{{ __('Save Lead Entry') }}</span>
+                </button>
+            </div>
+
         </form>
     </div>
 
@@ -851,7 +840,7 @@
                         e.preventDefault();
                         alert(
                             'Cannot save: Duplicate contact details detected! Please check the red-highlighted fields.'
-                            );
+                        );
                         window.scrollTo({
                             top: 0,
                             behavior: 'smooth'
