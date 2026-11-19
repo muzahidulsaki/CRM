@@ -161,11 +161,11 @@
                             <option value="Cold" {{ old('lead_temperature') === 'Cold' ? 'selected' : '' }}>
                                 ❄️ Cold
                             </option>
-                            <option value="Won" {{ old('lead_temperature') === 'Won' ? 'selected' : '' }}>
-                                🏆 Won
+                            <option value="Win" {{ old('lead_temperature') === 'Win' ? 'selected' : '' }}>
+                                🏆 Win
                             </option>
-                            <option value="Won Hot" {{ old('lead_temperature') === 'Won Hot' ? 'selected' : '' }}>
-                                🌟 Won Hot
+                            <option value="Win Hot" {{ old('lead_temperature') === 'Win Hot' ? 'selected' : '' }}>
+                                🌟 Win Hot
                             </option>
                         </select>
                         @error('lead_temperature')

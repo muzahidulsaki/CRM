@@ -75,94 +75,102 @@
             </div>
         </div>
 
-        <!-- Order Metrics -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-white p-4 rounded-xl border border-blue-200 bg-blue-50/30 shadow-sm text-center">
-                <div class="text-xs font-semibold text-blue-600 uppercase">{{ __('Active Orders') }}</div>
-                <div class="text-2xl font-bold text-blue-700 mt-1">{{ $metrics['active'] }}</div>
-            </div>
 
-            <div class="bg-white p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 shadow-sm text-center">
-                <div class="text-xs font-semibold text-emerald-600 uppercase">{{ __('Delivered / Completed') }}</div>
-                <div class="text-2xl font-bold text-emerald-700 mt-1">{{ $metrics['completed'] }}</div>
-            </div>
+        <!-- ============================================== -->
+        <!-- STATUS-WISE DYNAMIC SUMMARY CARDS (COMPACT & SCROLLABLE) -->
+        <!-- ============================================== -->
+        @if (!empty($availableStatuses))
+            <div class="relative">
+                <div class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 scrollbar-thin scrollbar-thumb-gray-300">
+                    @foreach ($availableStatuses as $st)
+                        @php
+                            $summary = $statusSummaries[$st] ?? [
+                                'count' => 0,
+                                'total_amount' => 0,
+                                'paid_amount' => 0,
+                                'due_amount' => 0,
+                            ];
+                            $isCurrentStatus = request('status') === $st;
+                        @endphp
+                        <a href="{{ route('orders.index', array_merge(request()->except('status', 'page'), ['status' => $st])) }}"
+                            class="bg-white p-3 rounded-xl border transition shadow-sm hover:shadow-md block shrink-0 w-56 {{ $isCurrentStatus ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'border-gray-200 hover:border-indigo-300' }}">
 
-            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm text-center">
-                <div class="text-xs font-semibold text-indigo-700 uppercase">{{ __('Total Sales Value') }}</div>
-                <div class="text-xl font-bold text-indigo-800 mt-1">{{ __('BDT') }}
-                    {{ number_format($metrics['total_sales']) }}</div>
-            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xs font-bold text-gray-800 uppercase tracking-wider truncate"
+                                    title="{{ __($st) }}">
+                                    {{ __($st) }}
+                                </span>
+                                <span
+                                    class="text-2xs font-mono font-bold px-1.5 py-0.2 rounded-full {{ $summary['count'] > 0 ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500' }}">
+                                    {{ $summary['count'] }} {{ __('Orders') }}
+                                </span>
+                            </div>
 
-            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm text-center">
-                <div class="text-xs font-semibold text-gray-600 uppercase">{{ __('Overall Total Due') }}</div>
-                <div class="text-xl font-bold text-gray-900 mt-1">{{ __('BDT') }}
-                    {{ number_format($metrics['initial_due'] + $metrics['monthly_due'] + $metrics['yearly_due']) }}
+                            <div class="text-xs font-black font-mono text-gray-900 mt-1.5">
+                                BDT {{ number_format($summary['total_amount'], 2) }}
+                            </div>
+
+                            <div
+                                class="mt-1.5 pt-1.5 border-t border-gray-100 flex items-center justify-between text-2xs font-mono">
+                                <div>
+                                    <span class="text-gray-400 text-[9px] block font-sans">{{ __('Paid:') }}</span>
+                                    <span class="font-bold text-emerald-600">BDT
+                                        {{ number_format($summary['paid_amount'], 2) }}</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-gray-400 text-[9px] block font-sans">{{ __('Due:') }}</span>
+                                    <span class="font-bold text-rose-600">BDT
+                                        {{ number_format($summary['due_amount'], 2) }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
             </div>
-        </div>
+        @endif
 
-        <!-- Due Payment Breakdown: Initial Due, Monthly Due & Yearly Due -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <!-- Initial Due Card -->
+        <!-- Due Payment Breakdown Cards -->
+        <div
+            class="grid grid-cols-1 {{ in_array($currentType, ['creative', 'ads']) ? 'max-w-md' : 'sm:grid-cols-3' }} gap-3">
             <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20 hover:border-rose-300' }}">
+                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20' }}">
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-1.5 text-xs font-bold text-rose-800 uppercase tracking-wider">
-                        <span>💳</span>
-                        <span>{{ __('Initial Due') }}</span>
-                    </div>
+                    <span class="text-xs font-bold text-rose-800 uppercase tracking-wider">💳
+                        {{ __('Initial Due') }}</span>
                     <span
-                        class="text-2xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 uppercase tracking-wider font-mono">{{ __('Project Due') }}</span>
+                        class="text-2xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono">{{ __('Project Due') }}</span>
                 </div>
-                <div class="text-2xl font-black font-mono text-rose-600 mt-2">
-                    BDT {{ number_format($metrics['initial_due'], 2) }}
-                </div>
-                <div class="text-2xs text-rose-600/80 mt-1 font-medium flex items-center justify-between">
-                    <span>{{ __('Contract & delivery remaining due') }}</span>
-                    <span class="text-rose-600 font-bold">&rarr;</span>
-                </div>
+                <div class="text-2xl font-black font-mono text-rose-600 mt-2">BDT
+                    {{ number_format($metrics['initial_due'], 2) }}</div>
             </a>
 
-            <!-- Monthly Due Card -->
-            <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20 hover:border-amber-300' }}">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800 uppercase tracking-wider">
-                        <span>🗓️</span>
-                        <span>{{ __('Monthly Due') }}</span>
+            @if (!in_array($currentType, ['creative', 'ads']))
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
+                    class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20' }}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️
+                            {{ __('Monthly Due') }}</span>
+                        <span
+                            class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono">{{ __('Monthly Service') }}</span>
                     </div>
-                    <span
-                        class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 uppercase tracking-wider font-mono">{{ __('Monthly Service') }}</span>
-                </div>
-                <div class="text-2xl font-black font-mono text-amber-600 mt-2">
-                    BDT {{ number_format($metrics['monthly_due'], 2) }}
-                </div>
-                <div class="text-2xs text-amber-600/80 mt-1 font-medium flex items-center justify-between">
-                    <span>{{ __('Ads retainer, software & maintenance due') }}</span>
-                    <span class="text-amber-700 font-bold">&rarr;</span>
-                </div>
-            </a>
+                    <div class="text-2xl font-black font-mono text-amber-600 mt-2">BDT
+                        {{ number_format($metrics['monthly_due'], 2) }}</div>
+                </a>
 
-            <!-- Yearly Due Card -->
-            <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20 hover:border-purple-300' }}">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-1.5 text-xs font-bold text-purple-800 uppercase tracking-wider">
-                        <span>📅</span>
-                        <span>{{ __('Yearly Due') }}</span>
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
+                    class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20' }}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅
+                            {{ __('Yearly Due') }}</span>
+                        <span
+                            class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-mono">{{ __('Renewal Fee') }}</span>
                     </div>
-                    <span
-                        class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 uppercase tracking-wider font-mono">{{ __('Renewal Fee') }}</span>
-                </div>
-                <div class="text-2xl font-black font-mono text-purple-600 mt-2">
-                    BDT {{ number_format($metrics['yearly_due'], 2) }}
-                </div>
-                <div class="text-2xs text-purple-600/80 mt-1 font-medium flex items-center justify-between">
-                    <span>{{ __('Domain, hosting & annual license due') }}</span>
-                    <span class="text-purple-700 font-bold">&rarr;</span>
-                </div>
-            </a>
+                    <div class="text-2xl font-black font-mono text-purple-600 mt-2">BDT
+                        {{ number_format($metrics['yearly_due'], 2) }}</div>
+                </a>
+            @endif
         </div>
+
 
         <!-- Filters & Search -->
         <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
@@ -210,20 +218,21 @@
                         $availableStatuses = match ($currentType) {
                             'ads' => ['Pending', 'Pused', 'Active', 'Closed'],
                             'web_software' => [
-                                'New Order',
-                                'Requirements',
+                                'Pending',
+
                                 'Planning/ SRS',
-                                'UI/UX Design',
+
                                 'On Hold',
                                 'In Development',
-                                'Dev. Review',
+
                                 'Testing/ QA',
                                 'Customization',
                                 'Client Review',
                                 'Modification',
-                                'Delivery Ready',
+
                                 'Delivered',
                                 'Active',
+                                'Deactivated',
                                 'Cancel',
                                 'Support',
                             ],
@@ -238,17 +247,17 @@
                                 'Closed',
                             ],
                             default => [
-                                'New Order',
-                                'Requirements',
+                                'Pending',
+
                                 'Planning/ SRS',
-                                'UI/UX Design',
+
                                 'In Development',
-                                'Dev. Review',
+
                                 'Testing/ QA',
                                 'Customization',
                                 'Client Review',
                                 'Modification',
-                                'Delivery Ready',
+
                                 'Pending',
                                 'Working',
                                 'Re-working',
@@ -256,6 +265,7 @@
                                 'Complete',
                                 'Delivery',
                                 'Active',
+                                'Deactivated',
                                 'Cancel',
                                 'Delay',
                                 'Closed',
@@ -488,9 +498,42 @@
                                         class="py-3 px-3 whitespace-nowrap font-mono font-bold {{ $order->due_amount > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
                                         {{ number_format($order->due_amount) }}
                                     </td>
+
                                     <td class="py-3 px-3 whitespace-nowrap text-gray-800 font-medium">
-                                        {{ $meta['service_provider'] ?? '-' }}
+                                        <div class="flex flex-col">
+                                            <!-- Service Provider Name -->
+                                            <span>{{ $meta['service_provider'] ?? '-' }}</span>
+
+                                            <!-- Service Provider WhatsApp with Copy Feature -->
+                                            @if (!empty($meta['service_provider_whatsapp']))
+                                                @php
+                                                    $waNum = preg_replace(
+                                                        '/\D/',
+                                                        '',
+                                                        $meta['service_provider_whatsapp'],
+                                                    );
+                                                @endphp
+                                                <div class="flex items-center gap-2 mt-0.5">
+                                                    <!-- WhatsApp Chat Link -->
+                                                    <a href="https://wa.me/{{ $waNum }}" target="_blank"
+                                                        class="text-xs text-emerald-600 hover:text-emerald-700 font-mono font-semibold inline-flex items-center gap-1"
+                                                        title="Open WhatsApp Chat">
+                                                        <span>💬</span>
+                                                        <span>{{ $meta['service_provider_whatsapp'] }}</span>
+                                                    </a>
+
+                                                    <!-- Copy Number Button -->
+                                                    <button type="button"
+                                                        @click="navigator.clipboard.writeText('{{ $meta['service_provider_whatsapp'] }}');$el.innerHTML = '✅ Copied'; setTimeout(() => $el.innerHTML = '📋 Copy', 1500);"
+                                                        class="text-[10px] bg-gray-100 hover:bg-emerald-100 text-gray-600 hover:text-emerald-700 px-1.5 py-0.5 rounded font-semibold transition"
+                                                        title="Copy WhatsApp Number">
+                                                        📋 Copy
+                                                    </button>
+                                                </div>
+                                            @endif
+                                        </div>
                                     </td>
+
                                     <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
                                         {{ $meta['starting_date'] ?? ($order->start_date?->format('Y-m-d') ?? '-') }}
                                     </td>

@@ -22,10 +22,6 @@ class OrderController extends Controller
     /**
      * Display a listing of orders with metrics and filters.
      */
-
-    /**
-     * Display a listing of orders with metrics and filters.
-     */
     public function index(Request $request): View
     {
         $query = Order::with(['customer', 'salesPerson', 'projectManager', 'project']);
@@ -50,10 +46,9 @@ class OrderController extends Controller
             $query->where('service_category', $category);
         }
 
-        if ($orderType = $request->input('type')) {
-            if ($orderType !== 'all') {
-                $query->where('order_type', $orderType);
-            }
+        $currentType = $request->input('type', 'all');
+        if ($currentType !== 'all') {
+            $query->where('order_type', $currentType);
         }
 
         if ($dueType = $request->input('due_type')) {
@@ -78,7 +73,7 @@ class OrderController extends Controller
             }
         }
 
-        // Per Page & Pagination Handler (Matching Leads Module)
+        // Per Page & Pagination Handler
         $perPageInput = $request->input('per_page', 15);
         if (strtolower((string)$perPageInput) === 'all') {
             $totalCount = (clone $query)->count();
@@ -90,6 +85,37 @@ class OrderController extends Controller
         }
 
         $orders = $query->orderBy('id', 'desc')->paginate($perPageCount)->withQueryString();
+
+        // ট্যাবের ওপর ভিত্তি করে স্ট্যাটাস লিস্ট ডিফাইন করা
+        $availableStatuses = match ($currentType) {
+            'ads' => ['Pending', 'Pused', 'Project Started', 'Active', 'Closed'],
+            'web_software' => [
+                'Pending', 'Planning/ SRS', 'On Hold', 'In Development',
+                'Testing/ QA', 'Customization', 'Client Review', 'Modification',
+                'Delivered', 'Active', 'Project Started', 'Deactivated', 'Cancel', 'Support'
+            ],
+            'creative' => [
+                'Pending', 'Working', 'Re-working', 'Pused', 'Project Started', 'Complete',  'Delivery', 'Delay', 'Closed'
+            ],
+            default => [
+                'Pending', 'Planning/ SRS', 'In Development', 'Testing/ QA', 'Customization',
+                'Client Review', 'Modification', 'Project Started', 'Pending', 'Working', 'Re-working', 'Pused',
+                'Complete', 'Delivery', 'Active', 'Deactivated', 'Cancel', 'Delay', 'Closed', 'Support'
+            ],
+        };
+
+        // বর্তমান সার্চ ও ক্যাটাগরি ফিল্টার সহ প্রতিটি স্ট্যাটাসের সামারি ক্যালকুলেশন
+        $statusSummaries = [];
+        foreach ($availableStatuses as $st) {
+            $statQuery = (clone $query)->setEagerLoads([])->where('status', $st);
+
+            $statusSummaries[$st] = [
+                'count' => (clone $statQuery)->count(),
+                'total_amount' => (clone $statQuery)->sum('total_amount'),
+                'paid_amount' => (clone $statQuery)->sum('paid_amount'),
+                'due_amount' => (clone $statQuery)->sum('due_amount'),
+            ];
+        }
 
         $activeOrders = Order::where('status', '!=', 'Cancelled')->get();
         $initialDue = floatval($activeOrders->sum('due_amount'));
@@ -128,14 +154,26 @@ class OrderController extends Controller
             'soft_count' => Order::where('order_type', 'web_software')->count(),
         ];
 
-        $serviceCategories = Setting::get('service_categories', []);
+        // ডাটাবেস Setting থেকে ক্যাটাগরি ফেচ করে ট্যাব অনুযায়ী ফিল্টার করা
+        $storedCategories = Setting::get('service_categories', []);
+        if (is_string($storedCategories)) {
+            $storedCategories = json_decode($storedCategories, true) ?? [];
+        }
 
-        return view('orders.index', compact('orders', 'metrics', 'serviceCategories'));
+        $serviceCategories = match ($currentType) {
+            'creative' => array_intersect($storedCategories, ['Video Editing', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Creative Others', 'Other', 'Video Edit']),
+            'ads' => array_intersect($storedCategories, ['Ads Campaign', 'Meta Ads', 'Google Ads', 'TikTok Ads', 'YouTube Ads', 'LinkedIn Ads', 'Others Ads']),
+            'web_software' => array_diff($storedCategories, ['Video Editing', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Creative Others', 'Ads Campaign', 'Meta Ads', 'Google Ads', 'TikTok Ads']),
+            default => is_array($storedCategories) ? $storedCategories : []
+        };
+
+        if (empty($serviceCategories)) {
+            $serviceCategories = $storedCategories;
+        }
+
+        return view('orders.index', compact('orders', 'metrics', 'serviceCategories', 'availableStatuses', 'statusSummaries', 'currentType'));
     }
 
-    /**
-     * Show form for creating a new order.
-     */
     public function create(Request $request): View
     {
         $preselectedQuotation = $request->filled('quotation_id') ? Quotation::with(['lead', 'customer', 'items'])->find($request->input('quotation_id')) : null;
@@ -161,17 +199,10 @@ class OrderController extends Controller
         }
 
         $customers = $this->getRecentClientOptions();
-
         $users = User::where('status', 'active')->orderBy('name')->get();
         $serviceCategories = Setting::get('service_categories', [
-            'Web Development',
-            'Software / ERP',
-            'Video Editing',
-            'Graphics Design',
-            'Social Media Marketing (SMM)',
-            'Digital Marketing / Ads',
-            'Mobile App Development',
-            'Other'
+            'Web Development', 'Software / ERP', 'Video Editing', 'Graphics Design',
+            'Social Media Marketing (SMM)', 'Digital Marketing / Ads', 'Mobile App Development', 'Other'
         ]);
 
         $orderType = $request->input('type', 'creative');
@@ -179,9 +210,6 @@ class OrderController extends Controller
         return view('orders.create', compact('preselectedQuotation', 'preselectedCustomer', 'customers', 'users', 'serviceCategories', 'orderType'));
     }
 
-    /**
-     * Live AJAX search across all active Customers and unconverted Leads.
-     */
     public function searchClients(Request $request): JsonResponse
     {
         $q = trim((string) $request->input('q', ''));
@@ -318,15 +346,8 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Store a newly created order.
-     */
     public function store(Request $request): RedirectResponse
     {
-
-    dd($request->all());
-    
-        // Auto-convert lead to customer if a lead was selected in the Client selection dropdown
         $this->resolveClientSelection($request);
 
         $request->validate([
@@ -349,7 +370,6 @@ class OrderController extends Controller
         $orderType = $request->input('order_type', 'creative');
         $meta = $request->input('meta', []);
 
-        // Compute paid amount from dynamic payment entries or installments if provided
         $paymentsInput = [];
         if ($orderType === 'creative') {
             $paymentsInput = $request->input('creative_payments', $request->input('payments', []));
@@ -384,20 +404,6 @@ class OrderController extends Controller
 
         if ($totalPaid > 0) {
             $paid = $totalPaid;
-        } elseif ($orderType === 'creative') {
-            $sumInstallments = floatval($meta['pay_1st'] ?? 0) + floatval($meta['pay_2nd'] ?? 0) + floatval($meta['pay_3rd'] ?? 0);
-            if ($sumInstallments > 0) {
-                $paid = $sumInstallments;
-            }
-        } elseif ($orderType === 'web_software') {
-            $sumInstallments = 0;
-            for ($i = 1; $i <= 7; $i++) {
-                $suffix = match($i) { 1 => '1st', 2 => '2nd', 3 => '3rd', default => "{$i}th" };
-                $sumInstallments += floatval($meta["pay_{$suffix}"] ?? 0);
-            }
-            if ($sumInstallments > 0) {
-                $paid = $sumInstallments;
-            }
         }
 
         $due = max(0, $total - $paid);
@@ -426,7 +432,6 @@ class OrderController extends Controller
             'meta' => $meta,
         ]);
 
-        // Record initial payment entries if provided
         if (!empty($validPayments)) {
             $financeService = app(\App\Services\FinanceService::class);
             foreach ($validPayments as $idx => $vPay) {
@@ -441,7 +446,6 @@ class OrderController extends Controller
             }
         }
 
-        // If from quotation, update quotation status
         if ($quotationId = $request->input('quotation_id')) {
             $quotation = Quotation::find($quotationId);
             if ($quotation) {
@@ -459,7 +463,6 @@ class OrderController extends Controller
             userId: auth()->id()
         );
 
-        // Auto create Project if requested
         if ($request->boolean('create_project')) {
             OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
         }
@@ -468,19 +471,12 @@ class OrderController extends Controller
             ->with('success', "Order {$order->order_code} created successfully.");
     }
 
-    /**
-     * Display order details & linked project.
-     */
     public function show(Order $order): View
     {
         $order->load(['customer', 'quotation', 'lead', 'salesPerson', 'projectManager', 'project.tasks', 'clientPayments.receivedBy']);
-
         return view('orders.show', compact('order'));
     }
 
-    /**
-     * Add payment installment to an order.
-     */
     public function addPayment(Request $request, Order $order): RedirectResponse
     {
         $validated = $request->validate([
@@ -500,18 +496,13 @@ class OrderController extends Controller
             'notes' => $validated['notes'] ?? ('Installment payment for Order ' . $order->order_code),
         ]);
 
-        return back()->with('success', "Payment of BDT " . number_format($payment->amount, 2) . " ({$payment->payment_method}) recorded successfully. Due amount updated.");
+        return back()->with('success', "Payment of BDT " . number_format($payment->amount, 2) . " recorded successfully.");
     }
 
-    /**
-     * Show form for editing order.
-     */
     public function edit(Order $order): View
     {
         $order->load(['customer', 'clientPayments']);
-
-        $selectedCustomer = $this->resolveOldClientOption()
-            ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
+        $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
         $customers = $this->getRecentClientOptions();
         $users = User::where('status', 'active')->orderBy('name')->get();
         $serviceCategories = Setting::get('service_categories', []);
@@ -519,15 +510,7 @@ class OrderController extends Controller
         $hasReceipts = $order->clientPayments->isNotEmpty();
         $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
 
-        return view('orders.edit', compact(
-            'order',
-            'selectedCustomer',
-            'customers',
-            'users',
-            'serviceCategories',
-            'hasReceipts',
-            'receiptPaidTotal'
-        ));
+        return view('orders.edit', compact('order', 'selectedCustomer', 'customers', 'users', 'serviceCategories', 'hasReceipts', 'receiptPaidTotal'));
     }
 
     private function normalizePaymentMethod(?string $method): string
@@ -540,9 +523,6 @@ class OrderController extends Controller
         return in_array($method, $allowed, true) ? $method : 'Cash';
     }
 
-    /**
-     * Update order details.
-     */
     public function update(Request $request, Order $order): RedirectResponse
     {
         $this->resolveClientSelection($request);
@@ -566,15 +546,12 @@ class OrderController extends Controller
         $orderType = $validated['order_type'];
         $total = floatval($validated['total_amount']);
 
-        // Never overwrite actual payment receipts total with a manually typed number
         $receiptTotal = floatval($order->clientPayments()->sum('amount'));
         $hasReceipts = $order->clientPayments()->exists();
         if ($orderType === 'ads') {
             $paid = $receiptTotal;
         } else {
-            $paid = $hasReceipts
-                ? $receiptTotal
-                : floatval($validated['paid_amount'] ?? $order->paid_amount);
+            $paid = $hasReceipts ? $receiptTotal : floatval($validated['paid_amount'] ?? $order->paid_amount);
         }
         $due = max(0, $total - $paid);
 
@@ -594,9 +571,7 @@ class OrderController extends Controller
         }
 
         $startDate = !empty($meta['starting_date']) ? $meta['starting_date'] : $order->start_date;
-        $expectedDelivery = $request->filled('expected_delivery_date')
-            ? $validated['expected_delivery_date']
-            : (!empty($meta['end_date']) ? $meta['end_date'] : $order->expected_delivery_date);
+        $expectedDelivery = $request->filled('expected_delivery_date') ? $validated['expected_delivery_date'] : (!empty($meta['end_date']) ? $meta['end_date'] : $order->expected_delivery_date);
 
         $order->update([
             'customer_id' => $validated['customer_id'],
@@ -616,21 +591,6 @@ class OrderController extends Controller
             'meta' => $meta,
         ]);
 
-        if ($orderType === 'ads' && $total > $receiptTotal) {
-            $diff = round($total - $receiptTotal, 2);
-            if ($diff > 0) {
-                $financeService = app(\App\Services\FinanceService::class);
-                $financeService->recordClientPayment([
-                    'customer_id' => $order->customer_id,
-                    'order_id' => $order->id,
-                    'amount' => $diff,
-                    'payment_date' => $validated['order_date'],
-                    'payment_method' => $this->normalizePaymentMethod($request->input('ads_payment_method', 'Cash')),
-                    'notes' => "Auto Ads Campaign settlement for Order {$order->order_code}",
-                ]);
-            }
-        }
-
         ActivityLog::log(
             action: 'order_updated',
             description: "Order {$order->order_code} updated.",
@@ -638,45 +598,23 @@ class OrderController extends Controller
             userId: auth()->id()
         );
 
-        // return redirect()->route('orders.show', $order)
-        //     ->with('success', "Order {$order->order_code} updated successfully.");
-
-        ActivityLog::log(
-            action: 'order_updated',
-            description: "Order {$order->order_code} updated.",
-            subject: $order,
-            userId: auth()->id()
-        );
-
-        // এখানে অর্ডার টাইপ ধরে আগের ট্যাবে রিডাইরেক্ট করা হচ্ছে
         return redirect()->route('orders.index', ['type' => $order->order_type])
             ->with('success', "Order {$order->order_code} updated successfully.");
     }
 
-    /**
-     * Initialize Project from Order if not already created.
-     */
     public function initializeProject(Request $request, Order $order): RedirectResponse
     {
         if ($order->project) {
             return redirect()->route('projects.show', $order->project);
         }
-
         $project = OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
-
         return redirect()->route('projects.show', $project)
             ->with('success', "Project {$project->project_code} initialized successfully!");
     }
 
-    /**
-     * Quick status update.
-     */
     public function updateStatus(Request $request, Order $order): RedirectResponse
     {
-        $request->validate([
-            'status' => ['required', 'string', 'max:50'],
-        ]);
-
+        $request->validate(['status' => ['required', 'string', 'max:50']]);
         $old = $order->status;
         $order->status = $request->input('status');
         $order->save();
@@ -691,9 +629,6 @@ class OrderController extends Controller
         return back()->with('success', 'Order status updated successfully.');
     }
 
-    /**
-     * Remove order.
-     */
     public function destroy(Order $order): RedirectResponse
     {
         $code = $order->order_code;

@@ -33,87 +33,88 @@
         </div>
     </x-slot>
 
-    <div class="w-full space-y-5">
+    <div class="w-full space-y-4">
 
-        <!-- Quick Metrics Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- Quick Metrics Grid (Compact & Standardized) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
             <a href="{{ route('leads.index') }}"
-                class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-sm hover:border-indigo-400 transition text-center {{ !request()->hasAny(['status', 'temperature', 'follow_up', 'today_followup', 'today_meeting', 'why_not_order', 'existing_order']) ? 'ring-2 ring-indigo-500 bg-indigo-50/20' : '' }}">
-                <div class="text-xs font-medium text-gray-500">{{ __('Total Leads') }}</div>
-                <div class="text-xl font-bold text-gray-900 mt-1">{{ $metrics['total'] }}</div>
+                class="bg-white p-3 rounded-xl border border-gray-200 shadow-2xs hover:border-indigo-400 transition text-center {{ !request()->hasAny(['status', 'temperature', 'follow_up', 'today_followup', 'today_meeting', 'why_not_order', 'existing_order']) ? 'ring-2 ring-indigo-500 bg-indigo-50/20' : '' }}">
+                <div class="text-[11px] font-medium text-gray-500">{{ __('Total Leads') }}</div>
+                <div class="text-lg font-bold text-gray-900 mt-0.5">{{ $metrics['total'] }}</div>
             </a>
 
             <a href="{{ route('leads.index', ['follow_up' => 'overdue']) }}"
-                class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 shadow-sm hover:border-rose-400 transition text-center {{ request('follow_up') == 'overdue' || request('today_followup') == 'overdue' ? 'ring-2 ring-rose-500 bg-rose-100/50' : '' }}">
-                <div class="text-xs font-semibold text-rose-800 flex items-center justify-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                class="bg-rose-50/70 p-3 rounded-xl border border-rose-200 shadow-2xs hover:border-rose-400 transition text-center {{ request('follow_up') == 'overdue' || request('today_followup') == 'overdue' ? 'ring-2 ring-rose-500 bg-rose-100/50' : '' }}">
+                <div class="text-[11px] font-semibold text-rose-800 flex items-center justify-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                     {{ __('Prev. Follow-up') }}
                 </div>
-                <div class="text-xl font-bold text-rose-900 mt-1">{{ $metrics['overdue_followups'] }}</div>
+                <div class="text-lg font-bold text-rose-900 mt-0.5">{{ $metrics['overdue_followups'] }}</div>
             </a>
 
             <a href="{{ route('leads.index', ['today_followup' => 1]) }}"
-                class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 shadow-sm hover:border-amber-400 transition text-center {{ request('today_followup') == '1' || request('follow_up') == 'today' ? 'ring-2 ring-amber-500 bg-amber-100/50' : '' }}">
-                <div class="text-xs font-semibold text-amber-800 flex items-center justify-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                class="bg-amber-50/70 p-3 rounded-xl border border-amber-200 shadow-2xs hover:border-amber-400 transition text-center {{ request('today_followup') == '1' || request('follow_up') == 'today' ? 'ring-2 ring-amber-500 bg-amber-100/50' : '' }}">
+                <div class="text-[11px] font-semibold text-amber-800 flex items-center justify-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                     {{ __('Today Follow-up') }}
                 </div>
-                <div class="text-xl font-bold text-amber-900 mt-1">{{ $metrics['today_followups'] }}</div>
+                <div class="text-lg font-bold text-amber-900 mt-0.5">{{ $metrics['today_followups'] }}</div>
             </a>
 
             <a href="{{ route('leads.index', ['temperature' => 'Will Pay']) }}"
-                class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 shadow-sm hover:border-emerald-400 transition text-center {{ request('temperature') == 'Will Pay' ? 'ring-2 ring-emerald-500 bg-emerald-100/50' : '' }}">
-                <div class="text-xs font-semibold text-emerald-800 flex items-center justify-center gap-1">
+                class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 shadow-2xs hover:border-emerald-400 transition text-center {{ request('temperature') == 'Will Pay' ? 'ring-2 ring-emerald-500 bg-emerald-100/50' : '' }}">
+                <div class="text-[11px] font-semibold text-emerald-800 flex items-center justify-center gap-1">
                     <span>💰</span>
                     {{ __('Will Pay') }}
                 </div>
-                <div class="text-xl font-bold text-emerald-900 mt-1">{{ $metrics['will_pay'] }}</div>
+                <div class="text-lg font-bold text-emerald-900 mt-0.5">{{ $metrics['will_pay'] }}</div>
             </a>
 
             <a href="{{ route('leads.index', ['temperature' => 'Hot']) }}"
-                class="bg-rose-50/60 p-3.5 rounded-xl border border-rose-200 shadow-sm hover:border-rose-400 transition text-center {{ request('temperature') == 'Hot' ? 'ring-2 ring-rose-500 bg-rose-100/50' : '' }}">
-                <div class="text-xs font-semibold text-rose-800 flex items-center justify-center gap-1">
+                class="bg-rose-50/60 p-3 rounded-xl border border-rose-200 shadow-2xs hover:border-rose-400 transition text-center {{ request('temperature') == 'Hot' ? 'ring-2 ring-rose-500 bg-rose-100/50' : '' }}">
+                <div class="text-[11px] font-semibold text-rose-800 flex items-center justify-center gap-1">
                     <span>🔥</span>
                     {{ __('Hot Leads') }}
                 </div>
-                <div class="text-xl font-bold text-rose-900 mt-1">{{ $metrics['hot'] }}</div>
+                <div class="text-lg font-bold text-rose-900 mt-0.5">{{ $metrics['hot'] }}</div>
             </a>
 
-            <!-- Won Hot Card -->
-            <a href="{{ route('leads.index', ['temperature' => 'Won Hot']) }}"
-                class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200 shadow-sm hover:border-indigo-400 transition text-center {{ request('temperature') == 'Won Hot' ? 'ring-2 ring-indigo-500 bg-indigo-100/50' : '' }}">
-                <div class="text-xs font-semibold text-indigo-800 flex items-center justify-center gap-1">
+            <!-- Win  Hot Card -->
+            <a href="{{ route('leads.index', ['temperature' => 'Win Hot']) }}"
+                class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 shadow-2xs hover:border-indigo-400 transition text-center {{ request('temperature') == 'Won Hot' ? 'ring-2 ring-indigo-500 bg-indigo-100/50' : '' }}">
+                <div class="text-[11px] font-semibold text-indigo-800 flex items-center justify-center gap-1">
                     <span>🏆🔥</span>
-                    {{ __('Won Hot') }}
+                    {{ __('Win Hot') }}
                 </div>
-                <div class="text-xl font-bold text-indigo-900 mt-1">{{ $metrics['won_hot'] }}</div>
+                <div class="text-lg font-bold text-indigo-900 mt-0.5">{{ $metrics['win_hot'] }}</div>
             </a>
 
-            <!-- Won Leads Card -->
-            <a href="{{ route('leads.index', ['temperature' => 'Won']) }}"
-                class="bg-teal-50/70 p-3.5 rounded-xl border border-teal-200 shadow-sm hover:border-teal-400 transition text-center {{ request('temperature') == 'Won' ? 'ring-2 ring-teal-500 bg-teal-100/50' : '' }}">
-                <div class="text-xs font-semibold text-teal-800 flex items-center justify-center gap-1">
+            <!-- Win Leads Card -->
+            <a href="{{ route('leads.index', ['temperature' => 'win']) }}"
+                class="bg-teal-50/70 p-3 rounded-xl border border-teal-200 shadow-2xs hover:border-teal-400 transition text-center {{ request('temperature') == 'Win' ? 'ring-2 ring-teal-500 bg-teal-100/50' : '' }}">
+                <div class="text-[11px] font-semibold text-teal-800 flex items-center justify-center gap-1">
                     <span>🎯</span>
-                    {{ __('Won') }}
+                    {{ __('Win') }}
                 </div>
-                <div class="text-xl font-bold text-teal-900 mt-1">{{ $metrics['won'] }}</div>
+                <div class="text-lg font-bold text-teal-900 mt-0.5">{{ $metrics['win'] }}</div>
             </a>
         </div>
 
-        <!-- Filter & Search Bar with New Filters -->
-        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+        <!-- Filter & Search Bar (Compact & Standard Single Row Layout) -->
+        <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-3">
             <form method="GET" action="{{ route('leads.index') }}">
                 <input type="hidden" name="per_page" value="{{ request('per_page', 15) }}">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+
+                <!-- Row 1: Main Search & Core Dropdowns (6 Columns) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                     <!-- Search input -->
                     <div class="lg:col-span-2">
-                        <label
-                            class="block text-xs font-semibold text-gray-600 uppercase mb-1">{{ __('Search (Name, Phone, WhatsApp, Code, Token)') }}</label>
+                        <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">{{ __('Search (Name, Phone, Code)') }}</label>
                         <div class="relative">
                             <input type="text" name="search" value="{{ request('search') }}"
-                                placeholder="{{ __('Search PS10001, phone, name, email...') }}"
-                                class="w-full text-sm border-gray-300 rounded-lg pl-9 focus:ring-indigo-500 focus:border-indigo-500">
-                            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-3" fill="none"
+                                placeholder="{{ __('Search code, phone, name...') }}"
+                                class="w-full text-xs border-gray-300 rounded-lg pl-8 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                            <svg class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5" fill="none"
                                 stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -123,10 +124,9 @@
 
                     <!-- Business Category Filter -->
                     <div>
-                        <label
-                            class="block text-xs font-semibold text-gray-600 uppercase mb-1">{{ __('Business Category') }}</label>
+                        <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">{{ __('Business Category') }}</label>
                         <select name="business_type"
-                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full text-xs border-gray-300 rounded-lg py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">{{ __('All Categories') }}</option>
                             @foreach ($businessCategories as $cat)
                                 <option value="{{ $cat }}"
@@ -136,12 +136,12 @@
                         </select>
                     </div>
 
+                    <!-- Service Category -->
                     <div>
-                        <label
-                            class="block text-xs font-medium text-gray-700 mb-1">{{ __('Service Category') }}</label>
+                        <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">{{ __('Service Category') }}</label>
                         <select name="category"
-                            class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
-                            <option value="">{{ __('All Categories') }}</option>
+                            class="w-full text-xs rounded-lg border-gray-300 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('All Services') }}</option>
                             @foreach ($serviceCategories as $cat)
                                 <option value="{{ $cat }}"
                                     {{ request('category') == $cat ? 'selected' : '' }}>
@@ -153,10 +153,9 @@
 
                     <!-- Status -->
                     <div>
-                        <label
-                            class="block text-xs font-semibold text-gray-600 uppercase mb-1">{{ __('Lead Status') }}</label>
+                        <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">{{ __('Lead Status') }}</label>
                         <select name="status"
-                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full text-xs border-gray-300 rounded-lg py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">{{ __('All Statuses') }}</option>
                             @foreach (['New', 'Contacted', 'Interested', 'Meeting/Demo', 'Proposal Sent', 'Negotiation', 'Won', 'Lost'] as $st)
                                 <option value="{{ $st }}" {{ request('status') == $st ? 'selected' : '' }}>
@@ -167,143 +166,93 @@
 
                     <!-- Temperature Filter -->
                     <div>
-                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">
-                            {{ __('Temperature') }}
-                        </label>
+                        <label class="block text-[11px] font-bold text-gray-600 uppercase mb-1">{{ __('Temperature') }}</label>
                         <select name="temperature"
-                            class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
-
-                            <option value="">{{ __('All Temperatures') }}</option>
-
-                            <option value="Will Pay" {{ request('temperature') == 'Will Pay' ? 'selected' : '' }}>
-                                💰 Will Pay
-                            </option>
-
-                            <option value="Hot" {{ request('temperature') == 'Hot' ? 'selected' : '' }}>
-                                🔥 Hot
-                            </option>
-
-                            <option value="Warm" {{ request('temperature') == 'Warm' ? 'selected' : '' }}>
-                                ⚡ Warm
-                            </option>
-
-                            <option value="Cold" {{ request('temperature') == 'Cold' ? 'selected' : '' }}>
-                                ❄️ Cold
-                            </option>
-
-                            <option value="Won" {{ request('temperature') == 'Won' ? 'selected' : '' }}>
-                                🏆 Won
-                            </option>
-
-                            <option value="Won Hot" {{ request('temperature') == 'Won Hot' ? 'selected' : '' }}>
-                                🌟 Won Hot
-                            </option>
+                            class="w-full text-xs border-gray-300 rounded-lg py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('All Temps') }}</option>
+                            <option value="Will Pay" {{ request('temperature') == 'Will Pay' ? 'selected' : '' }}>💰 Will Pay</option>
+                            <option value="Hot" {{ request('temperature') == 'Hot' ? 'selected' : '' }}>🔥 Hot</option>
+                            <option value="Warm" {{ request('temperature') == 'Warm' ? 'selected' : '' }}>⚡ Warm</option>
+                            <option value="Cold" {{ request('temperature') == 'Cold' ? 'selected' : '' }}>❄️ Cold</option>
+                            <option value="Win" {{ request('temperature') == 'Win' ? 'selected' : '' }}>🏆 Win</option>
+                            <option value="Win Hot" {{ request('temperature') == 'Win Hot' ? 'selected' : '' }}>🌟 Win Hot</option>
                         </select>
                     </div>
-
                 </div>
 
-                <!-- Second Row: Dedicated 4 New Requested Filters -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-gray-100 mt-3">
+                <!-- Row 2: Secondary Advanced Filters & Action Buttons Combined (5 Columns: 4 Filters + 1 Buttons) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2.5 border-t border-gray-100 mt-2.5 items-end">
                     <!-- 1. Follow up Today Date Filter -->
                     <div>
-                        <label class="block text-xs font-bold text-amber-800 uppercase mb-1 flex items-center gap-1">
-                            📅 {{ __('Follow up Today Date') }}
-                        </label>
+                        <label class="block text-[10px] font-bold text-amber-800 uppercase mb-1">📅 {{ __('Follow-up Date') }}</label>
                         <select name="today_followup"
-                            class="w-full text-sm border-amber-300 bg-amber-50/40 rounded-lg focus:ring-amber-500 focus:border-amber-500">
-                            <option value="">{{ __('All Follow-up Dates') }}</option>
-                            <option value="1"
-                                {{ request('today_followup') == '1' || request('follow_up') == 'today' ? 'selected' : '' }}>
-                                🔔 {{ __('Follow-up Due Today') }}</option>
-                            <option value="overdue"
-                                {{ request('today_followup') == 'overdue' || request('follow_up') == 'overdue' ? 'selected' : '' }}>
-                                ⏳ {{ __('Previous / Overdue Follow-up') }}</option>
+                            class="w-full text-xs border-amber-300 bg-amber-50/40 rounded-lg py-1.5 focus:ring-amber-500 focus:border-amber-500">
+                            <option value="">{{ __('All Dates') }}</option>
+                            <option value="1" {{ request('today_followup') == '1' || request('follow_up') == 'today' ? 'selected' : '' }}>🔔 Due Today</option>
+                            <option value="overdue" {{ request('today_followup') == 'overdue' || request('follow_up') == 'overdue' ? 'selected' : '' }}>⏳ Overdue</option>
                         </select>
                     </div>
 
                     <!-- 2. Today Meeting Date Filter -->
                     <div>
-                        <label class="block text-xs font-bold text-purple-800 uppercase mb-1 flex items-center gap-1">
-                            ⏰ {{ __('Today Meeting Date') }}
-                        </label>
-                        <div class="flex items-center gap-1.5">
-                            <select name="today_meeting"
-                                class="w-full text-sm border-purple-300 bg-purple-50/40 rounded-lg focus:ring-purple-500 focus:border-purple-500">
-                                <option value="">{{ __('All Meeting Dates') }}</option>
-                                <option value="1" {{ request('today_meeting') == '1' ? 'selected' : '' }}>🤝
-                                    {{ __('Meetings Scheduled Today') }}</option>
-                            </select>
-                        </div>
+                        <label class="block text-[10px] font-bold text-purple-800 uppercase mb-1">⏰ {{ __('Meeting Date') }}</label>
+                        <select name="today_meeting"
+                            class="w-full text-xs border-purple-300 bg-purple-50/40 rounded-lg py-1.5 focus:ring-purple-500 focus:border-purple-500">
+                            <option value="">{{ __('All Meetings') }}</option>
+                            <option value="1" {{ request('today_meeting') == '1' ? 'selected' : '' }}>🤝 Scheduled Today</option>
+                        </select>
                     </div>
 
                     <!-- 3. Why Not Order Filter -->
                     <div>
-                        <label class="block text-xs font-bold text-rose-800 uppercase mb-1 flex items-center gap-1">
-                            ❓ {{ __('Why Not Order') }}
-                        </label>
+                        <label class="block text-[10px] font-bold text-rose-800 uppercase mb-1">❓ {{ __('Why Not Order') }}</label>
                         <select name="why_not_order"
-                            class="w-full text-sm border-rose-300 bg-rose-50/30 rounded-lg focus:ring-rose-500 focus:border-rose-500">
+                            class="w-full text-xs border-rose-300 bg-rose-50/30 rounded-lg py-1.5 focus:ring-rose-500 focus:border-rose-500">
                             <option value="">{{ __('All Reasons') }}</option>
                             @foreach ($whyNotOrderOptions as $reason)
-                                <option value="{{ $reason }}"
-                                    {{ request('why_not_order') == $reason ? 'selected' : '' }}>{{ $reason }}
-                                </option>
+                                <option value="{{ $reason }}" {{ request('why_not_order') == $reason ? 'selected' : '' }}>{{ $reason }}</option>
                             @endforeach
                         </select>
                     </div>
 
                     <!-- 4. Existing Order Filter -->
                     <div>
-                        <label class="block text-xs font-bold text-emerald-800 uppercase mb-1 flex items-center gap-1">
-                            📦 {{ __('Existing Order Filter') }}
-                        </label>
+                        <label class="block text-[10px] font-bold text-emerald-800 uppercase mb-1">📦 {{ __('Existing Order Filter') }}</label>
                         <select name="existing_order"
-                            class="w-full text-sm border-emerald-300 bg-emerald-50/40 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
-                            <option value="">{{ __('All Leads (With or Without Orders)') }}</option>
-                            <option value="has_orders"
-                                {{ request('existing_order') == 'has_orders' ? 'selected' : '' }}>✅
-                                {{ __('Has Existing Orders (Any)') }}</option>
-                            <option value="erp" {{ request('existing_order') == 'erp' ? 'selected' : '' }}>💻
-                                {{ __('Has ERP / Software Orders') }}</option>
-                            <option value="website" {{ request('existing_order') == 'website' ? 'selected' : '' }}>🌐
-                                {{ __('Has Website Orders') }}</option>
-                            <option value="video" {{ request('existing_order') == 'video' ? 'selected' : '' }}>🎬
-                                {{ __('Has Video Editing Orders') }}</option>
-                            <option value="graphics" {{ request('existing_order') == 'graphics' ? 'selected' : '' }}>
-                                🎨 {{ __('Has Graphics Orders') }}</option>
-                            <option value="smm" {{ request('existing_order') == 'smm' ? 'selected' : '' }}>📱
-                                {{ __('Has SMM Orders') }}</option>
-                            <option value="ads" {{ request('existing_order') == 'ads' ? 'selected' : '' }}>📈
-                                {{ __('Has Ads Orders') }}</option>
-                            <option value="no_orders"
-                                {{ request('existing_order') == 'no_orders' ? 'selected' : '' }}>❌
-                                {{ __('No Prior Orders (Fresh Prospect)') }}</option>
+                            class="w-full text-xs border-emerald-300 bg-emerald-50/40 rounded-lg py-1.5 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">{{ __('All Leads') }}</option>
+                            <option value="has_orders" {{ request('existing_order') == 'has_orders' ? 'selected' : '' }}>✅ Has Orders</option>
+                            <option value="erp" {{ request('existing_order') == 'erp' ? 'selected' : '' }}>💻 ERP / Software</option>
+                            <option value="website" {{ request('existing_order') == 'website' ? 'selected' : '' }}>🌐 Website</option>
+                            <option value="video" {{ request('existing_order') == 'video' ? 'selected' : '' }}>🎬 Video Editing</option>
+                            <option value="graphics" {{ request('existing_order') == 'graphics' ? 'selected' : '' }}>🎨 Graphics</option>
+                            <option value="smm" {{ request('existing_order') == 'smm' ? 'selected' : '' }}>📱 SMM</option>
+                            <option value="ads" {{ request('existing_order') == 'ads' ? 'selected' : '' }}>📈 Ads</option>
+                            <option value="no_orders" {{ request('existing_order') == 'no_orders' ? 'selected' : '' }}>❌ No Prior Orders</option>
                         </select>
                     </div>
-                </div>
 
-                <!-- Action buttons -->
-                <div class="flex items-center justify-end gap-2 pt-3">
-                    <a href="{{ route('leads.index') }}"
-                        class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-200 transition">
-                        {{ __('Reset Filters') }}
-                    </a>
-                    <button type="submit"
-                        class="px-5 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-indigo-700 transition flex items-center gap-1.5 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                        </svg>
-                        {{ __('Apply Filters') }}
-                    </button>
+                    <!-- Action buttons (Aligned in the 5th column of Row 2) -->
+                    <div class="flex items-center gap-1.5">
+                        <a href="{{ route('leads.index') }}"
+                            class="px-3 py-1.5 bg-gray-100 text-gray-600 rounded-lg text-xs font-semibold hover:bg-gray-200 transition text-center flex-1">
+                            {{ __('Reset') }}
+                        </a>
+                        <button type="submit"
+                            class="px-3.5 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-indigo-700 transition flex items-center justify-center gap-1 shadow-2xs flex-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                            </svg>
+                            {{ __('Filter') }}
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
 
-        <!-- Leads Table Matching Excel Columns & Existing Order Count -->
+        <!-- Leads Table Section -->
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-            <!-- Table Top Header: Total Count & Per Page Selector (10 / 50 / 100 / All) -->
             <div
                 class="px-5 py-3 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3 bg-gray-50/70">
                 <div class="flex items-center gap-2 text-xs text-gray-600">
@@ -325,7 +274,7 @@
                     </span>
                 </div>
 
-                <!-- Per Page Switcher (10 / 50 / 100 / All) -->
+                <!-- Per Page Switcher -->
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-bold text-gray-600 uppercase tracking-wider">{{ __('Show:') }}</span>
                     <div class="inline-flex rounded-lg border border-gray-200 bg-white p-0.5 shadow-2xs">
@@ -405,7 +354,7 @@
                                 $orderCounts = $lead->existing_order_counts;
                             @endphp
                             <tr class="hover:bg-indigo-50/20 transition">
-                                <!-- 1. Actions (Three Dots Menu) -->
+                                <!-- 1. Actions -->
                                 <td class="py-2.5 px-2.5 whitespace-nowrap text-center">
                                     <div class="relative inline-block text-left" x-data="{ open: false }"
                                         @click.outside="open = false">
@@ -492,7 +441,7 @@
                                     </div>
                                 </td>
 
-                                <!-- 2. Lead ID / Token (Stacked) -->
+                                <!-- 2. Lead ID / Token -->
                                 <td class="py-2.5 px-2.5 whitespace-nowrap">
                                     <a href="{{ route('leads.show', array_filter(['lead' => $lead, 'return_to' => request()->fullUrl()])) }}"
                                         class="font-bold font-mono text-indigo-600 hover:text-indigo-800 hover:underline text-xs">
@@ -510,7 +459,7 @@
                                     @endif
                                 </td>
 
-                                <!-- 3. WhatsApp & Phone (Stacked) -->
+                                <!-- 3. WhatsApp & Phone -->
                                 <td class="py-2.5 px-2.5 whitespace-nowrap">
                                     @if ($lead->whatsapp)
                                         <div class="flex items-center gap-1 text-[11px] text-emerald-700">
@@ -525,19 +474,7 @@
                                                 title="{{ __('Click to copy: ') }}{{ $lead->whatsapp }}">
                                                 <span
                                                     class="copy-target-text group-hover:underline">{{ $lead->whatsapp }}</span>
-                                                <svg class="w-2.5 h-2.5 text-emerald-500 opacity-0 group-hover:opacity-100 transition shrink-0"
-                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                                </svg>
                                             </button>
-                                            @if ($lead->whatsapp_status)
-                                                <span
-                                                    class="px-1 py-0.2 rounded text-[9px] bg-emerald-100 text-emerald-800 font-semibold uppercase">
-                                                    {{ $lead->whatsapp_status }}
-                                                </span>
-                                            @endif
                                         </div>
                                     @endif
                                     @if ($lead->phone)
@@ -550,12 +487,6 @@
                                                 title="{{ __('Click to copy: ') }}{{ $lead->phone }}">
                                                 <span
                                                     class="copy-target-text group-hover:underline">{{ $lead->phone }}</span>
-                                                <svg class="w-2.5 h-2.5 text-gray-400 group-hover:text-indigo-600 opacity-0 group-hover:opacity-100 transition shrink-0"
-                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                                </svg>
                                             </button>
                                         </div>
                                     @endif
@@ -564,7 +495,7 @@
                                     @endif
                                 </td>
 
-                                <!-- 4. Status / Why Not (Stacked) -->
+                                <!-- 4. Status / Why Not -->
                                 <td class="py-2.5 px-2.5 whitespace-nowrap">
                                     <span
                                         class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $lead->status_badge_class }}">
@@ -578,7 +509,7 @@
                                     @endif
                                 </td>
 
-                                <!-- 5. Product & Temp (Stacked) -->
+                                <!-- 5. Product & Temp -->
                                 <td class="py-2.5 px-2.5 whitespace-nowrap">
                                     <div class="font-medium text-gray-900 truncate max-w-[130px] text-[11px]"
                                         title="{{ $lead->interested_products ?? $lead->interested_service }}">
@@ -666,7 +597,7 @@
                                     @endif
                                 </td>
 
-                                <!-- 10. Existing Order Count (Categorized Breakdown) -->
+                                <!-- 10. Existing Order Count -->
                                 <td class="py-2.5 px-2.5 bg-indigo-50/30 border-x border-indigo-100 min-w-[190px]">
                                     @if ($orderCounts['total'] > 0)
                                         <div
@@ -676,52 +607,38 @@
                                         <div class="flex flex-wrap gap-1">
                                             @if ($orderCounts['erp'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-indigo-100 text-indigo-800 font-bold"
-                                                    title="Software / ERP Orders">
-                                                    ERP: {{ $orderCounts['erp'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-indigo-100 text-indigo-800 font-bold">ERP:
+                                                    {{ $orderCounts['erp'] }}</span>
                                             @endif
                                             @if ($orderCounts['website'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-blue-100 text-blue-800 font-bold"
-                                                    title="Website Orders">
-                                                    Web: {{ $orderCounts['website'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-blue-100 text-blue-800 font-bold">Web:
+                                                    {{ $orderCounts['website'] }}</span>
                                             @endif
                                             @if ($orderCounts['video'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-purple-100 text-purple-800 font-bold"
-                                                    title="Video Editing Orders">
-                                                    Video: {{ $orderCounts['video'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-purple-100 text-purple-800 font-bold">Video:
+                                                    {{ $orderCounts['video'] }}</span>
                                             @endif
                                             @if ($orderCounts['graphics'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-pink-100 text-pink-800 font-bold"
-                                                    title="Graphics Design Orders">
-                                                    Design: {{ $orderCounts['graphics'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-pink-100 text-pink-800 font-bold">Design:
+                                                    {{ $orderCounts['graphics'] }}</span>
                                             @endif
                                             @if ($orderCounts['smm'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-sky-100 text-sky-800 font-bold"
-                                                    title="SMM Orders">
-                                                    SMM: {{ $orderCounts['smm'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-sky-100 text-sky-800 font-bold">SMM:
+                                                    {{ $orderCounts['smm'] }}</span>
                                             @endif
                                             @if ($orderCounts['ads'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-amber-100 text-amber-800 font-bold"
-                                                    title="Ads Campaign Orders">
-                                                    Ads: {{ $orderCounts['ads'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-amber-100 text-amber-800 font-bold">Ads:
+                                                    {{ $orderCounts['ads'] }}</span>
                                             @endif
                                             @if ($orderCounts['others'] > 0)
                                                 <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-slate-100 text-slate-700 font-bold"
-                                                    title="Other Orders">
-                                                    Other: {{ $orderCounts['others'] }}
-                                                </span>
+                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-slate-100 text-slate-700 font-bold">Other:
+                                                    {{ $orderCounts['others'] }}</span>
                                             @endif
                                         </div>
                                     @else
@@ -856,7 +773,6 @@
             if (!text) return;
             const cleanText = text.trim();
 
-            // 1. Copy to clipboard
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(cleanText).catch(function() {
                     fallbackCopy(cleanText);
@@ -865,7 +781,6 @@
                 fallbackCopy(cleanText);
             }
 
-            // 2. Direct inline feedback on clicked text
             if (btn) {
                 const textSpan = btn.querySelector('.copy-target-text');
                 if (textSpan && !btn.dataset.isCopying) {
@@ -880,7 +795,6 @@
                 }
             }
 
-            // 3. Show prominent top-center floating toast
             showCopyToast(cleanText);
         }
 

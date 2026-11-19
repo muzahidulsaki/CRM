@@ -299,6 +299,15 @@
                         </div>
 
                         <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🟢
+                                {{ __('Service Provider WhatsApp') }}</label>
+                            <input type="number" name="meta[service_provider_whatsapp]"
+                                value="{{ old('meta.service_provider_whatsapp') }}"
+                                :disabled="orderType !== 'creative'" placeholder="e.g. 017XXXXXXXX / 9665XXXXXXX"
+                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                        </div>
+
+                        <div>
                             <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Starting Date') }}</label>
                             <input type="date" name="meta[starting_date]" value="{{ old('meta.starting_date') }}"
@@ -1035,8 +1044,8 @@
                             <!-- Website & Software Statuses -->
                             <template x-if="orderType === 'web_software'">
                                 <optgroup label="Software & Web Statuses">
-                                    @foreach (['New Order', 'Planning/ SRS', 'On Hold', 'In Development', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivered', 'Active','Deactivated ', 'Cancel', 'Support'] as $st)
-                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'New Order') === $st)>
+                                    @foreach (['Pending ', 'Planning/ SRS', 'On Hold', 'In Development', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivered', 'Active', 'Deactivated ', 'Cancel', 'Support'] as $st)
+                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>
                                             {{ __($st) }}</option>
                                     @endforeach
                                 </optgroup>

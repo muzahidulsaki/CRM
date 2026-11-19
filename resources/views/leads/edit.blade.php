@@ -109,14 +109,14 @@
                                 Cold</option>
 
                             <!-- নতুন যুক্ত করা Won অপশন -->
-                            <option value="Won"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Won' ? 'selected' : '' }}>
-                                🏆 Won</option>
+                            <option value="Win"
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win' ? 'selected' : '' }}>
+                                🏆 Win</option>
 
                             <!-- নতুন যুক্ত করা Won Hot অপশন -->
-                            <option value="Won Hot"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Won Hot' ? 'selected' : '' }}>
-                                🌟 Won Hot</option>
+                            <option value="Win Hot"
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win Hot' ? 'selected' : '' }}>
+                                🌟 Win Hot</option>
                         </select>
 
                         @error('lead_temperature')
