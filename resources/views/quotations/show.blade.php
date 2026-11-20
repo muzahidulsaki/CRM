@@ -137,10 +137,10 @@
                                         {{ rtrim(rtrim(number_format($item->quantity, 2), '0'), '.') }}
                                     </td>
                                     <td class="py-3.5 px-4 text-right font-medium text-gray-800 text-xs">
-                                        {{ __('BDT') }} {{ number_format($item->unit_price, 2) }}
+                                        {{ __('BDT') }} {{ number_format($item->unit_price) }}
                                     </td>
                                     <td class="py-3.5 px-4 text-right font-bold text-gray-900 text-xs">
-                                        {{ __('BDT') }} {{ number_format($item->total_price, 2) }}
+                                        {{ __('BDT') }} {{ number_format($item->total_price) }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -169,23 +169,23 @@
                     <div class="w-full sm:w-72 space-y-2 text-xs">
                         <div class="flex justify-between py-1 border-b border-gray-100">
                             <span class="text-gray-600">{{ __('Subtotal') }}:</span>
-                            <span class="font-bold text-gray-900">{{ __('BDT') }} {{ number_format($quotation->subtotal, 2) }}</span>
+                            <span class="font-bold text-gray-900">{{ __('BDT') }} {{ number_format($quotation->subtotal) }}</span>
                         </div>
                         @if($quotation->discount_amount > 0)
                             <div class="flex justify-between py-1 border-b border-gray-100 text-rose-600 font-medium">
                                 <span>{{ __('Discount') }}:</span>
-                                <span>- {{ __('BDT') }} {{ number_format($quotation->discount_amount, 2) }}</span>
+                                <span>- {{ __('BDT') }} {{ number_format($quotation->discount_amount) }}</span>
                             </div>
                         @endif
                         @if($quotation->tax_amount > 0)
                             <div class="flex justify-between py-1 border-b border-gray-100 text-gray-600">
                                 <span>{{ __('Tax / VAT') }}:</span>
-                                <span class="font-semibold text-gray-900">+ {{ __('BDT') }} {{ number_format($quotation->tax_amount, 2) }}</span>
+                                <span class="font-semibold text-gray-900">+ {{ __('BDT') }} {{ number_format($quotation->tax_amount) }}</span>
                             </div>
                         @endif
                         <div class="flex justify-between py-2 border-t-2 border-gray-900 text-sm font-extrabold text-indigo-900">
                             <span>{{ __('Total Payable') }}:</span>
-                            <span class="text-base">{{ __('BDT') }} {{ number_format($quotation->total_amount, 2) }}</span>
+                            <span class="text-base">{{ __('BDT') }} {{ number_format($quotation->total_amount) }}</span>
                         </div>
                     </div>
                 </div>

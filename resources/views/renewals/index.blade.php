@@ -135,7 +135,7 @@
                                         </div>
                                     </td>
                                     <td class="px-5 py-3.5 whitespace-nowrap text-right font-black text-slate-900">
-                                        {{ __('BDT') }} {{ number_format($ren->renewal_fee, 2) }}
+                                        {{ __('BDT') }} {{ number_format($ren->renewal_fee) }}
                                     </td>
                                     <td class="px-5 py-3.5 whitespace-nowrap text-center">
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border {{ $ren->status_badge_color }}">

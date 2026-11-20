@@ -63,7 +63,7 @@
                     <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center min-w-[200px]">
                         <span class="text-xs uppercase font-bold text-slate-300 tracking-wider">Net Profit</span>
                         <div class="text-3xl font-black mt-1 {{ $summary['net_profit'] >= 0 ? 'text-emerald-400' : 'text-rose-400' }}">
-                            {{ __('BDT') }} {{ number_format($summary['net_profit'], 2) }}
+                            {{ __('BDT') }} {{ number_format($summary['net_profit']) }}
                         </div>
                         <span class="text-[11px] text-slate-300 mt-0.5 block">
                             {{ $summary['net_profit'] >= 0 ? 'Surplus / Net Profit' : 'Deficit / Net Loss' }}
@@ -113,7 +113,7 @@
                             </span>
                         </div>
                         <div class="text-2xl font-black text-slate-900">
-                            {{ __('BDT') }} {{ number_format($dueAlerts['creative']['total_due'], 2) }}
+                            {{ __('BDT') }} {{ number_format($dueAlerts['creative']['total_due']) }}
                         </div>
                         <p class="text-[11px] text-slate-500 mt-1">Pending payments on video editing, graphic design, and creative services.</p>
                     </div>
@@ -130,7 +130,7 @@
                             </span>
                         </div>
                         <div class="text-2xl font-black text-slate-900">
-                            {{ __('BDT') }} {{ number_format($dueAlerts['website_initial']['total_due'], 2) }}
+                            {{ __('BDT') }} {{ number_format($dueAlerts['website_initial']['total_due']) }}
                         </div>
                         <p class="text-[11px] text-slate-500 mt-1">Remaining project milestones/installments on web and ERP software development.</p>
                     </div>
@@ -147,7 +147,7 @@
                             </span>
                         </div>
                         <div class="text-2xl font-black text-slate-900">
-                            {{ __('BDT') }} {{ number_format($dueAlerts['subscription_fee']['total_due'], 2) }}
+                            {{ __('BDT') }} {{ number_format($dueAlerts['subscription_fee']['total_due']) }}
                         </div>
                         <p class="text-[11px] text-slate-500 mt-1">Monthly/Yearly domain, hosting, maintenance, and ERP SaaS recurring dues.</p>
                     </div>
@@ -189,9 +189,9 @@
                                         <td class="px-4 py-2.5">
                                             <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-medium">{{ $item->service->name ?? $item->title }}</span>
                                         </td>
-                                        <td class="px-4 py-2.5 text-right font-medium text-slate-700">{{ __('BDT') }} {{ number_format($item->price, 2) }}</td>
-                                        <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">{{ __('BDT') }} {{ number_format($item->paid_amount, 2) }}</td>
-                                        <td class="px-4 py-2.5 text-right font-black text-rose-600">{{ __('BDT') }} {{ number_format($item->due_amount, 2) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-medium text-slate-700">{{ __('BDT') }} {{ number_format($item->price) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">{{ __('BDT') }} {{ number_format($item->paid_amount) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-black text-rose-600">{{ __('BDT') }} {{ number_format($item->due_amount) }}</td>
                                         <td class="px-4 py-2.5 text-center">
                                             @if($phoneClean)
                                                 <a href="https://wa.me/{{ $phoneClean }}?text={{ urlencode('Assalamu Alaikum ' . ($item->customer->name ?? '') . ', this is a gentle reminder regarding your pending due of BDT ' . number_format($item->due_amount, 2) . ' for Order #' . $item->order_number . '. Thank you!') }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition shadow-xs text-[11px]">
@@ -248,9 +248,9 @@
                                         <td class="px-4 py-2.5 font-medium text-slate-700">
                                             {{ $item->getMeta('subscription_system', 'Regular') }}
                                         </td>
-                                        <td class="px-4 py-2.5 text-right font-medium text-slate-700">{{ __('BDT') }} {{ number_format($item->price, 2) }}</td>
-                                        <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">{{ __('BDT') }} {{ number_format($item->paid_amount, 2) }}</td>
-                                        <td class="px-4 py-2.5 text-right font-black text-rose-600">{{ __('BDT') }} {{ number_format($item->due_amount, 2) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-medium text-slate-700">{{ __('BDT') }} {{ number_format($item->price) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">{{ __('BDT') }} {{ number_format($item->paid_amount) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-black text-rose-600">{{ __('BDT') }} {{ number_format($item->due_amount) }}</td>
                                         <td class="px-4 py-2.5 text-center">
                                             @if($phoneClean)
                                                 <a href="https://wa.me/{{ $phoneClean }}?text={{ urlencode('Assalamu Alaikum ' . ($item->customer->name ?? '') . ', this is an update from Projukti Sheba regarding the milestone due payment of BDT ' . number_format($item->due_amount, 2) . ' for Order #' . $item->order_number . '. Thank you!') }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition shadow-xs text-[11px]">
@@ -320,7 +320,7 @@
                                                 </div>
                                             @endif
                                         </td>
-                                        <td class="px-4 py-2.5 text-right font-black text-rose-600">{{ __('BDT') }} {{ number_format($item->renewal_fee, 2) }}</td>
+                                        <td class="px-4 py-2.5 text-right font-black text-rose-600">{{ __('BDT') }} {{ number_format($item->renewal_fee) }}</td>
                                         <td class="px-4 py-2.5 text-center">
                                             @if($isOverdue)
                                                 <span class="px-2 py-0.5 rounded text-[10px] font-black bg-rose-100 text-rose-800 uppercase">Overdue</span>
@@ -360,15 +360,15 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/></svg>
                         </div>
                     </div>
-                    <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($summary['total_inflow'], 2) }}</div>
+                    <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($summary['total_inflow']) }}</div>
                     <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
                         <div class="flex justify-between">
                             <span>Client Payments & Renewals:</span>
-                            <span class="font-bold text-slate-800">{{ __('BDT') }} {{ number_format($summary['total_client_income'], 2) }}</span>
+                            <span class="font-bold text-slate-800">{{ __('BDT') }} {{ number_format($summary['total_client_income']) }}</span>
                         </div>
                         <div class="flex justify-between text-amber-600">
                             <span>Pending Client Due:</span>
-                            <span class="font-semibold">{{ __('BDT') }} {{ number_format($summary['total_receivable_due'], 2) }}</span>
+                            <span class="font-semibold">{{ __('BDT') }} {{ number_format($summary['total_receivable_due']) }}</span>
                         </div>
                     </div>
                 </div>
@@ -381,15 +381,15 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"/></svg>
                         </div>
                     </div>
-                    <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($summary['total_outflow'], 2) }}</div>
+                    <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($summary['total_outflow']) }}</div>
                     <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
                         <div class="flex justify-between">
                             <span>Employee Payouts:</span>
-                            <span class="font-bold text-slate-800">{{ __('BDT') }} {{ number_format($summary['total_employee_payouts'], 2) }}</span>
+                            <span class="font-bold text-slate-800">{{ __('BDT') }} {{ number_format($summary['total_employee_payouts']) }}</span>
                         </div>
                         <div class="flex justify-between">
                             <span>Office & Server Expenses:</span>
-                            <span class="font-bold text-slate-800">{{ __('BDT') }} {{ number_format($summary['total_office_expenses'], 2) }}</span>
+                            <span class="font-bold text-slate-800">{{ __('BDT') }} {{ number_format($summary['total_office_expenses']) }}</span>
                         </div>
                     </div>
                 </div>
@@ -441,7 +441,7 @@
                                     <div class="text-[11px] text-slate-400">{{ $p->payment_no }} &bull; {{ $p->payment_method }} &bull; {{ $p->payment_date->format('d M, Y') }}</div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="font-black text-emerald-600 text-sm">{{ __('BDT') }} {{ number_format($p->amount, 2) }}</span>
+                                    <span class="font-black text-emerald-600 text-sm">{{ __('BDT') }} {{ number_format($p->amount) }}</span>
                                 </div>
                             </div>
                         @empty
@@ -467,7 +467,7 @@
                             <div>
                                 <div class="flex justify-between items-center mb-1">
                                     <span class="font-semibold text-slate-700">{{ $ec->category }}</span>
-                                    <span class="font-bold text-slate-900">{{ __('BDT') }} {{ number_format($ec->total, 2) }}</span>
+                                    <span class="font-bold text-slate-900">{{ __('BDT') }} {{ number_format($ec->total) }}</span>
                                 </div>
                                 @php
                                     $pct = $summary['total_office_expenses'] > 0 ? round(($ec->total / $summary['total_office_expenses']) * 100, 1) : 0;

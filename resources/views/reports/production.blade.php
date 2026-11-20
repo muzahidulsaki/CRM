@@ -56,7 +56,7 @@
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">{{ __('Total Video Billing Cost') }}</span>
-                    <div class="mt-2 text-3xl font-black text-emerald-600">{{ __('BDT') }} {{ number_format($data['total_video_cost'], 2) }}</div>
+                    <div class="mt-2 text-3xl font-black text-emerald-600">{{ __('BDT') }} {{ number_format($data['total_video_cost']) }}</div>
                     <p class="text-xs text-gray-500 mt-1">{{ __('Payable to video editors') }}</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
@@ -82,7 +82,7 @@
                                 </div>
                                 <div class="mt-3 pt-2 border-t flex justify-between items-center text-xs">
                                     <span class="font-bold text-blue-600">{{ number_format($stat['seconds']) }} {{ __('Seconds') }}</span>
-                                    <span class="font-bold text-emerald-600">{{ __('BDT') }} {{ number_format($stat['amount'], 2) }}</span>
+                                    <span class="font-bold text-emerald-600">{{ __('BDT') }} {{ number_format($stat['amount']) }}</span>
                                 </div>
                             </div>
                         @endforeach
@@ -121,8 +121,8 @@
                                     <td class="p-3.5 text-gray-600">{{ $vb->project->name ?? $vb->video_title ?? 'Direct Order' }}</td>
                                     <td class="p-3.5 font-mono">{{ sprintf('%02d:%02d', $vb->duration_minutes, $vb->duration_seconds) }}</td>
                                     <td class="p-3.5 font-bold text-blue-600 text-center">{{ $vb->total_seconds }}s</td>
-                                    <td class="p-3.5 text-right text-gray-700">{{ __('BDT') }} {{ number_format($vb->rate_per_second, 2) }}</td>
-                                    <td class="p-3.5 font-bold text-emerald-600 text-right">{{ __('BDT') }} {{ number_format($vb->total_payable, 2) }}</td>
+                                    <td class="p-3.5 text-right text-gray-700">{{ __('BDT') }} {{ number_format($vb->rate_per_second) }}</td>
+                                    <td class="p-3.5 font-bold text-emerald-600 text-right">{{ __('BDT') }} {{ number_format($vb->total_payable) }}</td>
                                     <td class="p-3.5 text-center">
                                         <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold {{ strtolower($vb->status) === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                                             {{ ucfirst($vb->status) }}

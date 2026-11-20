@@ -30,7 +30,7 @@
                         <span class="text-xs font-semibold">Total Invoiced</span>
                         <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
-                    <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($metrics['total_invoiced'], 2) }}</div>
+                    <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($metrics['total_invoiced']) }}</div>
                 </div>
 
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -38,7 +38,7 @@
                         <span class="text-xs font-semibold">Total Paid</span>
                         <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
-                    <div class="text-2xl font-black text-emerald-600">{{ __('BDT') }} {{ number_format($metrics['total_paid'], 2) }}</div>
+                    <div class="text-2xl font-black text-emerald-600">{{ __('BDT') }} {{ number_format($metrics['total_paid']) }}</div>
                     <p class="text-[11px] text-slate-400 mt-1">{{ $metrics['paid_invoices_count'] }} Invoices fully cleared</p>
                 </div>
 
@@ -47,7 +47,7 @@
                         <span class="text-xs font-semibold">Receivable Due</span>
                         <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
-                    <div class="text-2xl font-black text-amber-600">{{ __('BDT') }} {{ number_format($metrics['total_due'], 2) }}</div>
+                    <div class="text-2xl font-black text-amber-600">{{ __('BDT') }} {{ number_format($metrics['total_due']) }}</div>
                     <p class="text-[11px] text-slate-400 mt-1">{{ $metrics['due_invoices_count'] }} Invoices pending</p>
                 </div>
 
@@ -149,13 +149,13 @@
                                         {{ $inv->due_date->format('d M, Y') }}
                                     </td>
                                     <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-slate-900">
-                                        {{ __('BDT') }} {{ number_format($inv->total_amount, 2) }}
+                                        {{ __('BDT') }} {{ number_format($inv->total_amount) }}
                                     </td>
                                     <td class="px-5 py-3.5 whitespace-nowrap text-right text-emerald-600 font-semibold">
-                                        {{ __('BDT') }} {{ number_format($inv->paid_amount, 2) }}
+                                        {{ __('BDT') }} {{ number_format($inv->paid_amount) }}
                                     </td>
                                     <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold {{ $inv->due_amount > 0 ? 'text-amber-600' : 'text-slate-400' }}">
-                                        {{ __('BDT') }} {{ number_format($inv->due_amount, 2) }}
+                                        {{ __('BDT') }} {{ number_format($inv->due_amount) }}
                                     </td>
                                     <td class="px-5 py-3.5 whitespace-nowrap text-center">
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border {{ $inv->status_badge_color }}">

@@ -37,7 +37,7 @@
 
             <!-- Official Print-Ready Money Receipt -->
             <div class="bg-white rounded-2xl border-2 border-emerald-500 shadow-md p-8 sm:p-10 relative overflow-hidden print:border print:shadow-none print:p-6">
-                
+
                 <!-- Watermark Background (Soft 'PAID') -->
                 <div class="absolute right-12 top-20 text-emerald-100 font-black text-8xl pointer-events-none select-none -rotate-12 opacity-50">
                     PAID
@@ -70,7 +70,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between py-2 border-b border-slate-100">
                         <span class="text-slate-500 uppercase tracking-wider text-xs font-bold">Received With Thanks From:</span>
                         <span class="font-bold text-slate-900 text-sm sm:text-base">
-                            {{ $payment->customer->name }} 
+                            {{ $payment->customer->name }}
                             @if($payment->customer->company_name)
                                 ({{ $payment->customer->company_name }})
                             @endif
@@ -81,7 +81,7 @@
                         <span class="text-slate-500 uppercase tracking-wider text-xs font-bold">The Sum of (Amount):</span>
                         <div class="text-right">
                             <span class="text-xl sm:text-2xl font-black text-emerald-600">
-                                {{ __('BDT') }} {{ number_format($payment->amount, 2) }}
+                                {{ __('BDT') }} {{ number_format($payment->amount) }}
                             </span>
                             <span class="text-xs text-slate-400 block">BDT (Bangladeshi Taka)</span>
                         </div>
@@ -102,7 +102,7 @@
                             <span class="text-slate-500 uppercase tracking-wider text-xs font-bold">On Account Of / Bill Ref:</span>
                             <span class="font-bold text-slate-800">
                                 @if($payment->invoice)
-                                    Invoice #{{ $payment->invoice->invoice_no }} (Remaining Due: {{ __('BDT') }} {{ number_format($payment->invoice->due_amount, 2) }})
+                                    Invoice #{{ $payment->invoice->invoice_no }} (Remaining Due: {{ __('BDT') }} {{ number_format($payment->invoice->due_amount) }})
                                 @elseif($payment->order)
                                     Order #{{ $payment->order->order_code }}
                                 @endif

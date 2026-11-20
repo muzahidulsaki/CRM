@@ -62,7 +62,7 @@
                                 <option value="{{ $emp->id }}"
                                     data-rate="{{ $emp->salary_or_rate > 0 ? $emp->salary_or_rate : $defaultRate }}"
                                     {{ (old('employee_id') == $emp->id || ($preselectedTask && $preselectedTask->assignedUser?->employee?->id == $emp->id)) ? 'selected' : '' }}>
-                                    {{ $emp->user->name }} ({{ $emp->designation }}) - {{ __('Rate') }}: BDT {{ number_format($emp->salary_or_rate > 0 ? $emp->salary_or_rate : $defaultRate, 2) }}/{{ __('sec') }}
+                                    {{ $emp->user->name }} ({{ $emp->designation }}) - {{ __('Rate') }}: BDT {{ number_format($emp->salary_or_rate > 0 ? $emp->salary_or_rate : $defaultRate) }}/{{ __('sec') }}
                                 </option>
                             @endforeach
                         </select>
@@ -101,7 +101,7 @@
                         <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Rate per Second (BDT)') }} <span class="text-rose-500">*</span></label>
                         <input type="number" step="0.01" name="rate_per_second" id="rate_per_second" required value="{{ old('rate_per_second', $defaultRate) }}"
                             class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
-                        <p class="text-xs text-gray-400 mt-1">{{ __('Default rate') }}: BDT {{ number_format($defaultRate, 2) }}/{{ __('sec') }}</p>
+                        <p class="text-xs text-gray-400 mt-1">{{ __('Default rate') }}: BDT {{ number_format($defaultRate) }}/{{ __('sec') }}</p>
                     </div>
 
                     <!-- Number of Videos -->

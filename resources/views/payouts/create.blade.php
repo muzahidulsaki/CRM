@@ -44,7 +44,7 @@
                                     data-rate="{{ $emp->salary_or_rate }}"
                                     data-due="{{ $emp->current_due }}"
                                     {{ (old('employee_id', $selectedEmployee?->id) == $emp->id) ? 'selected' : '' }}>
-                                    {{ $emp->user->name }} ({{ $emp->designation }}) - {{ __('Due') }}: {{ __('BDT') }} {{ number_format($emp->current_due, 2) }}
+                                    {{ $emp->user->name }} ({{ $emp->designation }}) - {{ __('Due') }}: {{ __('BDT') }} {{ number_format($emp->current_due) }}
                                 </option>
                             @endforeach
                         </select>
@@ -84,7 +84,7 @@
                                             class="billing-checkbox rounded text-indigo-600 focus:ring-indigo-500">
                                         <span class="text-xs font-bold text-gray-900">{{ $selectedBilling->billing_code }} - {{ $selectedBilling->video_title }}</span>
                                     </div>
-                                    <span class="text-xs font-bold text-rose-600">{{ __('BDT') }} {{ number_format($selectedBilling->due_amount, 2) }}</span>
+                                    <span class="text-xs font-bold text-rose-600">{{ __('BDT') }} {{ number_format($selectedBilling->due_amount) }}</span>
                                 </label>
                             @else
                                 <p class="text-xs text-gray-400 italic">{{ __('Select a staff member to view pending video billings.') }}</p>

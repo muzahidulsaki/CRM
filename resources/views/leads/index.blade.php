@@ -221,14 +221,16 @@
                         <select name="existing_order"
                             class="w-full text-xs border-emerald-300 bg-emerald-50/40 rounded-lg py-1.5 focus:ring-emerald-500 focus:border-emerald-500">
                             <option value="">{{ __('All Leads') }}</option>
-                            <option value="has_orders" {{ request('existing_order') == 'has_orders' ? 'selected' : '' }}>✅ Has Orders</option>
-                            <option value="erp" {{ request('existing_order') == 'erp' ? 'selected' : '' }}>💻 ERP / Software</option>
-                            <option value="website" {{ request('existing_order') == 'website' ? 'selected' : '' }}>🌐 Website</option>
-                            <option value="video" {{ request('existing_order') == 'video' ? 'selected' : '' }}>🎬 Video Editing</option>
-                            <option value="graphics" {{ request('existing_order') == 'graphics' ? 'selected' : '' }}>🎨 Graphics</option>
-                            <option value="smm" {{ request('existing_order') == 'smm' ? 'selected' : '' }}>📱 SMM</option>
-                            <option value="ads" {{ request('existing_order') == 'ads' ? 'selected' : '' }}>📈 Ads</option>
-                            <option value="no_orders" {{ request('existing_order') == 'no_orders' ? 'selected' : '' }}>❌ No Prior Orders</option>
+                            <option value="has_orders" {{ request('existing_order') === 'has_orders' ? 'selected' : '' }}>✅ Has Any Orders</option>
+                            <option value="no_orders" {{ request('existing_order') === 'no_orders' ? 'selected' : '' }}>❌ No Prior Orders</option>
+
+                            @foreach(\App\Models\Lead::allServiceCategoriesGrouped() as $groupLabel => $cats)
+                                <optgroup label="{{ $groupLabel }}">
+                                    @foreach($cats as $cat)
+                                        <option value="{{ $cat }}" {{ request('existing_order') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endforeach
                         </select>
                     </div>
 
@@ -601,44 +603,22 @@
                                 <td class="py-2.5 px-2.5 bg-indigo-50/30 border-x border-indigo-100 min-w-[190px]">
                                     @if ($orderCounts['total'] > 0)
                                         <div
-                                            class="font-bold text-indigo-900 text-[11px] mb-0.5 flex items-center gap-1">
+                                            class="font-bold text-indigo-900 text-[11px] mb-1 flex items-center gap-1">
                                             <span>📦 Total: {{ $orderCounts['total'] }}</span>
                                         </div>
                                         <div class="flex flex-wrap gap-1">
-                                            @if ($orderCounts['erp'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-indigo-100 text-indigo-800 font-bold">ERP:
-                                                    {{ $orderCounts['erp'] }}</span>
-                                            @endif
-                                            @if ($orderCounts['website'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-blue-100 text-blue-800 font-bold">Web:
-                                                    {{ $orderCounts['website'] }}</span>
-                                            @endif
-                                            @if ($orderCounts['video'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-purple-100 text-purple-800 font-bold">Video:
-                                                    {{ $orderCounts['video'] }}</span>
-                                            @endif
-                                            @if ($orderCounts['graphics'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-pink-100 text-pink-800 font-bold">Design:
-                                                    {{ $orderCounts['graphics'] }}</span>
-                                            @endif
-                                            @if ($orderCounts['smm'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-sky-100 text-sky-800 font-bold">SMM:
-                                                    {{ $orderCounts['smm'] }}</span>
-                                            @endif
-                                            @if ($orderCounts['ads'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-amber-100 text-amber-800 font-bold">Ads:
-                                                    {{ $orderCounts['ads'] }}</span>
-                                            @endif
-                                            @if ($orderCounts['others'] > 0)
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] bg-slate-100 text-slate-700 font-bold">Other:
-                                                    {{ $orderCounts['others'] }}</span>
+                                            @if(!empty($orderCounts['items']))
+                                                @foreach($orderCounts['items'] as $item)
+                                                    <span
+                                                        class="px-1.5 py-0.5 rounded text-[10px] font-bold {{ $item['color'] ?? 'bg-slate-100 text-slate-700' }}"
+                                                        title="{{ $item['full_name'] ?? $item['short'] }}: {{ $item['count'] }}">
+                                                        {{ $item['short'] }}: {{ $item['count'] }}
+                                                    </span>
+                                                @endforeach
+                                            @else
+                                                <span class="px-1.5 py-0.5 rounded text-[10px] bg-indigo-100 text-indigo-800 font-bold">
+                                                    Orders: {{ $orderCounts['total'] }}
+                                                </span>
                                             @endif
                                         </div>
                                     @else

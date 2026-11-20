@@ -131,6 +131,9 @@ class LeadController extends Controller
             if ($existingOrder === 'has_orders') {
                 $query->where(function ($q) {
                     $q->whereHas('customer.orders')
+                      ->orWhereIn('id', function ($sub) {
+                          $sub->select('lead_id')->from('orders')->whereNotNull('lead_id')->whereNull('deleted_at');
+                      })
                       ->orWhereIn('phone', function ($sub) {
                           $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) {
                               $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
@@ -144,19 +147,52 @@ class LeadController extends Controller
                 });
             } elseif ($existingOrder === 'no_orders') {
                 $query->whereDoesntHave('customer.orders')
+                      ->whereNotIn('id', function ($sub) {
+                          $sub->select('lead_id')->from('orders')->whereNotNull('lead_id')->whereNull('deleted_at');
+                      })
                       ->whereNotIn('phone', function ($sub) {
                           $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) {
+                              $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
+                          });
+                      })
+                      ->whereNotIn('normalized_phone', function ($sub) {
+                          $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) {
                               $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
                           });
                       });
             } else {
                 $query->where(function ($q) use ($existingOrder) {
                     $q->whereHas('customer.orders', function ($oq) use ($existingOrder) {
-                        $oq->where('service_category', 'like', "%{$existingOrder}%");
+                        $oq->where('service_category', $existingOrder)
+                           ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                    })
+                    ->orWhereIn('id', function ($sub) use ($existingOrder) {
+                        $sub->select('lead_id')->from('orders')
+                            ->whereNotNull('lead_id')
+                            ->where(function ($catQ) use ($existingOrder) {
+                                $catQ->where('service_category', $existingOrder)
+                                     ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                            })
+                            ->whereNull('deleted_at');
                     })
                     ->orWhereIn('phone', function ($sub) use ($existingOrder) {
                         $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) use ($existingOrder) {
-                            $sub2->select('customer_id')->from('orders')->where('service_category', 'like', "%{$existingOrder}%")->whereNull('deleted_at');
+                            $sub2->select('customer_id')->from('orders')
+                                 ->where(function ($catQ) use ($existingOrder) {
+                                     $catQ->where('service_category', $existingOrder)
+                                          ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                                 })
+                                 ->whereNull('deleted_at');
+                        });
+                    })
+                    ->orWhereIn('normalized_phone', function ($sub) use ($existingOrder) {
+                        $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) use ($existingOrder) {
+                            $sub2->select('customer_id')->from('orders')
+                                 ->where(function ($catQ) use ($existingOrder) {
+                                     $catQ->where('service_category', $existingOrder)
+                                          ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                                 })
+                                 ->whereNull('deleted_at');
                         });
                     });
                 });

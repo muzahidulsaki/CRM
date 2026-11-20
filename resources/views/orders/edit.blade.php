@@ -611,7 +611,7 @@
                                                 </div>
                                             </div>
                                             <div class="font-mono font-bold text-emerald-700">BDT
-                                                {{ number_format($pay->amount, 2) }}</div>
+                                                {{ number_format($pay->amount) }}</div>
                                         </div>
                                     @endforeach
                                 </div>
@@ -998,7 +998,7 @@
                                                 </div>
                                             </div>
                                             <div class="font-mono font-bold text-emerald-700">BDT
-                                                {{ number_format($pay->amount, 2) }}</div>
+                                                {{ number_format($pay->amount) }}</div>
                                         </div>
                                     @endforeach
                                 </div>

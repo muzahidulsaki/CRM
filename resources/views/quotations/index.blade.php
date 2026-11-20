@@ -87,7 +87,7 @@
                                         {{ $quotation->valid_until ? $quotation->valid_until->format('d M, Y') : __('No Expiry') }}
                                     </td>
                                     <td class="py-3.5 px-4 font-bold text-gray-900">
-                                        {{ __('BDT') }} {{ number_format($quotation->total_amount, 2) }}
+                                        {{ __('BDT') }} {{ number_format($quotation->total_amount) }}
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $quotation->status === 'Accepted' ? 'bg-emerald-100 text-emerald-800' : ($quotation->status === 'Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-gray-100 text-gray-800') }}">

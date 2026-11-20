@@ -15,19 +15,19 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
                 <span class="text-xs font-bold uppercase text-slate-400 block">{{ __('Total Billed') }}</span>
                 <div class="text-2xl font-black text-slate-900 mt-1">
-                    {{ __('BDT') }} {{ number_format($summary['total_billed'], 2) }}
+                    {{ __('BDT') }} {{ number_format($summary['total_billed']) }}
                 </div>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
                 <span class="text-xs font-bold uppercase text-emerald-600 block">{{ __('Total Paid') }}</span>
                 <div class="text-2xl font-black text-emerald-700 mt-1">
-                    {{ __('BDT') }} {{ number_format($summary['total_paid'], 2) }}
+                    {{ __('BDT') }} {{ number_format($summary['total_paid']) }}
                 </div>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
                 <span class="text-xs font-bold uppercase text-rose-500 block">{{ __('Remaining Due Balance') }}</span>
                 <div class="text-2xl font-black text-rose-600 mt-1">
-                    {{ __('BDT') }} {{ number_format($summary['total_due'], 2) }}
+                    {{ __('BDT') }} {{ number_format($summary['total_due']) }}
                 </div>
             </div>
         </div>
@@ -63,20 +63,20 @@
                                     {{ $invoice->due_date ? $invoice->due_date->format('d M, Y') : 'N/A' }}
                                 </td>
                                 <td class="py-4 px-4 font-bold text-slate-900 text-right">
-                                    {{ __('BDT') }} {{ number_format($invoice->total_amount, 2) }}
+                                    {{ __('BDT') }} {{ number_format($invoice->total_amount) }}
                                 </td>
                                 <td class="py-4 px-4 text-emerald-600 font-semibold text-right">
-                                    {{ __('BDT') }} {{ number_format($invoice->paid_amount, 2) }}
+                                    {{ __('BDT') }} {{ number_format($invoice->paid_amount) }}
                                 </td>
                                 <td class="py-4 px-4 text-right">
                                     @if($invoice->due_amount > 0)
-                                        <span class="font-bold text-rose-600">{{ __('BDT') }} {{ number_format($invoice->due_amount, 2) }}</span>
+                                        <span class="font-bold text-rose-600">{{ __('BDT') }} {{ number_format($invoice->due_amount) }}</span>
                                     @else
                                         <span class="text-slate-400 font-semibold">{{ __('BDT 0.00') }}</span>
                                     @endif
                                 </td>
                                 <td class="py-4 px-4 text-center">
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold 
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold
                                         {{ $invoice->status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : ($invoice->status === 'Partially Paid' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-rose-50 text-rose-700 border border-rose-200') }}">
                                         {{ $invoice->status }}
                                     </span>

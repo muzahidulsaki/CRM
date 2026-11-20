@@ -96,18 +96,18 @@
                             class="bg-white p-3 rounded-xl border transition shadow-sm hover:shadow-md block shrink-0 w-56 {{ $isCurrentStatus ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'border-gray-200 hover:border-indigo-300' }}">
 
                             <div class="flex items-center justify-between">
-                                <span class="text-2xs font-bold text-gray-800 uppercase tracking-wider truncate"
+                                <span style="font-size: 12px" class="text-2xs font-bold text-gray-800 uppercase tracking-wider truncate"
                                     title="{{ __($st) }}">
                                     {{ __($st) }}
                                 </span>
-                                <span
+                                <span style="font-size: 12px"
                                     class="text-2xs font-mono font-bold px-1.5 py-0.2 rounded-full {{ $summary['count'] > 0 ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500' }}">
                                     {{ $summary['count'] }} {{ __('Orders') }}
                                 </span>
                             </div>
 
                             <div class="text-xs font-black font-mono text-gray-900 mt-1.5">
-                                BDT {{ number_format($summary['total_amount'], 2) }}
+                                BDT {{ number_format($summary['total_amount']) }}
                             </div>
 
                             <div
@@ -115,12 +115,12 @@
                                 <div>
                                     <span class="text-gray-400 text-[9px] block font-sans">{{ __('Paid:') }}</span>
                                     <span class="font-bold text-emerald-600">BDT
-                                        {{ number_format($summary['paid_amount'], 2) }}</span>
+                                        {{ number_format($summary['paid_amount']) }}</span>
                                 </div>
                                 <div class="text-right">
                                     <span class="text-gray-400 text-[9px] block font-sans">{{ __('Due:') }}</span>
                                     <span class="font-bold text-rose-600">BDT
-                                        {{ number_format($summary['due_amount'], 2) }}</span>
+                                        {{ number_format($summary['due_amount']) }}</span>
                                 </div>
                             </div>
                         </a>
@@ -130,64 +130,49 @@
         @endif
 
 
-        <!-- Subscription System Summary Breakdown Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
-            <!-- One-Time Payment Card -->
-            <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'One-Time Payment'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'One-Time Payment' ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'border-gray-200 hover:border-indigo-300' }}">
+        <!-- Due Payment Breakdown Cards -->
+        <div
+            class="grid grid-cols-1 {{ in_array($currentType, ['creative', 'ads']) ? 'max-w-md' : 'sm:grid-cols-3' }} gap-3">
+            <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
+                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20' }}">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-gray-800 uppercase tracking-wider">💵
-                        {{ __('One-Time Payment') }}</span>
-                    <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-mono">
-                        {{ $subscriptionSummaries['one_time']['count'] }} {{ __('Orders') }}
-                    </span>
+                    <span class="text-xs font-bold text-rose-800 uppercase tracking-wider">💳
+                        {{ __('Initial Due') }}</span>
+                    <span
+                        class="text-2xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono">{{ __('Project Due') }}</span>
                 </div>
-                <div class="text-xl font-black font-mono text-gray-900 mt-2">
-                    BDT {{ number_format($subscriptionSummaries['one_time']['total'], 2) }}
-                </div>
-                <div class="text-2xs font-mono text-rose-600 mt-1">
-                    {{ __('Due:') }} BDT {{ number_format($subscriptionSummaries['one_time']['due'], 2) }}
-                </div>
+                <div class="text-2xl font-black font-mono text-rose-600 mt-2">BDT
+                    {{ number_format($metrics['initial_due']) }}</div>
             </a>
 
-            <!-- Monthly Subscription Card -->
-            <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'Monthly Subscription'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'Monthly Subscription' ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-gray-200 hover:border-amber-300' }}">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️
-                        {{ __('Monthly Subscription') }}</span>
-                    <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono">
-                        {{ $subscriptionSummaries['monthly']['count'] }} {{ __('Orders') }}
-                    </span>
-                </div>
-                <div class="text-xl font-black font-mono text-gray-900 mt-2">
-                    BDT {{ number_format($subscriptionSummaries['monthly']['total'], 2) }}
-                </div>
-                <div class="text-2xs font-mono text-rose-600 mt-1">
-                    {{ __('Due:') }} BDT {{ number_format($subscriptionSummaries['monthly']['due'], 2) }}
-                </div>
-            </a>
+            @if (!in_array($currentType, ['creative', 'ads']))
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
+                    class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20' }}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️
+                            {{ __('Monthly Due') }}</span>
+                        <span
+                            class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono">{{ __('Monthly Service') }}</span>
+                    </div>
+                    <div class="text-2xl font-black font-mono text-amber-600 mt-2">BDT
+                        {{ number_format($metrics['monthly_due']) }}</div>
+                </a>
 
-            <!-- Yearly Subscription Card -->
-            <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'Yearly Subscription'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'Yearly Subscription' ? 'border-purple-600 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-gray-200 hover:border-purple-300' }}">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅
-                        {{ __('Yearly Subscription') }}</span>
-                    <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-mono">
-                        {{ $subscriptionSummaries['yearly']['count'] }} {{ __('Orders') }}
-                    </span>
-                </div>
-                <div class="text-xl font-black font-mono text-gray-900 mt-2">
-                    BDT {{ number_format($subscriptionSummaries['yearly']['total'], 2) }}
-                </div>
-                <div class="text-2xs font-mono text-rose-600 mt-1">
-                    {{ __('Due:') }} BDT {{ number_format($subscriptionSummaries['yearly']['due'], 2) }}
-                </div>
-            </a>
-
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
+                    class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20' }}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅
+                            {{ __('Yearly Due') }}</span>
+                        <span
+                            class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-mono">{{ __('Renewal Fee') }}</span>
+                    </div>
+                    <div class="text-2xl font-black font-mono text-purple-600 mt-2">BDT
+                        {{ number_format($metrics['yearly_due']) }}</div>
+                </a>
+            @endif
         </div>
+
 
 
         <!-- Filters & Search -->
@@ -508,10 +493,10 @@
 
                                     <td class="py-3.5 px-4 whitespace-nowrap font-mono">
                                         <div class="font-bold text-gray-900">{{ __('BDT') }}
-                                            {{ number_format($order->total_amount, 2) }}</div>
+                                            {{ number_format($order->total_amount) }}</div>
 
                                         <div class="text-2xs text-emerald-600">{{ __('Paid') }}:
-                                            {{ __('BDT') }} {{ number_format($order->paid_amount, 2) }}</div>
+                                            {{ __('BDT') }} {{ number_format($order->paid_amount) }}</div>
 
                                         @php
                                             // মোট টাকা এবং পেইড টাকার পার্থক্য বের করা
@@ -522,14 +507,14 @@
                                             <!-- যদি বকেয়া বা ডিউ থাকে -->
                                             <div class="text-2xs text-rose-600 font-bold">
                                                 {{ __('Due') }}: {{ __('BDT') }}
-                                                {{ number_format($balance, 2) }}
+                                                {{ number_format($balance) }}
                                             </div>
                                         @elseif ($balance < 0)
                                             <!-- যদি ক্লায়েন্ট অতিরিক্ত টাকা (Over-paid / Advance) দিয়ে দেয় -->
                                             <div class="text-2xs text-amber-600 font-bold"
                                                 title="Client has overpaid">
                                                 {{ __('Over-paid') }}: {{ __('BDT') }}
-                                                {{ number_format(abs($balance), 2) }}
+                                                {{ number_format(abs($balance)) }}
                                             </div>
                                         @else
                                             <!-- যদি একদম মিলে যায় -->
@@ -605,7 +590,7 @@
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Client & Contact Info') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Domain') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Initial Next Due Pay Date') }}</th>
-                               <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
+                                <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription System') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription / Renew Fee') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Monthly Due') }}</th>
@@ -759,10 +744,10 @@
 
                                     <td class="py-3.5 px-4 whitespace-nowrap font-mono">
                                         <div class="font-bold text-gray-900">{{ __('BDT') }}
-                                            {{ number_format($order->total_amount, 2) }}</div>
+                                            {{ number_format($order->total_amount) }}</div>
 
                                         <div class="text-2xs text-emerald-600">{{ __('Paid') }}:
-                                            {{ __('BDT') }} {{ number_format($order->paid_amount, 2) }}</div>
+                                            {{ __('BDT') }} {{ number_format($order->paid_amount) }}</div>
 
                                         @php
                                             // মোট টাকা এবং পেইড টাকার পার্থক্য বের করা
@@ -773,14 +758,14 @@
                                             <!-- যদি বকেয়া বা ডিউ থাকে -->
                                             <div class="text-2xs text-rose-600 font-bold">
                                                 {{ __('Due') }}: {{ __('BDT') }}
-                                                {{ number_format($balance, 2) }}
+                                                {{ number_format($balance) }}
                                             </div>
                                         @elseif ($balance < 0)
                                             <!-- যদি ক্লায়েন্ট অতিরিক্ত টাকা (Over-paid / Advance) দিয়ে দেয় -->
                                             <div class="text-2xs text-amber-600 font-bold"
                                                 title="Client has overpaid">
-                                                 {{ __('Over-paid') }}: {{ __('BDT') }}
-                                                {{ number_format(abs($balance), 2) }}
+                                                {{ __('Over-paid') }}: {{ __('BDT') }}
+                                                {{ number_format(abs($balance)) }}
                                             </div>
                                         @else
                                             <!-- যদি একদম মিলে যায় -->
@@ -1181,10 +1166,10 @@
 
                                     <td class="py-3.5 px-4 whitespace-nowrap font-mono">
                                         <div class="font-bold text-gray-900">{{ __('BDT') }}
-                                            {{ number_format($order->total_amount, 2) }}</div>
+                                            {{ number_format($order->total_amount) }}</div>
 
                                         <div class="text-2xs text-emerald-600">{{ __('Paid') }}:
-                                            {{ __('BDT') }} {{ number_format($order->paid_amount, 2) }}</div>
+                                            {{ __('BDT') }} {{ number_format($order->paid_amount) }}</div>
 
                                         @php
                                             // মোট টাকা এবং পেইড টাকার পার্থক্য বের করা
@@ -1195,14 +1180,14 @@
                                             <!-- যদি বকেয়া বা ডিউ থাকে -->
                                             <div class="text-2xs text-rose-600 font-bold">
                                                 {{ __('Due') }}: {{ __('BDT') }}
-                                                {{ number_format($balance, 2) }}
+                                                {{ number_format($balance) }}
                                             </div>
                                         @elseif ($balance < 0)
                                             <!-- যদি ক্লায়েন্ট অতিরিক্ত টাকা (Over-paid / Advance) দিয়ে দেয় -->
                                             <div class="text-2xs text-amber-600 font-bold"
                                                 title="Client has overpaid">
                                                 {{ __('Over-paid') }}: {{ __('BDT') }}
-                                                {{ number_format(abs($balance), 2) }}
+                                                {{ number_format(abs($balance)) }}
                                             </div>
                                         @else
                                             <!-- যদি একদম মিলে যায় -->

@@ -46,19 +46,19 @@
                 <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     {{ __('Total Contract Value') }}</div>
                 <div class="text-2xl font-black text-gray-900 mt-1">{{ __('BDT') }}
-                    {{ number_format($order->total_amount, 2) }}</div>
+                    {{ number_format($order->total_amount) }}</div>
             </div>
 
             <div class="bg-white p-5 rounded-2xl border border-emerald-200 bg-emerald-50/30 shadow-sm">
                 <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">{{ __('Paid') }}</div>
                 <div class="text-2xl font-black text-emerald-700 mt-1">{{ __('BDT') }}
-                    {{ number_format($order->paid_amount, 2) }}</div>
+                    {{ number_format($order->paid_amount) }}</div>
             </div>
 
             <div class="bg-white p-5 rounded-2xl border border-rose-200 bg-rose-50/30 shadow-sm">
                 <div class="text-xs font-semibold text-rose-700 uppercase tracking-wider">{{ __('Due') }}</div>
                 <div class="text-2xl font-black text-rose-600 mt-1">{{ __('BDT') }}
-                    {{ number_format($order->due_amount, 2) }}</div>
+                    {{ number_format($order->due_amount) }}</div>
             </div>
         </div>
 
@@ -360,7 +360,7 @@
                                         <td class="py-2.5 px-3">{{ $pmt->payment_date?->format('d M, Y') }}</td>
                                         <td
                                             class="py-2.5 px-3 font-mono font-bold {{ $pmt->amount < 0 ? 'text-rose-600' : 'text-emerald-700' }}">
-                                            BDT {{ number_format($pmt->amount, 2) }}
+                                            BDT {{ number_format($pmt->amount) }}
                                         </td>
                                         <td class="py-2.5 px-3 font-semibold">{{ $pmt->payment_method }}</td>
                                         <td class="py-2.5 px-3 text-right">
@@ -393,7 +393,7 @@
                                             <div class="flex items-center gap-2">
                                                 <span
                                                     class="{{ $netPaidTotal < 0 ? 'text-rose-600' : 'text-emerald-700' }}">
-                                                    BDT {{ number_format($netPaidTotal, 2) }}
+                                                    BDT {{ number_format($netPaidTotal) }}
                                                 </span>
 
                                                 <!-- Plus / Minus Status Indicator -->
@@ -401,7 +401,7 @@
                                                     <span
                                                         class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-amber-100 text-amber-800">
                                                         ⚡ Plus (Over-paid / Advance: BDT
-                                                        {{ number_format($netPaidTotal - $contractValue, 2) }})
+                                                        {{ number_format($netPaidTotal - $contractValue) }})
                                                     </span>
                                                 @elseif($netPaidTotal == $contractValue)
                                                     <span
@@ -412,7 +412,7 @@
                                                     <span
                                                         class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-rose-100 text-rose-800">
                                                         📉 Minus (Due: BDT
-                                                        {{ number_format($contractValue - $netPaidTotal, 2) }})
+                                                        {{ number_format($contractValue - $netPaidTotal) }})
                                                     </span>
                                                 @endif
                                             </div>

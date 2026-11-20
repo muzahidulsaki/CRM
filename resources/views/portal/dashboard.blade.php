@@ -2,7 +2,7 @@
     <x-slot name="title">{{ __('Dashboard') }}</x-slot>
 
     <!-- Welcome Hero Banner -->
-    <div class="rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden" 
+    <div class="rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
          style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
@@ -34,7 +34,7 @@
 
     <!-- 4 Stats Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-6">
-        
+
         <!-- Active Projects -->
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition">
             <div class="flex items-center justify-between text-indigo-600">
@@ -72,7 +72,7 @@
                 </div>
             </div>
             <div class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-                {{ __('BDT') }} {{ number_format($stats['total_due'], 2) }}
+                {{ __('BDT') }} {{ number_format($stats['total_due']) }}
             </div>
             <div class="text-xs text-slate-500 mt-1">
                 <span>{{ $stats['unpaid_invoices_count'] }} {{ __('unpaid/partial invoices') }}</span>
@@ -97,7 +97,7 @@
 
     <!-- Main Content 2-Column Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-        
+
         <!-- Left 2 Cols: My Active Projects -->
         <div class="lg:col-span-2 space-y-6">
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
@@ -134,7 +134,7 @@
                                 </div>
 
                                 <div class="flex items-center gap-3">
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold 
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold
                                         @if($project->status === 'Completed') bg-emerald-50 text-emerald-700 border border-emerald-200
                                         @elseif($project->status === 'In Progress') bg-blue-50 text-blue-700 border border-blue-200
                                         @elseif($project->status === 'Testing' || $project->status === 'QA/Review') bg-purple-50 text-purple-700 border border-purple-200
@@ -169,7 +169,7 @@
 
         <!-- Right 1 Col: Recent Invoices & Support Tickets -->
         <div class="space-y-6">
-            
+
             <!-- Invoices Summary -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
                 <div class="p-5 border-b border-slate-100 flex items-center justify-between">
@@ -189,8 +189,8 @@
                                 <span class="text-slate-400 text-[11px]">{{ $inv->issue_date ? $inv->issue_date->format('d M, Y') : '' }}</span>
                             </div>
                             <div class="text-right">
-                                <div class="font-black text-slate-900">{{ __('BDT') }} {{ number_format($inv->total_amount, 2) }}</div>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold 
+                                <div class="font-black text-slate-900">{{ __('BDT') }} {{ number_format($inv->total_amount) }}</div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold
                                     {{ $inv->status === 'Paid' ? 'bg-emerald-50 text-emerald-700' : ($inv->status === 'Partially Paid' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700') }}">
                                     {{ $inv->status }}
                                 </span>
@@ -218,7 +218,7 @@
                         <div class="p-4 text-xs space-y-1.5">
                             <div class="flex items-center justify-between">
                                 <span class="font-mono text-[10px] font-bold text-slate-500">{{ $ticket->ticket_no }}</span>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold 
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold
                                     @if($ticket->status === 'Resolved' || $ticket->status === 'Closed') bg-emerald-50 text-emerald-700
                                     @elseif($ticket->status === 'New') bg-blue-50 text-blue-700
                                     @else bg-amber-50 text-amber-700 @endif">

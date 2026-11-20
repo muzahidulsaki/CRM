@@ -404,32 +404,18 @@
                             </span>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="p-2 rounded-lg bg-indigo-50/60 border border-indigo-100 flex items-center justify-between">
-                                <span class="text-indigo-900 font-medium">Software / ERP:</span>
-                                <strong class="text-indigo-700 font-bold text-sm">{{ $orderCounts['erp'] }}</strong>
+                        @if(!empty($orderCounts['items']))
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                @foreach($orderCounts['items'] as $item)
+                                    <div class="px-3 py-1.5 rounded-lg border flex items-center gap-2 {{ $item['color'] }}">
+                                        <span class="font-semibold">{{ $item['full_name'] ?? $item['short'] }}:</span>
+                                        <strong class="font-bold text-sm">{{ $item['count'] }}</strong>
+                                    </div>
+                                @endforeach
                             </div>
-                            <div class="p-2 rounded-lg bg-blue-50/60 border border-blue-100 flex items-center justify-between">
-                                <span class="text-blue-900 font-medium">Website:</span>
-                                <strong class="text-blue-700 font-bold text-sm">{{ $orderCounts['website'] }}</strong>
-                            </div>
-                            <div class="p-2 rounded-lg bg-purple-50/60 border border-purple-100 flex items-center justify-between">
-                                <span class="text-purple-900 font-medium">Video Edit:</span>
-                                <strong class="text-purple-700 font-bold text-sm">{{ $orderCounts['video'] }}</strong>
-                            </div>
-                            <div class="p-2 rounded-lg bg-pink-50/60 border border-pink-100 flex items-center justify-between">
-                                <span class="text-pink-900 font-medium">Graphics:</span>
-                                <strong class="text-pink-700 font-bold text-sm">{{ $orderCounts['graphics'] }}</strong>
-                            </div>
-                            <div class="p-2 rounded-lg bg-sky-50/60 border border-sky-100 flex items-center justify-between">
-                                <span class="text-sky-900 font-medium">SMM / Social:</span>
-                                <strong class="text-sky-700 font-bold text-sm">{{ $orderCounts['smm'] }}</strong>
-                            </div>
-                            <div class="p-2 rounded-lg bg-amber-50/60 border border-amber-100 flex items-center justify-between">
-                                <span class="text-amber-900 font-medium">Ads Campaign:</span>
-                                <strong class="text-amber-700 font-bold text-sm">{{ $orderCounts['ads'] }}</strong>
-                            </div>
-                        </div>
+                        @else
+                            <div class="text-xs text-gray-400 italic text-center py-2">{{ __('No prior orders found.') }}</div>
+                        @endif
 
                         @if($lead->customer && $lead->customer->orders->count() > 0)
                             <div class="pt-2 border-t">
@@ -462,7 +448,7 @@
                                     </div>
                                     <div class="flex justify-between items-center mt-1 text-xs">
                                         <span class="text-gray-500">{{ $quotation->quotation_date->format('d M, Y') }}</span>
-                                        <span class="font-bold text-gray-900">{{ __('BDT') }} {{ number_format($quotation->total_amount, 2) }}</span>
+                                        <span class="font-bold text-gray-900">{{ __('BDT') }} {{ number_format($quotation->total_amount) }}</span>
                                     </div>
                                 </a>
                             @empty

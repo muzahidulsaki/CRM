@@ -47,24 +47,24 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">{{ __('Total Cash Inflow (Inflow)') }}</span>
-                    <div class="mt-2 text-3xl font-black text-emerald-600">{{ __('BDT') }} {{ number_format($data['total_inflow'], 2) }}</div>
+                    <div class="mt-2 text-3xl font-black text-emerald-600">{{ __('BDT') }} {{ number_format($data['total_inflow']) }}</div>
                     <p class="text-xs text-gray-500 mt-1">{{ __('Payment receipts & collections') }}</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">{{ __('Total Cash Outflow (Outflow)') }}</span>
-                    <div class="mt-2 text-3xl font-black text-rose-600">{{ __('BDT') }} {{ number_format($data['total_outflow'], 2) }}</div>
+                    <div class="mt-2 text-3xl font-black text-rose-600">{{ __('BDT') }} {{ number_format($data['total_outflow']) }}</div>
                     <p class="text-xs text-gray-500 mt-1">{{ __('Office expenses + payroll') }}</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">{{ __('Net Profit / Loss (Net Profit)') }}</span>
                     <div class="mt-2 text-3xl font-black {{ $data['net_profit'] >= 0 ? 'text-emerald-600' : 'text-rose-600' }}">
-                        {{ $data['net_profit'] >= 0 ? '+' : '' }}{{ __('BDT') }} {{ number_format($data['net_profit'], 2) }}
+                        {{ $data['net_profit'] >= 0 ? '+' : '' }}{{ __('BDT') }} {{ number_format($data['net_profit']) }}
                     </div>
                     <p class="text-xs text-gray-500 mt-1">{{ __('Inflow - Outflow') }}</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">{{ __('Total Outstanding Due (Due)') }}</span>
-                    <div class="mt-2 text-3xl font-black text-amber-600">{{ __('BDT') }} {{ number_format($data['aging']['total_due'], 2) }}</div>
+                    <div class="mt-2 text-3xl font-black text-amber-600">{{ __('BDT') }} {{ number_format($data['aging']['total_due']) }}</div>
                     <p class="text-xs text-gray-500 mt-1">{{ __('Outstanding balance from customers') }}</p>
                 </div>
             </div>
@@ -84,22 +84,22 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div class="p-4 rounded-xl border border-emerald-100 bg-emerald-50/50">
                         <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">0 - 30 {{ __('Days (Current)') }}</span>
-                        <div class="text-2xl font-black text-emerald-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['current'], 2) }}</div>
+                        <div class="text-2xl font-black text-emerald-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['current']) }}</div>
                         <p class="text-[11px] text-gray-500 mt-0.5">{{ __('Within normal terms') }}</p>
                     </div>
                     <div class="p-4 rounded-xl border border-amber-100 bg-amber-50/50">
                         <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">31 - 60 {{ __('Days') }}</span>
-                        <div class="text-2xl font-black text-amber-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['days_31_60'], 2) }}</div>
+                        <div class="text-2xl font-black text-amber-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['days_31_60']) }}</div>
                         <p class="text-[11px] text-gray-500 mt-0.5">{{ __('Follow-up required') }}</p>
                     </div>
                     <div class="p-4 rounded-xl border border-orange-100 bg-orange-50/50">
                         <span class="text-xs font-bold text-orange-800 uppercase tracking-wider">61 - 90 {{ __('Days') }}</span>
-                        <div class="text-2xl font-black text-orange-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['days_61_90'], 2) }}</div>
+                        <div class="text-2xl font-black text-orange-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['days_61_90']) }}</div>
                         <p class="text-[11px] text-gray-500 mt-0.5">{{ __('Send urgent reminder') }}</p>
                     </div>
                     <div class="p-4 rounded-xl border border-rose-100 bg-rose-50/50">
                         <span class="text-xs font-bold text-rose-800 uppercase tracking-wider">90+ {{ __('Days (Overdue)') }}</span>
-                        <div class="text-2xl font-black text-rose-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['over_90'], 2) }}</div>
+                        <div class="text-2xl font-black text-rose-700 mt-1">{{ __('BDT') }} {{ number_format($data['aging']['over_90']) }}</div>
                         <p class="text-[11px] text-rose-600 font-semibold mt-0.5">{{ __('High-risk delinquency') }}</p>
                     </div>
                 </div>
@@ -133,7 +133,7 @@
                                                 {{ $item['bracket'] }}
                                             </span>
                                         </td>
-                                        <td class="p-2.5 text-right font-bold text-rose-600">{{ __('BDT') }} {{ number_format($item['invoice']->due_amount, 2) }}</td>
+                                        <td class="p-2.5 text-right font-bold text-rose-600">{{ __('BDT') }} {{ number_format($item['invoice']->due_amount) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -156,7 +156,7 @@
                             @endphp
                             <div class="p-4 rounded-xl border border-gray-100 bg-gray-50/60">
                                 <div class="text-xs font-bold text-gray-600">{{ $cat }}</div>
-                                <div class="text-xl font-black text-gray-900 mt-1">{{ __('BDT') }} {{ number_format($total, 2) }}</div>
+                                <div class="text-xl font-black text-gray-900 mt-1">{{ __('BDT') }} {{ number_format($total) }}</div>
                                 <div class="mt-2 w-full bg-gray-200 rounded-full h-1.5">
                                     <div class="bg-rose-500 h-1.5 rounded-full" style="width: {{ $pct }}%"></div>
                                 </div>

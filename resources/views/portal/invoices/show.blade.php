@@ -19,7 +19,7 @@
 
         <!-- Official Printable Invoice Sheet -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12 shadow-sm max-w-4xl mx-auto" id="printable-invoice">
-            
+
             <!-- Header: Company & Invoice Info -->
             <div class="flex flex-col sm:flex-row justify-between items-start gap-6 border-b border-slate-200 pb-8">
                 <div>
@@ -91,16 +91,16 @@
                                 <td class="py-3 px-2 text-slate-400">{{ $idx + 1 }}</td>
                                 <td class="py-3 px-2 font-semibold text-slate-900">{{ $item->description ?? $item->item_name }}</td>
                                 <td class="py-3 px-2 text-center text-slate-600">{{ $item->quantity ?? 1 }}</td>
-                                <td class="py-3 px-2 text-right text-slate-700">{{ __('BDT') }} {{ number_format($item->unit_price ?? $item->rate, 2) }}</td>
-                                <td class="py-3 px-2 text-right font-bold text-slate-900">{{ __('BDT') }} {{ number_format($item->total ?? ($item->quantity * $item->unit_price), 2) }}</td>
+                                <td class="py-3 px-2 text-right text-slate-700">{{ __('BDT') }} {{ number_format($item->unit_price ?? $item->rate) }}</td>
+                                <td class="py-3 px-2 text-right font-bold text-slate-900">{{ __('BDT') }} {{ number_format($item->total ?? ($item->quantity * $item->unit_price)) }}</td>
                             </tr>
                         @empty
                             <tr>
                                 <td class="py-3 px-2 text-slate-400">1</td>
                                 <td class="py-3 px-2 font-semibold text-slate-900">{{ __('Contracted Digital/IT Services as agreed') }}</td>
                                 <td class="py-3 px-2 text-center text-slate-600">1</td>
-                                <td class="py-3 px-2 text-right text-slate-700">{{ __('BDT') }} {{ number_format($invoice->subtotal, 2) }}</td>
-                                <td class="py-3 px-2 text-right font-bold text-slate-900">{{ __('BDT') }} {{ number_format($invoice->subtotal, 2) }}</td>
+                                <td class="py-3 px-2 text-right text-slate-700">{{ __('BDT') }} {{ number_format($invoice->subtotal) }}</td>
+                                <td class="py-3 px-2 text-right font-bold text-slate-900">{{ __('BDT') }} {{ number_format($invoice->subtotal) }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -122,36 +122,36 @@
                 <div class="w-full sm:w-64 space-y-2 text-xs">
                     <div class="flex justify-between py-1 text-slate-600">
                         <span>{{ __('Subtotal') }}:</span>
-                        <strong class="text-slate-900">{{ __('BDT') }} {{ number_format($invoice->subtotal, 2) }}</strong>
+                        <strong class="text-slate-900">{{ __('BDT') }} {{ number_format($invoice->subtotal) }}</strong>
                     </div>
 
                     @if($invoice->discount_amount > 0)
                         <div class="flex justify-between py-1 text-emerald-600 font-semibold">
                             <span>{{ __('Discount') }}:</span>
-                            <span>- {{ __('BDT') }} {{ number_format($invoice->discount_amount, 2) }}</span>
+                            <span>- {{ __('BDT') }} {{ number_format($invoice->discount_amount) }}</span>
                         </div>
                     @endif
 
                     @if($invoice->tax_amount > 0)
                         <div class="flex justify-between py-1 text-slate-600">
                             <span>{{ __('Tax / VAT') }}:</span>
-                            <span>+ {{ __('BDT') }} {{ number_format($invoice->tax_amount, 2) }}</span>
+                            <span>+ {{ __('BDT') }} {{ number_format($invoice->tax_amount) }}</span>
                         </div>
                     @endif
 
                     <div class="flex justify-between py-2 border-t-2 border-slate-800 text-sm font-black text-slate-900">
                         <span>{{ __('Total') }}:</span>
-                        <span>{{ __('BDT') }} {{ number_format($invoice->total_amount, 2) }}</span>
+                        <span>{{ __('BDT') }} {{ number_format($invoice->total_amount) }}</span>
                     </div>
 
                     <div class="flex justify-between py-1 text-emerald-700 font-bold">
                         <span>{{ __('Paid Amount') }}:</span>
-                        <span>{{ __('BDT') }} {{ number_format($invoice->paid_amount, 2) }}</span>
+                        <span>{{ __('BDT') }} {{ number_format($invoice->paid_amount) }}</span>
                     </div>
 
                     <div class="flex justify-between py-2 bg-slate-50 p-2 rounded-lg font-black {{ $invoice->due_amount > 0 ? 'text-rose-600' : 'text-emerald-700' }}">
                         <span>{{ __('Balance Due') }}:</span>
-                        <span>{{ __('BDT') }} {{ number_format($invoice->due_amount, 2) }}</span>
+                        <span>{{ __('BDT') }} {{ number_format($invoice->due_amount) }}</span>
                     </div>
                 </div>
             </div>

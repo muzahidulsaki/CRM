@@ -168,13 +168,13 @@
                                             {{ $bill->duration_minutes }}m {{ $bill->duration_seconds }}s
                                         </div>
                                         <div class="text-xs text-indigo-600">
-                                            {{ number_format($bill->total_seconds) }} {{ __('sec') }} &times; BDT {{ number_format($bill->rate_per_second, 2) }}
+                                            {{ number_format($bill->total_seconds) }} {{ __('sec') }} &times; BDT {{ number_format($bill->rate_per_second) }}
                                         </div>
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <div class="font-black text-gray-900">BDT {{ number_format($bill->total_payable, 2) }}</div>
+                                        <div class="font-black text-gray-900">BDT {{ number_format($bill->total_payable) }}</div>
                                         @if($bill->due_amount > 0)
-                                            <div class="text-xs text-rose-600 font-semibold">{{ __('Due') }}: BDT {{ number_format($bill->due_amount, 2) }}</div>
+                                            <div class="text-xs text-rose-600 font-semibold">{{ __('Due') }}: BDT {{ number_format($bill->due_amount) }}</div>
                                         @else
                                             <div class="text-xs text-emerald-600 font-medium">{{ __('Paid') }}</div>
                                         @endif

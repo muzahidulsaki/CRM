@@ -56,15 +56,15 @@
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">{{ __('Total Sales Value (Orders)') }}</span>
-                    <div class="mt-2 text-3xl font-black text-indigo-600">{{ __('BDT') }} {{ number_format($data['total_sales_value'], 2) }}</div>
+                    <div class="mt-2 text-3xl font-black text-indigo-600">{{ __('BDT') }} {{ number_format($data['total_sales_value']) }}</div>
                     <p class="text-xs text-gray-500 mt-1">{{ count($data['orders']) }} {{ __('Successful Orders') }}</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">{{ __('Collected vs Due') }}</span>
                     <div class="mt-2 text-xl font-black text-gray-900">
-                        <span class="text-emerald-600">{{ __('BDT') }} {{ number_format($data['total_collected'], 0) }}</span>
+                        <span class="text-emerald-600">{{ __('BDT') }} {{ number_format($data['total_collected']) }}</span>
                         <span class="text-gray-400 font-normal">/</span>
-                        <span class="text-rose-600">{{ __('BDT') }} {{ number_format($data['total_due'], 0) }}</span>
+                        <span class="text-rose-600">{{ __('BDT') }} {{ number_format($data['total_due']) }}</span>
                     </div>
                     <p class="text-xs text-gray-500 mt-1">{{ __('Collected / Due Balance') }}</p>
                 </div>
@@ -159,9 +159,9 @@
                                     <td class="p-3.5 font-medium text-gray-900">{{ $ord->customer->name ?? 'N/A' }}</td>
                                     <td class="p-3.5 text-gray-600">{{ $ord->service_category }}</td>
                                     <td class="p-3.5 text-gray-500">{{ $ord->created_at->format('d M, Y') }}</td>
-                                    <td class="p-3.5 font-bold text-gray-900 text-right">{{ __('BDT') }} {{ number_format($ord->total_amount, 2) }}</td>
-                                    <td class="p-3.5 text-emerald-600 font-semibold text-right">{{ __('BDT') }} {{ number_format($ord->paid_amount, 2) }}</td>
-                                    <td class="p-3.5 text-rose-600 font-semibold text-right">{{ __('BDT') }} {{ number_format($ord->due_amount, 2) }}</td>
+                                    <td class="p-3.5 font-bold text-gray-900 text-right">{{ __('BDT') }} {{ number_format($ord->total_amount) }}</td>
+                                    <td class="p-3.5 text-emerald-600 font-semibold text-right">{{ __('BDT') }} {{ number_format($ord->paid_amount) }}</td>
+                                    <td class="p-3.5 text-rose-600 font-semibold text-right">{{ __('BDT') }} {{ number_format($ord->due_amount) }}</td>
                                     <td class="p-3.5 text-center">
                                         <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-800">
                                             {{ ucfirst($ord->status) }}

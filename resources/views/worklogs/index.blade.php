@@ -157,7 +157,7 @@
                                         {{ $log->hours_worked }} {{ __('hrs') }}
                                     </td>
                                     <td class="py-3.5 px-4 font-bold text-emerald-700">
-                                        BDT {{ number_format($log->billable_amount, 2) }}
+                                        BDT {{ number_format($log->billable_amount) }}
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <span class="px-2 py-0.5 rounded text-xs font-semibold {{ $log->status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-800' }}">

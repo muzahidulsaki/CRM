@@ -10,7 +10,7 @@
                         {{ $expense->title }}
                     </h2>
                     <p class="text-xs text-slate-500">
-                        Category: <span class="font-semibold">{{ $expense->category }}</span> &bull; 
+                        Category: <span class="font-semibold">{{ $expense->category }}</span> &bull;
                         Logged on {{ $expense->expense_date->format('d M, Y') }}
                     </p>
                 </div>
@@ -30,7 +30,7 @@
     <div class="py-8">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-                
+
                 <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Expense Category</span>
@@ -39,7 +39,7 @@
 
                     <div class="text-right">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Amount</span>
-                        <div class="text-2xl font-black text-rose-600">{{ __('BDT') }} {{ number_format($expense->amount, 2) }}</div>
+                        <div class="text-2xl font-black text-rose-600">{{ __('BDT') }} {{ number_format($expense->amount) }}</div>
                     </div>
                 </div>
 

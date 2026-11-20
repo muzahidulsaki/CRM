@@ -92,7 +92,7 @@
                                     @endif
                                 </td>
                                 <td class="py-3 px-4 text-right font-bold text-gray-900">
-                                    {{ __('BDT') }} {{ number_format($payout->base_amount, 2) }}
+                                    {{ __('BDT') }} {{ number_format($payout->base_amount) }}
                                 </td>
                             </tr>
 
@@ -100,7 +100,7 @@
                                 <tr class="bg-emerald-50/30 text-emerald-900">
                                     <td class="py-3 px-4 font-medium">{{ __('Additional Performance Bonus / Incentive (+)') }}</td>
                                     <td class="py-3 px-4 text-right font-bold">
-                                        + {{ __('BDT') }} {{ number_format($payout->bonus_amount, 2) }}
+                                        + {{ __('BDT') }} {{ number_format($payout->bonus_amount) }}
                                     </td>
                                 </tr>
                             @endif
@@ -109,7 +109,7 @@
                                 <tr class="bg-rose-50/30 text-rose-900">
                                     <td class="py-3 px-4 font-medium">{{ __('Advance Settlement / Deductions (-)') }}</td>
                                     <td class="py-3 px-4 text-right font-bold">
-                                        - {{ __('BDT') }} {{ number_format($payout->deduction_amount, 2) }}
+                                        - {{ __('BDT') }} {{ number_format($payout->deduction_amount) }}
                                     </td>
                                 </tr>
                             @endif
@@ -117,7 +117,7 @@
                             <tr class="bg-gray-50 border-t-2 border-gray-900 text-sm font-black text-gray-900">
                                 <td class="py-4 px-4 text-base">{{ __('Net Paid Amount') }}:</td>
                                 <td class="py-4 px-4 text-right text-lg text-emerald-700 font-black">
-                                    {{ __('BDT') }} {{ number_format($payout->paid_amount, 2) }}
+                                    {{ __('BDT') }} {{ number_format($payout->paid_amount) }}
                                 </td>
                             </tr>
                         </tbody>
@@ -132,7 +132,7 @@
                             @foreach($linkedBillings as $lb)
                                 <div class="flex items-center justify-between border-b border-gray-200/60 pb-1">
                                     <span>• <strong>{{ $lb->billing_code }}</strong>: {{ $lb->video_title }} ({{ $lb->duration_minutes }}m {{ $lb->duration_seconds }}s)</span>
-                                    <span class="font-bold text-gray-900">{{ __('BDT') }} {{ number_format($lb->total_payable, 2) }}</span>
+                                    <span class="font-bold text-gray-900">{{ __('BDT') }} {{ number_format($lb->total_payable) }}</span>
                                 </div>
                             @endforeach
                         </div>

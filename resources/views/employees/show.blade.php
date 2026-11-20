@@ -45,9 +45,9 @@
                     <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Remuneration Model & Rate') }}</div>
                     <div class="text-xl font-bold text-gray-900 mt-1">
                         @if($employee->payment_type === 'per_second_video')
-                            {{ __('BDT') }} {{ number_format($employee->salary_or_rate, 2) }} <span class="text-xs font-normal text-gray-500">/sec</span>
+                            {{ __('BDT') }} {{ number_format($employee->salary_or_rate) }} <span class="text-xs font-normal text-gray-500">/sec</span>
                         @elseif($employee->payment_type === 'hourly')
-                            {{ __('BDT') }} {{ number_format($employee->salary_or_rate, 2) }} <span class="text-xs font-normal text-gray-500">/hr</span>
+                            {{ __('BDT') }} {{ number_format($employee->salary_or_rate) }} <span class="text-xs font-normal text-gray-500">/hr</span>
                         @else
                             {{ __('BDT') }} {{ number_format($employee->salary_or_rate) }} <span class="text-xs font-normal text-gray-500">/mo</span>
                         @endif
@@ -58,7 +58,7 @@
                 <div class="bg-white p-5 rounded-2xl border border-indigo-200 bg-indigo-50/20 shadow-sm">
                     <div class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">{{ __('Total Earned') }}</div>
                     <div class="text-2xl font-black text-indigo-900 mt-1">
-                        {{ __('BDT') }} {{ number_format($financials['total_earned'], 2) }}
+                        {{ __('BDT') }} {{ number_format($financials['total_earned']) }}
                     </div>
                     <div class="text-xs text-indigo-600 mt-0.5">{{ $financials['total_videos'] }} {{ __('videos') }} ({{ number_format($financials['total_seconds']) }} sec)</div>
                 </div>
@@ -66,7 +66,7 @@
                 <div class="bg-white p-5 rounded-2xl border border-emerald-200 bg-emerald-50/20 shadow-sm">
                     <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">{{ __('Total Paid') }}</div>
                     <div class="text-2xl font-black text-emerald-800 mt-1">
-                        {{ __('BDT') }} {{ number_format($financials['total_paid'], 2) }}
+                        {{ __('BDT') }} {{ number_format($financials['total_paid']) }}
                     </div>
                     <div class="text-xs text-emerald-600 mt-0.5">{{ $employee->payouts->count() }} {{ __('vouchers') }}</div>
                 </div>
@@ -74,7 +74,7 @@
                 <div class="bg-white p-5 rounded-2xl border border-rose-200 bg-rose-50/20 shadow-sm">
                     <div class="text-xs font-semibold text-rose-700 uppercase tracking-wider">{{ __('Current Due') }}</div>
                     <div class="text-2xl font-black text-rose-700 mt-1">
-                        {{ __('BDT') }} {{ number_format($financials['current_due'], 2) }}
+                        {{ __('BDT') }} {{ number_format($financials['current_due']) }}
                     </div>
                     <div class="text-xs text-rose-500 mt-0.5">{{ __('Pending Payout') }}</div>
                 </div>
@@ -184,10 +184,10 @@
                                                     {{ $vbill->duration_minutes }}m {{ $vbill->duration_seconds }}s ({{ number_format($vbill->total_seconds) }}s)
                                                 </td>
                                                 <td class="py-2.5 px-3 font-bold text-gray-900">
-                                                    {{ __('BDT') }} {{ number_format($vbill->total_payable, 2) }}
+                                                    {{ __('BDT') }} {{ number_format($vbill->total_payable) }}
                                                 </td>
                                                 <td class="py-2.5 px-3 font-bold text-rose-600">
-                                                    {{ __('BDT') }} {{ number_format($vbill->due_amount, 2) }}
+                                                    {{ __('BDT') }} {{ number_format($vbill->due_amount) }}
                                                 </td>
                                                 <td class="py-2.5 px-3">
                                                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold {{ $vbill->payment_status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
@@ -253,7 +253,7 @@
                                                 </span>
                                             </td>
                                             <td class="py-2.5 px-3 font-bold text-gray-900">
-                                                {{ __('BDT') }} {{ number_format($payout->paid_amount, 2) }}
+                                                {{ __('BDT') }} {{ number_format($payout->paid_amount) }}
                                             </td>
                                             <td class="py-2.5 px-3 text-right">
                                                 <a href="{{ route('payouts.show', $payout) }}" class="text-emerald-700 font-semibold hover:underline">

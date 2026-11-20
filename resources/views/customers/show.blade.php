@@ -158,7 +158,7 @@
                                 <button type="button" @click="showResetModal = true" class="flex-1 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition text-center shadow-xs">
                                     {{ __('Reset Password') }}
                                 </button>
-                                
+
                                 <form action="{{ route('customers.portal-toggle', $customer) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
@@ -173,7 +173,7 @@
                                 <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl" @click.away="showResetModal = false">
                                     <h4 class="font-bold text-gray-900 text-base">{{ __('Reset Portal Password') }}</h4>
                                     <p class="text-xs text-gray-500">{{ __('Enter a new password or leave blank to auto-generate a secure random password.') }}</p>
-                                    
+
                                     <form action="{{ route('customers.portal-reset-password', $customer) }}" method="POST" class="space-y-3">
                                         @csrf
                                         <div>
@@ -190,7 +190,7 @@
                         @else
                             <div class="text-xs text-gray-500 space-y-3">
                                 <p>{{ __('Create a client login account so this customer can sign in to view their projects, download invoices, and submit support tickets directly.') }}</p>
-                                
+
                                 <form action="{{ route('customers.portal-account', $customer) }}" method="POST" class="space-y-3 pt-1">
                                     @csrf
                                     <div>
@@ -271,7 +271,7 @@
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3">
-                                        <span class="font-bold text-gray-900 text-sm">{{ __('BDT') }} {{ number_format($quotation->total_amount, 2) }}</span>
+                                        <span class="font-bold text-gray-900 text-sm">{{ __('BDT') }} {{ number_format($quotation->total_amount) }}</span>
                                         <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $quotation->status === 'Accepted' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700' }}">
                                             {{ __($quotation->status) }}
                                         </span>

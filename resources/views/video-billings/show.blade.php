@@ -68,7 +68,7 @@
                 <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                     <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{{ __('Rate & Quantity') }}</div>
                     <div class="text-2xl font-black text-indigo-700 mt-1">
-                        BDT {{ number_format($videoBilling->rate_per_second, 2) }} <span class="text-xs font-normal text-gray-500">/{{ __('sec') }}</span>
+                        BDT {{ number_format($videoBilling->rate_per_second) }} <span class="text-xs font-normal text-gray-500">/{{ __('sec') }}</span>
                     </div>
                     <div class="text-xs text-gray-500 mt-0.5">{{ __('Videos Count') }}: {{ $videoBilling->number_of_videos }}</div>
                 </div>
@@ -76,15 +76,15 @@
                 <div class="bg-white p-5 rounded-2xl border border-emerald-200 bg-emerald-50/30 shadow-sm">
                     <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">{{ __('Total Payable') }}</div>
                     <div class="text-2xl font-black text-emerald-800 mt-1">
-                        BDT {{ number_format($videoBilling->total_payable, 2) }}
+                        BDT {{ number_format($videoBilling->total_payable) }}
                     </div>
-                    <div class="text-xs text-emerald-600 mt-0.5">{{ __('Paid') }}: BDT {{ number_format($videoBilling->paid_amount, 2) }}</div>
+                    <div class="text-xs text-emerald-600 mt-0.5">{{ __('Paid') }}: BDT {{ number_format($videoBilling->paid_amount) }}</div>
                 </div>
 
                 <div class="bg-white p-5 rounded-2xl border border-rose-200 bg-rose-50/30 shadow-sm">
                     <div class="text-xs font-semibold text-rose-700 uppercase tracking-wider">{{ __('Due Balance') }}</div>
                     <div class="text-2xl font-black text-rose-700 mt-1">
-                        BDT {{ number_format($videoBilling->due_amount, 2) }}
+                        BDT {{ number_format($videoBilling->due_amount) }}
                     </div>
                     <div class="text-xs text-rose-600 mt-0.5">{{ __('Status') }}: {{ __($videoBilling->payment_status) }}</div>
                 </div>
@@ -110,7 +110,7 @@
                             </div>
                             <div class="flex items-center justify-between border-b pb-2">
                                 <span class="text-gray-600">2. {{ __('Contract Rate per Second') }}:</span>
-                                <span class="font-bold text-gray-900">BDT {{ number_format($videoBilling->rate_per_second, 2) }}</span>
+                                <span class="font-bold text-gray-900">BDT {{ number_format($videoBilling->rate_per_second) }}</span>
                             </div>
                             <div class="flex items-center justify-between border-b pb-2">
                                 <span class="text-gray-600">3. {{ __('Number of Videos') }}:</span>
@@ -118,7 +118,7 @@
                             </div>
                             <div class="flex items-center justify-between pt-1 text-sm text-emerald-800 font-bold">
                                 <span>{{ __('Total Payable') }}:</span>
-                                <span>{{ number_format($videoBilling->total_seconds) }} &times; BDT {{ number_format($videoBilling->rate_per_second, 2) }} &times; {{ $videoBilling->number_of_videos }} = BDT {{ number_format($videoBilling->total_payable, 2) }}</span>
+                                <span>{{ number_format($videoBilling->total_seconds) }} &times; BDT {{ number_format($videoBilling->rate_per_second) }} &times; {{ $videoBilling->number_of_videos }} = BDT {{ number_format($videoBilling->total_payable) }}</span>
                             </div>
                         </div>
 
@@ -196,11 +196,11 @@
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-500">{{ __('Rate') }}:</span>
-                                <span class="font-bold text-indigo-700">BDT {{ number_format($videoBilling->employee->salary_or_rate, 2) }}/{{ __('sec') }}</span>
+                                <span class="font-bold text-indigo-700">BDT {{ number_format($videoBilling->employee->salary_or_rate) }}/{{ __('sec') }}</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-500">{{ __('Total Due') }}:</span>
-                                <span class="font-bold text-rose-600">BDT {{ number_format($videoBilling->employee->current_due, 2) }}</span>
+                                <span class="font-bold text-rose-600">BDT {{ number_format($videoBilling->employee->current_due) }}</span>
                             </div>
                         </div>
                     </div>

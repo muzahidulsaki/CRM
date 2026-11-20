@@ -144,9 +144,9 @@
                                 <div class="text-gray-500">{{ __('Remuneration Rate') }}</div>
                                 <div class="font-bold text-gray-900 text-sm mt-0.5">
                                     @if($emp->payment_type === 'per_second_video')
-                                        {{ __('BDT') }} {{ number_format($emp->salary_or_rate, 2) }}/sec
+                                        {{ __('BDT') }} {{ number_format($emp->salary_or_rate) }}/sec
                                     @elseif($emp->payment_type === 'hourly')
-                                        {{ __('BDT') }} {{ number_format($emp->salary_or_rate, 2) }}/hr
+                                        {{ __('BDT') }} {{ number_format($emp->salary_or_rate) }}/hr
                                     @else
                                         {{ __('BDT') }} {{ number_format($emp->salary_or_rate) }}/mo
                                     @endif
@@ -156,7 +156,7 @@
                             <div class="p-2.5 bg-rose-50/50 border border-rose-100 rounded-xl">
                                 <div class="text-rose-600 font-medium">{{ __('Current Due') }}</div>
                                 <div class="font-bold text-rose-700 text-sm mt-0.5">
-                                    {{ __('BDT') }} {{ number_format($emp->current_due, 2) }}
+                                    {{ __('BDT') }} {{ number_format($emp->current_due) }}
                                 </div>
                             </div>
                         </div>

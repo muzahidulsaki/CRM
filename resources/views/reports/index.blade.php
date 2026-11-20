@@ -46,7 +46,7 @@
                         </div>
                     </div>
                     <div class="mt-4">
-                        <div class="text-2xl font-black text-gray-900">{{ __('BDT') }} {{ number_format($summary['sales']['total_sold_amount_month'], 2) }}</div>
+                        <div class="text-2xl font-black text-gray-900">{{ __('BDT') }} {{ number_format($summary['sales']['total_sold_amount_month']) }}</div>
                         <p class="text-xs text-gray-500 mt-1">{{ __('Sales this month') }} &bull; {{ $summary['sales']['total_sales_month'] }} {{ __('Orders') }}</p>
                     </div>
                     <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs font-semibold text-indigo-600">
@@ -83,9 +83,9 @@
                     </div>
                     <div class="mt-4">
                         <div class="text-2xl font-black {{ $summary['finance']['net_profit_month'] >= 0 ? 'text-emerald-600' : 'text-rose-600' }}">
-                            {{ $summary['finance']['net_profit_month'] >= 0 ? '+' : '' }}{{ __('BDT') }} {{ number_format($summary['finance']['net_profit_month'], 2) }}
+                            {{ $summary['finance']['net_profit_month'] >= 0 ? '+' : '' }}{{ __('BDT') }} {{ number_format($summary['finance']['net_profit_month']) }}
                         </div>
-                        <p class="text-xs text-gray-500 mt-1">{{ __('Net Profit') }} &bull; {{ __('Due:') }} {{ __('BDT') }} {{ number_format($summary['finance']['total_receivable_due'], 2) }}</p>
+                        <p class="text-xs text-gray-500 mt-1">{{ __('Net Profit') }} &bull; {{ __('Due:') }} {{ __('BDT') }} {{ number_format($summary['finance']['total_receivable_due']) }}</p>
                     </div>
                     <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs font-semibold text-emerald-600">
                         <span>{{ __('View Financial Statement') }}</span>
@@ -152,11 +152,11 @@
                             </li>
                             <li class="flex justify-between items-center py-1 border-b border-indigo-100/60">
                                 <span>{{ __('Total sales amount closed?') }}</span>
-                                <strong class="text-indigo-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['sales']['total_sold_amount_month'], 2) }}</strong>
+                                <strong class="text-indigo-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['sales']['total_sold_amount_month']) }}</strong>
                             </li>
                             <li class="flex justify-between items-center py-1">
                                 <span>{{ __('Total collection this month?') }}</span>
-                                <strong class="text-emerald-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['sales']['total_collected_month'], 2) }}</strong>
+                                <strong class="text-emerald-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['sales']['total_collected_month']) }}</strong>
                             </li>
                         </ul>
                     </div>
@@ -202,21 +202,21 @@
                         <ul class="text-xs space-y-2.5 text-gray-700">
                             <li class="flex justify-between items-center py-1 border-b border-emerald-100/60">
                                 <span>{{ __('Total month income (Inflow):') }}</span>
-                                <strong class="text-emerald-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['finance']['income_month'], 2) }}</strong>
+                                <strong class="text-emerald-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['finance']['income_month']) }}</strong>
                             </li>
                             <li class="flex justify-between items-center py-1 border-b border-emerald-100/60">
                                 <span>{{ __('Total month expense (Outflow):') }}</span>
-                                <strong class="text-rose-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['finance']['total_outflow_month'], 2) }}</strong>
+                                <strong class="text-rose-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['finance']['total_outflow_month']) }}</strong>
                             </li>
                             <li class="flex justify-between items-center py-1 border-b border-emerald-100/60">
                                 <span>{{ __('Month net profit (Net Profit):') }}</span>
                                 <strong class="{{ $summary['finance']['net_profit_month'] >= 0 ? 'text-emerald-700' : 'text-rose-700' }} bg-white px-2 py-0.5 rounded shadow-xs font-bold">
-                                    {{ __('BDT') }} {{ number_format($summary['finance']['net_profit_month'], 2) }}
+                                    {{ __('BDT') }} {{ number_format($summary['finance']['net_profit_month']) }}
                                 </strong>
                             </li>
                             <li class="flex justify-between items-center py-1 border-b border-emerald-100/60">
                                 <span>{{ __('Total client receivable (Due):') }}</span>
-                                <strong class="text-amber-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['finance']['total_receivable_due'], 2) }}</strong>
+                                <strong class="text-amber-700 bg-white px-2 py-0.5 rounded shadow-xs">{{ __('BDT') }} {{ number_format($summary['finance']['total_receivable_due']) }}</strong>
                             </li>
                             <li class="flex justify-between items-center py-1">
                                 <span>{{ __('Overdue service renewals:') }}</span>

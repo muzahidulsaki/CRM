@@ -10,7 +10,7 @@
                         {{ $renewal->service_name }}
                     </h2>
                     <p class="text-xs text-slate-500">
-                        Category: <span class="font-semibold">{{ $renewal->category }}</span> &bull; 
+                        Category: <span class="font-semibold">{{ $renewal->category }}</span> &bull;
                         Billing Cycle: <span class="font-semibold">{{ $renewal->billing_cycle }}</span>
                     </p>
                 </div>
@@ -48,7 +48,7 @@
 
                         <div class="text-right">
                             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Renewal Fee</span>
-                            <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($renewal->renewal_fee, 2) }}</div>
+                            <div class="text-2xl font-black text-slate-900">{{ __('BDT') }} {{ number_format($renewal->renewal_fee) }}</div>
                             <span class="text-[11px] text-slate-500">Per {{ $renewal->billing_cycle }}</span>
                         </div>
                     </div>

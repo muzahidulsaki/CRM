@@ -52,6 +52,28 @@ class OrderController extends Controller
         }
 
 
+        if ($dueType = $request->input('due_type')) {
+            if ($dueType === 'initial') {
+                $query->where('due_amount', '>', 0);
+            } elseif ($dueType === 'monthly') {
+                $query->where(function ($q) {
+                    $q->where('meta->monthly_due', '>', 0)
+                        ->orWhere(function ($sub) {
+                            $sub->where('meta->subscription_system', 'Monthly')
+                                ->where('meta->subscription_fee', '>', 0);
+                        });
+                });
+            } elseif ($dueType === 'yearly') {
+                $query->where(function ($q) {
+                    $q->where('meta->yearly_due', '>', 0)
+                        ->orWhere(function ($sub) {
+                            $sub->where('meta->subscription_system', 'Yearly')
+                                ->where('meta->subscription_fee', '>', 0);
+                        });
+                });
+            }
+        }
+
 
         // নতুন সাবস্ক্রিপশন সিস্টেম ফিল্টার লজিক
         if ($subSystem = $request->input('subscription_system')) {
@@ -539,7 +561,7 @@ class OrderController extends Controller
             ->with('success', "Order {$order->order_code} created successfully.");
     }
 
-public function show(Order $order): View
+    public function show(Order $order): View
     {
         $order->load(['customer', 'quotation', 'lead', 'salesPerson', 'projectManager', 'project.tasks', 'clientPayments.receivedBy']);
 

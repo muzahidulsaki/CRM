@@ -37,7 +37,7 @@
                         <div class="text-xs text-indigo-700">{{ __('Client') }}:
                             {{ $preselectedQuotation->customer?->name ?? $preselectedQuotation->lead?->name }} |
                             {{ __('Quoted Amount') }}: {{ __('BDT') }}
-                            {{ number_format($preselectedQuotation->grand_total, 2) }}</div>
+                            {{ number_format($preselectedQuotation->grand_total) }}</div>
                     </div>
                 </div>
             </div>

@@ -144,7 +144,7 @@
                                         @endif
                                     </td>
                                     <td class="py-3.5 px-4 font-black text-gray-900">
-                                        {{ __('BDT') }} {{ number_format($pay->paid_amount, 2) }}
+                                        {{ __('BDT') }} {{ number_format($pay->paid_amount) }}
                                     </td>
                                     <td class="py-3.5 px-4 text-right">
                                         <a href="{{ route('payouts.show', $pay) }}" class="inline-flex items-center gap-1 px-3 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-semibold transition">
