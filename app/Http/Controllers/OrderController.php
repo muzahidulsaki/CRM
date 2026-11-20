@@ -392,131 +392,6 @@ class OrderController extends Controller
         }
     }
 
-    // public function store(Request $request): RedirectResponse
-    // {
-    //     $this->resolveClientSelection($request);
-
-    //     $request->validate([
-    //         'customer_id' => ['required', 'exists:customers,id'],
-    //         'title' => ['required', 'string', 'max:255'],
-    //         'service_category' => ['required', 'string'],
-    //         'total_amount' => ['required', 'numeric', 'min:0'],
-    //         'paid_amount' => ['nullable', 'numeric', 'min:0'],
-    //         'order_date' => ['required', 'date'],
-    //         'expected_delivery_date' => ['nullable', 'date', 'after_or_equal:order_date'],
-    //         'sales_person_id' => ['nullable', 'exists:users,id'],
-    //         'project_manager_id' => ['nullable', 'exists:users,id'],
-    //         'status' => ['required', 'string', 'max:50'],
-    //     ]);
-
-    //     $orderCode = OrderService::generateOrderCode();
-    //     $total = floatval($request->input('total_amount'));
-    //     $paid = floatval($request->input('paid_amount', 0));
-
-    //     $orderType = $request->input('order_type', 'creative');
-    //     $meta = $request->input('meta', []);
-
-    //     $paymentsInput = [];
-    //     if ($orderType === 'creative') {
-    //         $paymentsInput = $request->input('creative_payments', $request->input('payments', []));
-    //     } elseif ($orderType === 'web_software') {
-    //         $paymentsInput = $request->input('soft_payments', $request->input('payments', []));
-    //     }
-
-    //     $validPayments = [];
-    //     $totalPaid = 0;
-    //     if ($orderType === 'ads' && $total > 0) {
-    //         $validPayments[] = [
-    //             'amount' => $total,
-    //             'payment_date' => $request->input('order_date', now()->toDateString()),
-    //             'payment_method' => $this->normalizePaymentMethod($request->input('ads_payment_method', 'Cash')),
-    //             'notes' => "Full Ads Campaign payment for Order {$orderCode}",
-    //         ];
-    //         $totalPaid = $total;
-    //     } elseif (is_array($paymentsInput) && !empty($paymentsInput)) {
-    //         foreach ($paymentsInput as $p) {
-    //             $pAmt = floatval($p['amount'] ?? 0);
-    //             if ($pAmt > 0) {
-    //                 $validPayments[] = [
-    //                     'amount' => $pAmt,
-    //                     'payment_date' => $p['payment_date'] ?? now()->toDateString(),
-    //                     'payment_method' => $this->normalizePaymentMethod($p['payment_method'] ?? 'Cash'),
-    //                     'notes' => $p['notes'] ?? null,
-    //                 ];
-    //                 $totalPaid += $pAmt;
-    //             }
-    //         }
-    //     }
-
-    //     if ($totalPaid > 0) {
-    //         $paid = $totalPaid;
-    //     }
-
-    //     $due = max(0, $total - $paid);
-
-    //     $order = Order::create([
-    //         'order_code' => $orderCode,
-    //         'customer_id' => $request->input('customer_id'),
-    //         'quotation_id' => $request->input('quotation_id'),
-    //         'sales_person_id' => $request->input('sales_person_id', auth()->id()),
-    //         'project_manager_id' => $request->input('project_manager_id'),
-    //         'service_category' => $request->input('service_category'),
-    //         'order_type' => $orderType,
-    //         'order_source' => $request->input('order_source', 'Direct'),
-    //         'activity_status' => $request->input('activity_status', 'Active'),
-    //         'title' => $request->input('title'),
-    //         'description' => $request->input('description'),
-    //         'total_amount' => $total,
-    //         'paid_amount' => !empty($validPayments) ? 0 : $paid,
-    //         'due_amount' => !empty($validPayments) ? $total : $due,
-    //         'payment_terms' => $request->input('payment_terms'),
-    //         'order_date' => $request->input('order_date'),
-    //         'start_date' => $meta['starting_date'] ?? $request->input('start_date', $request->input('order_date')),
-    //         'expected_delivery_date' => $meta['end_date'] ?? $request->input('expected_delivery_date'),
-    //         'status' => $request->input('status', 'Pending'),
-    //         'notes' => $request->input('notes'),
-    //         'meta' => $meta,
-    //     ]);
-
-    //     if (!empty($validPayments)) {
-    //         $financeService = app(\App\Services\FinanceService::class);
-    //         foreach ($validPayments as $idx => $vPay) {
-    //             $financeService->recordClientPayment([
-    //                 'customer_id' => $order->customer_id,
-    //                 'order_id' => $order->id,
-    //                 'amount' => $vPay['amount'],
-    //                 'payment_date' => $vPay['payment_date'],
-    //                 'payment_method' => $vPay['payment_method'],
-    //                 'notes' => $vPay['notes'] ?? ("Initial Payment #" . ($idx + 1) . " for Order {$order->order_code}"),
-    //             ]);
-    //         }
-    //     }
-
-    //     if ($quotationId = $request->input('quotation_id')) {
-    //         $quotation = Quotation::find($quotationId);
-    //         if ($quotation) {
-    //             $quotation->update([
-    //                 'status' => 'Accepted',
-    //                 'converted_to_order_at' => now(),
-    //             ]);
-    //         }
-    //     }
-
-    //     ActivityLog::log(
-    //         action: 'order_created',
-    //         description: "New order created: {$order->order_code} ({$order->title}), Total: BDT " . number_format($order->total_amount, 2),
-    //         subject: $order,
-    //         userId: auth()->id()
-    //     );
-
-    //     if ($request->boolean('create_project')) {
-    //         OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
-    //     }
-
-    //     return redirect()->route('orders.index')
-    //         ->with('success', "Order {$order->order_code} created successfully.");
-    // }
-
 
     public function store(Request $request): RedirectResponse
     {
@@ -664,10 +539,21 @@ class OrderController extends Controller
             ->with('success', "Order {$order->order_code} created successfully.");
     }
 
-    public function show(Order $order): View
+public function show(Order $order): View
     {
         $order->load(['customer', 'quotation', 'lead', 'salesPerson', 'projectManager', 'project.tasks', 'clientPayments.receivedBy']);
-        return view('orders.show', compact('order'));
+
+        // শোর পেজের জন্য মেট্রিক্স ও কারেন্ট টাইপ ডিফাইন করা
+        $metrics = [
+            'total' => Order::count(),
+            'creative_count' => Order::where('order_type', 'creative')->count(),
+            'ads_count' => Order::where('order_type', 'ads')->count(),
+            'soft_count' => Order::where('order_type', 'web_software')->count(),
+        ];
+
+        $currentType = $order->order_type ?? 'all';
+
+        return view('orders.show', compact('order', 'metrics', 'currentType'));
     }
 
     public function addPayment(Request $request, Order $order): RedirectResponse
@@ -836,5 +722,37 @@ class OrderController extends Controller
 
         return redirect()->route('orders.index')
             ->with('success', "Order {$code} deleted successfully.");
+    }
+
+
+    public function recordRefund(Request $request, Order $order): RedirectResponse
+    {
+        $validated = $request->validate([
+            'amount' => ['required', 'numeric', 'min:1'],
+            'payment_date' => ['required', 'date'],
+            'payment_method' => ['required', 'string'],
+            'notes' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $financeService = app(\App\Services\FinanceService::class);
+
+        // রিফান্ড বা টাকা ফেরত দেওয়ার জন্য অ্যামাউন্টটি নেগেটিভ (-amount) হিসেবে এন্ট্রি করা হবে
+        $financeService->recordClientPayment([
+            'customer_id' => $order->customer_id,
+            'order_id' => $order->id,
+            'amount' => -abs(floatval($validated['amount'])),
+            'payment_date' => $validated['payment_date'],
+            'payment_method' => $validated['payment_method'],
+            'notes' => $validated['notes'] ?? ('Refund issued for Order ' . $order->order_code),
+        ]);
+
+        ActivityLog::log(
+            action: 'order_refunded',
+            description: "Refund of BDT " . number_format($validated['amount'], 2) . " issued for Order {$order->order_code}",
+            subject: $order,
+            userId: auth()->id()
+        );
+
+        return back()->with('success', "Refund of BDT " . number_format($validated['amount'], 2) . " processed successfully.");
     }
 }

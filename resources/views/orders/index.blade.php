@@ -137,7 +137,8 @@
             <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'One-Time Payment'])) }}"
                 class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'One-Time Payment' ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'border-gray-200 hover:border-indigo-300' }}">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-gray-800 uppercase tracking-wider">💵 {{ __('One-Time Payment') }}</span>
+                    <span class="text-xs font-bold text-gray-800 uppercase tracking-wider">💵
+                        {{ __('One-Time Payment') }}</span>
                     <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-mono">
                         {{ $subscriptionSummaries['one_time']['count'] }} {{ __('Orders') }}
                     </span>
@@ -154,7 +155,8 @@
             <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'Monthly Subscription'])) }}"
                 class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'Monthly Subscription' ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-gray-200 hover:border-amber-300' }}">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️ {{ __('Monthly Subscription') }}</span>
+                    <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️
+                        {{ __('Monthly Subscription') }}</span>
                     <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono">
                         {{ $subscriptionSummaries['monthly']['count'] }} {{ __('Orders') }}
                     </span>
@@ -171,7 +173,8 @@
             <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'Yearly Subscription'])) }}"
                 class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'Yearly Subscription' ? 'border-purple-600 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-gray-200 hover:border-purple-300' }}">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅 {{ __('Yearly Subscription') }}</span>
+                    <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅
+                        {{ __('Yearly Subscription') }}</span>
                     <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-mono">
                         {{ $subscriptionSummaries['yearly']['count'] }} {{ __('Orders') }}
                     </span>
@@ -301,10 +304,10 @@
                         {{ __('Filter') }}
                     </button>
 
-                        <a href="{{ route('orders.index', ['type' => $currentType]) }}"
-                            class="py-2 px-3 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-200 transition">
-                            {{ __('Reset') }}
-                        </a>
+                    <a href="{{ route('orders.index', ['type' => $currentType]) }}"
+                        class="py-2 px-3 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-200 transition">
+                        {{ __('Reset') }}
+                    </a>
 
                 </div>
             </form>
@@ -371,8 +374,7 @@
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Service & Details') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Script Status') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Voice Status') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Initial Total') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Due Payment') }}</th>
+                                <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Service Provider') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Starting Date') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Complete Date') }}</th>
@@ -503,12 +505,38 @@
                                             {{ $voiceSt }}
                                         </span>
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-gray-900">
-                                        {{ number_format($order->total_amount) }}
-                                    </td>
-                                    <td
-                                        class="py-3 px-3 whitespace-nowrap font-mono font-bold {{ $order->due_amount > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
-                                        {{ number_format($order->due_amount) }}
+
+                                    <td class="py-3.5 px-4 whitespace-nowrap font-mono">
+                                        <div class="font-bold text-gray-900">{{ __('BDT') }}
+                                            {{ number_format($order->total_amount, 2) }}</div>
+
+                                        <div class="text-2xs text-emerald-600">{{ __('Paid') }}:
+                                            {{ __('BDT') }} {{ number_format($order->paid_amount, 2) }}</div>
+
+                                        @php
+                                            // মোট টাকা এবং পেইড টাকার পার্থক্য বের করা
+                                            $balance = floatval($order->total_amount) - floatval($order->paid_amount);
+                                        @endphp
+
+                                        @if ($balance > 0)
+                                            <!-- যদি বকেয়া বা ডিউ থাকে -->
+                                            <div class="text-2xs text-rose-600 font-bold">
+                                                {{ __('Due') }}: {{ __('BDT') }}
+                                                {{ number_format($balance, 2) }}
+                                            </div>
+                                        @elseif ($balance < 0)
+                                            <!-- যদি ক্লায়েন্ট অতিরিক্ত টাকা (Over-paid / Advance) দিয়ে দেয় -->
+                                            <div class="text-2xs text-amber-600 font-bold"
+                                                title="Client has overpaid">
+                                                {{ __('Over-paid') }}: {{ __('BDT') }}
+                                                {{ number_format(abs($balance), 2) }}
+                                            </div>
+                                        @else
+                                            <!-- যদি একদম মিলে যায় -->
+                                            <div class="text-2xs text-emerald-600 font-bold">
+                                                {{ __('Paid in Full') }}
+                                            </div>
+                                        @endif
                                     </td>
 
                                     <td class="py-3 px-3 whitespace-nowrap text-gray-800 font-medium">
@@ -577,8 +605,7 @@
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Client & Contact Info') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Domain') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Initial Next Due Pay Date') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Initial Total') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Initial Due') }}</th>
+                               <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription System') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription / Renew Fee') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Monthly Due') }}</th>
@@ -729,15 +756,38 @@
                                         {{ $meta['initial_next_due_date'] ?? '-' }}
                                     </td>
 
-                                    <!-- 7. Initial Total -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-gray-900">
-                                        {{ number_format($order->total_amount) }}
-                                    </td>
 
-                                    <!-- 8. Initial Due -->
-                                    <td
-                                        class="py-3 px-3 whitespace-nowrap font-mono font-bold {{ $order->due_amount > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
-                                        {{ number_format($order->due_amount) }}
+                                    <td class="py-3.5 px-4 whitespace-nowrap font-mono">
+                                        <div class="font-bold text-gray-900">{{ __('BDT') }}
+                                            {{ number_format($order->total_amount, 2) }}</div>
+
+                                        <div class="text-2xs text-emerald-600">{{ __('Paid') }}:
+                                            {{ __('BDT') }} {{ number_format($order->paid_amount, 2) }}</div>
+
+                                        @php
+                                            // মোট টাকা এবং পেইড টাকার পার্থক্য বের করা
+                                            $balance = floatval($order->total_amount) - floatval($order->paid_amount);
+                                        @endphp
+
+                                        @if ($balance > 0)
+                                            <!-- যদি বকেয়া বা ডিউ থাকে -->
+                                            <div class="text-2xs text-rose-600 font-bold">
+                                                {{ __('Due') }}: {{ __('BDT') }}
+                                                {{ number_format($balance, 2) }}
+                                            </div>
+                                        @elseif ($balance < 0)
+                                            <!-- যদি ক্লায়েন্ট অতিরিক্ত টাকা (Over-paid / Advance) দিয়ে দেয় -->
+                                            <div class="text-2xs text-amber-600 font-bold"
+                                                title="Client has overpaid">
+                                                 {{ __('Over-paid') }}: {{ __('BDT') }}
+                                                {{ number_format(abs($balance), 2) }}
+                                            </div>
+                                        @else
+                                            <!-- যদি একদম মিলে যায় -->
+                                            <div class="text-2xs text-emerald-600 font-bold">
+                                                {{ __('Paid in Full') }}
+                                            </div>
+                                        @endif
                                     </td>
 
                                     <!-- 9. Subscription System -->
@@ -1132,16 +1182,36 @@
                                     <td class="py-3.5 px-4 whitespace-nowrap font-mono">
                                         <div class="font-bold text-gray-900">{{ __('BDT') }}
                                             {{ number_format($order->total_amount, 2) }}</div>
+
                                         <div class="text-2xs text-emerald-600">{{ __('Paid') }}:
                                             {{ __('BDT') }} {{ number_format($order->paid_amount, 2) }}</div>
-                                        @if ($order->due_amount > 0)
-                                            <div class="text-2xs text-rose-600 font-bold">{{ __('Due') }}:
-                                                {{ __('BDT') }} {{ number_format($order->due_amount, 2) }}</div>
+
+                                        @php
+                                            // মোট টাকা এবং পেইড টাকার পার্থক্য বের করা
+                                            $balance = floatval($order->total_amount) - floatval($order->paid_amount);
+                                        @endphp
+
+                                        @if ($balance > 0)
+                                            <!-- যদি বকেয়া বা ডিউ থাকে -->
+                                            <div class="text-2xs text-rose-600 font-bold">
+                                                {{ __('Due') }}: {{ __('BDT') }}
+                                                {{ number_format($balance, 2) }}
+                                            </div>
+                                        @elseif ($balance < 0)
+                                            <!-- যদি ক্লায়েন্ট অতিরিক্ত টাকা (Over-paid / Advance) দিয়ে দেয় -->
+                                            <div class="text-2xs text-amber-600 font-bold"
+                                                title="Client has overpaid">
+                                                {{ __('Over-paid') }}: {{ __('BDT') }}
+                                                {{ number_format(abs($balance), 2) }}
+                                            </div>
                                         @else
-                                            <div class="text-2xs text-emerald-600 font-bold">{{ __('Paid in Full') }}
+                                            <!-- যদি একদম মিলে যায় -->
+                                            <div class="text-2xs text-emerald-600 font-bold">
+                                                {{ __('Paid in Full') }}
                                             </div>
                                         @endif
                                     </td>
+
                                     <td class="py-3.5 px-4 whitespace-nowrap">
                                         @if ($order->project)
                                             <a href="{{ route('projects.show', $order->project) }}"
