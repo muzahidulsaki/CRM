@@ -166,6 +166,126 @@ class Lead extends Model
     }
 
     /**
+     * All 23 service categories grouped across Creative, Ads, and Web & Software formats.
+     */
+    public static function allServiceCategoriesGrouped(): array
+    {
+        return [
+            'Creative Services' => [
+                'Video Edit',
+                'Graphics Design',
+                'SMO & SMM',
+                'Voice Recording',
+                'Others Work',
+            ],
+            'Ads Campaign' => [
+                'Meta Ads',
+                'TikTok Ads',
+                'YouTube Ads',
+                'LinkedIn Ads',
+                'Google Ads',
+                'Others Ads',
+            ],
+            'Soft & Web Develop' => [
+                'ERP Solutions',
+                'E-commerce Management',
+                'Restaurant Management',
+                'Travel Agency Web',
+                'Salon Management',
+                'Cleaning Service Web',
+                'Construction Web',
+                'Company ERP',
+                'School Management',
+                'Hotel Management',
+                'APP Development',
+                'Custom Soft & Web',
+            ],
+        ];
+    }
+
+    /**
+     * Mapping for badge label and color for all services.
+     */
+    public static function serviceCategoryBadgeMap(): array
+    {
+        return [
+            'Video Edit' => ['short' => 'Video', 'color' => 'bg-purple-100 text-purple-800'],
+            'Graphics Design' => ['short' => 'Design', 'color' => 'bg-pink-100 text-pink-800'],
+            'SMO & SMM' => ['short' => 'SMM', 'color' => 'bg-sky-100 text-sky-800'],
+            'Voice Recording' => ['short' => 'Voice', 'color' => 'bg-amber-100 text-amber-800'],
+            'Others Work' => ['short' => 'Creative Other', 'color' => 'bg-gray-100 text-gray-700'],
+
+            'Meta Ads' => ['short' => 'Meta Ads', 'color' => 'bg-blue-100 text-blue-800'],
+            'TikTok Ads' => ['short' => 'TikTok Ads', 'color' => 'bg-rose-100 text-rose-800'],
+            'YouTube Ads' => ['short' => 'YT Ads', 'color' => 'bg-red-100 text-red-800'],
+            'LinkedIn Ads' => ['short' => 'In Ads', 'color' => 'bg-cyan-100 text-cyan-800'],
+            'Google Ads' => ['short' => 'Google Ads', 'color' => 'bg-amber-100 text-amber-800'],
+            'Others Ads' => ['short' => 'Ads Other', 'color' => 'bg-orange-100 text-orange-800'],
+
+            'ERP Solutions' => ['short' => 'ERP', 'color' => 'bg-indigo-100 text-indigo-800'],
+            'E-commerce Management' => ['short' => 'E-com', 'color' => 'bg-emerald-100 text-emerald-800'],
+            'Restaurant Management' => ['short' => 'Restaurant', 'color' => 'bg-orange-100 text-orange-800'],
+            'Travel Agency Web' => ['short' => 'Travel', 'color' => 'bg-teal-100 text-teal-800'],
+            'Salon Management' => ['short' => 'Salon', 'color' => 'bg-fuchsia-100 text-fuchsia-800'],
+            'Cleaning Service Web' => ['short' => 'Cleaning', 'color' => 'bg-cyan-100 text-cyan-800'],
+            'Construction Web' => ['short' => 'Construction', 'color' => 'bg-yellow-100 text-yellow-800'],
+            'Company ERP' => ['short' => 'Company ERP', 'color' => 'bg-indigo-100 text-indigo-800'],
+            'School Management' => ['short' => 'School', 'color' => 'bg-blue-100 text-blue-800'],
+            'Hotel Management' => ['short' => 'Hotel', 'color' => 'bg-emerald-100 text-emerald-800'],
+            'APP Development' => ['short' => 'App', 'color' => 'bg-violet-100 text-violet-800'],
+            'Custom Soft & Web' => ['short' => 'Custom Web', 'color' => 'bg-slate-100 text-slate-800'],
+        ];
+    }
+
+    /**
+     * Resolve short badge info and color for any category string.
+     */
+    public static function getBadgeInfoForCategory(?string $category): array
+    {
+        $raw = trim((string)$category);
+        if ($raw === '') {
+            return ['short' => 'Order', 'color' => 'bg-slate-100 text-slate-700', 'full_name' => 'Unknown'];
+        }
+
+        $map = self::serviceCategoryBadgeMap();
+        if (isset($map[$raw])) {
+            return array_merge($map[$raw], ['full_name' => $raw]);
+        }
+
+        $catLower = strtolower($raw);
+        foreach ($map as $key => $info) {
+            if (strtolower($key) === $catLower) {
+                return array_merge($info, ['full_name' => $key]);
+            }
+        }
+
+        if (str_contains($catLower, 'meta')) return ['short' => 'Meta Ads', 'color' => 'bg-blue-100 text-blue-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'tiktok')) return ['short' => 'TikTok Ads', 'color' => 'bg-rose-100 text-rose-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'youtube') || str_contains($catLower, 'yt')) return ['short' => 'YT Ads', 'color' => 'bg-red-100 text-red-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'google')) return ['short' => 'Google Ads', 'color' => 'bg-amber-100 text-amber-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'linkedin')) return ['short' => 'In Ads', 'color' => 'bg-cyan-100 text-cyan-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'ad')) return ['short' => 'Ads', 'color' => 'bg-amber-100 text-amber-800', 'full_name' => $raw];
+
+        if (str_contains($catLower, 'erp')) return ['short' => 'ERP', 'color' => 'bg-indigo-100 text-indigo-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'e-com') || str_contains($catLower, 'ecommerce')) return ['short' => 'E-com', 'color' => 'bg-emerald-100 text-emerald-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'restaurant')) return ['short' => 'Restaurant', 'color' => 'bg-orange-100 text-orange-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'salon')) return ['short' => 'Salon', 'color' => 'bg-fuchsia-100 text-fuchsia-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'travel')) return ['short' => 'Travel', 'color' => 'bg-teal-100 text-teal-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'app')) return ['short' => 'App', 'color' => 'bg-violet-100 text-violet-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'cleaning')) return ['short' => 'Cleaning', 'color' => 'bg-cyan-100 text-cyan-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'construction')) return ['short' => 'Construction', 'color' => 'bg-yellow-100 text-yellow-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'school')) return ['short' => 'School', 'color' => 'bg-blue-100 text-blue-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'hotel')) return ['short' => 'Hotel', 'color' => 'bg-emerald-100 text-emerald-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'video')) return ['short' => 'Video', 'color' => 'bg-purple-100 text-purple-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'graphic') || str_contains($catLower, 'design')) return ['short' => 'Design', 'color' => 'bg-pink-100 text-pink-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'smm') || str_contains($catLower, 'smo')) return ['short' => 'SMM', 'color' => 'bg-sky-100 text-sky-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'voice')) return ['short' => 'Voice', 'color' => 'bg-amber-100 text-amber-800', 'full_name' => $raw];
+        if (str_contains($catLower, 'web') || str_contains($catLower, 'soft')) return ['short' => 'Web/Soft', 'color' => 'bg-blue-100 text-blue-800', 'full_name' => $raw];
+
+        return ['short' => \Illuminate\Support\Str::limit($raw, 12), 'color' => 'bg-slate-100 text-slate-700', 'full_name' => $raw];
+    }
+
+    /**
      * Compute real-time count of prior orders for this lead/customer
      */
     public function getExistingOrderCountsAttribute(): array
@@ -193,7 +313,8 @@ class Lead extends Model
             }
         })->get(['id', 'service_category']);
 
-        $counts = [
+        $items = [];
+        $legacyCounts = [
             'erp' => 0,
             'website' => 0,
             'video' => 0,
@@ -201,29 +322,45 @@ class Lead extends Model
             'smm' => 0,
             'ads' => 0,
             'others' => 0,
-            'total' => $orders->count(),
         ];
 
         foreach ($orders as $order) {
-            $cat = strtolower($order->service_category ?? '');
-            if (str_contains($cat, 'erp') || str_contains($cat, 'software')) {
-                $counts['erp']++;
-            } elseif (str_contains($cat, 'web')) {
-                $counts['website']++;
-            } elseif (str_contains($cat, 'video')) {
-                $counts['video']++;
-            } elseif (str_contains($cat, 'graphic')) {
-                $counts['graphics']++;
-            } elseif (str_contains($cat, 'smm') || str_contains($cat, 'social')) {
-                $counts['smm']++;
-            } elseif (str_contains($cat, 'ad')) {
-                $counts['ads']++;
+            $cat = $order->service_category ?? 'Others Work';
+            $badgeInfo = self::getBadgeInfoForCategory($cat);
+            $short = $badgeInfo['short'];
+
+            if (!isset($items[$short])) {
+                $items[$short] = [
+                    'short' => $short,
+                    'full_name' => $badgeInfo['full_name'],
+                    'color' => $badgeInfo['color'],
+                    'count' => 0,
+                ];
+            }
+            $items[$short]['count']++;
+
+            $catLower = strtolower($cat);
+            if (str_contains($catLower, 'erp') || str_contains($catLower, 'software')) {
+                $legacyCounts['erp']++;
+            } elseif (str_contains($catLower, 'web')) {
+                $legacyCounts['website']++;
+            } elseif (str_contains($catLower, 'video')) {
+                $legacyCounts['video']++;
+            } elseif (str_contains($catLower, 'graphic')) {
+                $legacyCounts['graphics']++;
+            } elseif (str_contains($catLower, 'smm') || str_contains($catLower, 'social')) {
+                $legacyCounts['smm']++;
+            } elseif (str_contains($catLower, 'ad')) {
+                $legacyCounts['ads']++;
             } else {
-                $counts['others']++;
+                $legacyCounts['others']++;
             }
         }
 
-        return $counts;
+        return array_merge($legacyCounts, [
+            'total' => $orders->count(),
+            'items' => array_values($items),
+        ]);
     }
 
     /**

@@ -87,7 +87,7 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::patch('/orders/{order}/status', [\App\Http\Controllers\OrderController::class, 'updateStatus'])->name('orders.update-status');
     Route::resource('orders', \App\Http\Controllers\OrderController::class);
 
-    Route::post('/orders/{order}/refund', [OrderController::class, 'recordRefund'])->name('orders.refund');
+    Route::post('/orders/{order}/refund', [\App\Http\Controllers\OrderController::class, 'recordRefund'])->name('orders.refund');
 
     // Ads Campaign Reports & Daily Tracking (CRM Format.xlsx Parity)
     Route::post('/ads-reports/{adsReport}/toggle-check', [\App\Http\Controllers\AdsCampaignReportController::class, 'toggleCheck'])->name('ads-reports.toggle-check');
