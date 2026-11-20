@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -85,6 +86,8 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::post('/orders/{order}/payments', [\App\Http\Controllers\OrderController::class, 'addPayment'])->name('orders.add-payment');
     Route::patch('/orders/{order}/status', [\App\Http\Controllers\OrderController::class, 'updateStatus'])->name('orders.update-status');
     Route::resource('orders', \App\Http\Controllers\OrderController::class);
+
+    Route::post('/orders/{order}/refund', [OrderController::class, 'recordRefund'])->name('orders.refund');
 
     // Ads Campaign Reports & Daily Tracking (CRM Format.xlsx Parity)
     Route::post('/ads-reports/{adsReport}/toggle-check', [\App\Http\Controllers\AdsCampaignReportController::class, 'toggleCheck'])->name('ads-reports.toggle-check');
