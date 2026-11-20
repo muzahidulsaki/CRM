@@ -138,45 +138,7 @@ class OrderService
         });
     }
 
-    /**
-     * Create Project directly from Order
-     */
-    // public static function createProjectFromOrder(Order $order, ?int $pmId = null, array $projectData = []): Project
-    // {
-    //     return DB::transaction(function () use ($order, $pmId, $projectData) {
-    //         $projectCode = self::generateProjectCode();
 
-    //         $project = Project::create([
-    //             'project_code' => $projectCode,
-    //             'order_id' => $order->id,
-    //             'customer_id' => $order->customer_id,
-    //             'project_manager_id' => $pmId ?? $order->project_manager_id ?? auth()->id(),
-    //             'name' => $projectData['name'] ?? $order->title,
-    //             'category' => $projectData['category'] ?? $order->service_category,
-    //             'description' => $projectData['description'] ?? $order->description,
-    //             'start_date' => $projectData['start_date'] ?? $order->start_date ?? now()->format('Y-m-d'),
-    //             'deadline' => $projectData['deadline'] ?? $order->expected_delivery_date,
-    //             'status' => 'Planning',
-    //             'progress_percent' => 0,
-    //             'notes' => $projectData['notes'] ?? null,
-    //         ]);
-
-    //         // Update order status
-    //         $order->update([
-    //             'status' => 'Project Started',
-    //             'project_manager_id' => $project->project_manager_id,
-    //         ]);
-
-    //         ActivityLog::log(
-    //             action: 'project_created_from_order',
-    //             description: "Project {$project->project_code} ({$project->name}) created from order {$order->order_code}.",
-    //             subject: $project,
-    //             userId: auth()->id()
-    //         );
-
-    //         return $project;
-    //     });
-    // }
 
 /**
      * Create Project directly from Order

@@ -508,6 +508,8 @@
                                         x-text="'BDT ' + creativeDue().toLocaleString()"></strong></span>
                             </div>
                         </div>
+
+
                     </div>
                 </div>
 
@@ -1025,7 +1027,7 @@
                             <template x-if="orderType === 'creative'">
                                 <optgroup label="Creative Statuses">
                                     @foreach (['Pending', 'Working', 'Re-working', 'Pused', 'Complete', 'Delivery', 'Delay', 'Closed'] as $st)
-                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>
+                                        <option value="{{ $st }}" @selected(old('status', 'Pending') === $st)>
                                             {{ __($st) }}</option>
                                     @endforeach
                                 </optgroup>
@@ -1035,7 +1037,7 @@
                             <template x-if="orderType === 'ads'">
                                 <optgroup label="Ads Statuses">
                                     @foreach (['Pending', 'Pused', 'Active', 'Closed'] as $st)
-                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>
+                                        <option value="{{ $st }}" @selected(old('status', 'Pending') === $st)>
                                             {{ __($st) }}</option>
                                     @endforeach
                                 </optgroup>
@@ -1044,8 +1046,8 @@
                             <!-- Website & Software Statuses -->
                             <template x-if="orderType === 'web_software'">
                                 <optgroup label="Software & Web Statuses">
-                                    @foreach (['Pending ', 'Planning/ SRS', 'On Hold', 'In Development', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivered', 'Active', 'Deactivated ', 'Cancel', 'Support'] as $st)
-                                        <option value="{{ $st }}" @selected(old('status', $order->status ?? 'Pending') === $st)>
+                                    @foreach (['Pending', 'Planning/ SRS', 'On Hold', 'In Development', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivered', 'Active', 'Deactivated', 'Cancel', 'Support'] as $st)
+                                        <option value="{{ $st }}" @selected(old('status', 'Pending') === $st)>
                                             {{ __($st) }}</option>
                                     @endforeach
                                 </optgroup>
@@ -1084,7 +1086,7 @@
                 <div class="pt-2">
                     <label
                         class="inline-flex items-center gap-2 cursor-pointer p-3 bg-indigo-50/60 rounded-xl border border-indigo-200 w-full hover:bg-indigo-50 transition">
-                        <input type="checkbox" name="create_project" value="1" @checked(old('_token') !== null ? (bool) old('create_project') : true)
+                        <input type="checkbox" name="create_project" value="1" @checked(old('_token') !== null ? (bool) old('create_project') : false)
                             class="rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500">
                         <div class="text-xs">
                             <span

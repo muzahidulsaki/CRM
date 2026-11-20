@@ -129,46 +129,61 @@
             </div>
         @endif
 
-        <!-- Due Payment Breakdown Cards -->
-        <div
-            class="grid grid-cols-1 {{ in_array($currentType, ['creative', 'ads']) ? 'max-w-md' : 'sm:grid-cols-3' }} gap-3">
-            <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
-                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20' }}">
+
+        <!-- Subscription System Summary Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+            <!-- One-Time Payment Card -->
+            <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'One-Time Payment'])) }}"
+                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'One-Time Payment' ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'border-gray-200 hover:border-indigo-300' }}">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-rose-800 uppercase tracking-wider">💳
-                        {{ __('Initial Due') }}</span>
-                    <span
-                        class="text-2xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono">{{ __('Project Due') }}</span>
+                    <span class="text-xs font-bold text-gray-800 uppercase tracking-wider">💵 {{ __('One-Time Payment') }}</span>
+                    <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-mono">
+                        {{ $subscriptionSummaries['one_time']['count'] }} {{ __('Orders') }}
+                    </span>
                 </div>
-                <div class="text-2xl font-black font-mono text-rose-600 mt-2">BDT
-                    {{ number_format($metrics['initial_due'], 2) }}</div>
+                <div class="text-xl font-black font-mono text-gray-900 mt-2">
+                    BDT {{ number_format($subscriptionSummaries['one_time']['total'], 2) }}
+                </div>
+                <div class="text-2xs font-mono text-rose-600 mt-1">
+                    {{ __('Due:') }} BDT {{ number_format($subscriptionSummaries['one_time']['due'], 2) }}
+                </div>
             </a>
 
-            @if (!in_array($currentType, ['creative', 'ads']))
-                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
-                    class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20' }}">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️
-                            {{ __('Monthly Due') }}</span>
-                        <span
-                            class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono">{{ __('Monthly Service') }}</span>
-                    </div>
-                    <div class="text-2xl font-black font-mono text-amber-600 mt-2">BDT
-                        {{ number_format($metrics['monthly_due'], 2) }}</div>
-                </a>
+            <!-- Monthly Subscription Card -->
+            <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'Monthly Subscription'])) }}"
+                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'Monthly Subscription' ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-gray-200 hover:border-amber-300' }}">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">🗓️ {{ __('Monthly Subscription') }}</span>
+                    <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono">
+                        {{ $subscriptionSummaries['monthly']['count'] }} {{ __('Orders') }}
+                    </span>
+                </div>
+                <div class="text-xl font-black font-mono text-gray-900 mt-2">
+                    BDT {{ number_format($subscriptionSummaries['monthly']['total'], 2) }}
+                </div>
+                <div class="text-2xs font-mono text-rose-600 mt-1">
+                    {{ __('Due:') }} BDT {{ number_format($subscriptionSummaries['monthly']['due'], 2) }}
+                </div>
+            </a>
 
-                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
-                    class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20' }}">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅
-                            {{ __('Yearly Due') }}</span>
-                        <span
-                            class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-mono">{{ __('Renewal Fee') }}</span>
-                    </div>
-                    <div class="text-2xl font-black font-mono text-purple-600 mt-2">BDT
-                        {{ number_format($metrics['yearly_due'], 2) }}</div>
-                </a>
-            @endif
+            <!-- Yearly Subscription Card -->
+            <a href="{{ route('orders.index', array_merge(request()->except('subscription_system', 'page'), ['subscription_system' => 'Yearly Subscription'])) }}"
+                class="bg-white p-4 rounded-2xl border transition shadow-sm hover:shadow-md {{ request('subscription_system') === 'Yearly Subscription' ? 'border-purple-600 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-gray-200 hover:border-purple-300' }}">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-purple-800 uppercase tracking-wider">📅 {{ __('Yearly Subscription') }}</span>
+                    <span class="text-2xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-mono">
+                        {{ $subscriptionSummaries['yearly']['count'] }} {{ __('Orders') }}
+                    </span>
+                </div>
+                <div class="text-xl font-black font-mono text-gray-900 mt-2">
+                    BDT {{ number_format($subscriptionSummaries['yearly']['total'], 2) }}
+                </div>
+                <div class="text-2xs font-mono text-rose-600 mt-1">
+                    {{ __('Due:') }} BDT {{ number_format($subscriptionSummaries['yearly']['due'], 2) }}
+                </div>
+            </a>
+
         </div>
 
 
@@ -198,19 +213,21 @@
                     </select>
                 </div>
 
+                <!-- নতুন সাবস্ক্রিপশন সিস্টেম ফিল্টার -->
                 <div>
-                    <label class="block text-xs font-medium text-gray-700 mb-1">{{ __('Due Payment Filter') }}</label>
-                    <select name="due_type"
+                    <label
+                        class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Subscription System') }}</label>
+                    <select name="subscription_system"
                         class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-semibold">
-                        <option value="">{{ __('All Due Statuses') }}</option>
-                        <option value="initial" {{ request('due_type') === 'initial' ? 'selected' : '' }}>💳 Initial
-                            Due Only</option>
-                        <option value="monthly" {{ request('due_type') === 'monthly' ? 'selected' : '' }}>🗓️ Monthly
-                            Due Only</option>
-                        <option value="yearly" {{ request('due_type') === 'yearly' ? 'selected' : '' }}>📅 Yearly Due
-                            Only</option>
+                        <option value="">{{ __('All Subscription Systems') }}</option>
+                        @foreach (['One-Time Payment', 'Monthly Subscription', 'Yearly Subscription'] as $subOpt)
+                            <option value="{{ $subOpt }}"
+                                {{ request('subscription_system') === $subOpt ? 'selected' : '' }}>
+                                {{ __($subOpt) }}</option>
+                        @endforeach
                     </select>
                 </div>
+
 
                 <div>
                     <label class="block text-xs font-medium text-gray-700 mb-1">{{ __('Order Status') }}</label>
@@ -248,17 +265,12 @@
                             ],
                             default => [
                                 'Pending',
-
                                 'Planning/ SRS',
-
                                 'In Development',
-
                                 'Testing/ QA',
                                 'Customization',
                                 'Client Review',
                                 'Modification',
-
-                                'Pending',
                                 'Working',
                                 'Re-working',
                                 'Pused',
@@ -288,12 +300,12 @@
                         class="flex-1 py-2 px-4 bg-gray-900 text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition">
                         {{ __('Filter') }}
                     </button>
-                    @if (request()->anyFilled(['search', 'category', 'status', 'due_type']))
+
                         <a href="{{ route('orders.index', ['type' => $currentType]) }}"
                             class="py-2 px-3 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-200 transition">
                             {{ __('Reset') }}
                         </a>
-                    @endif
+
                 </div>
             </form>
         </div>

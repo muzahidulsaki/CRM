@@ -131,7 +131,7 @@ class Order extends Model
     {
         return match ($this->status) {
             'Confirmed' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400',
-            'Project Started' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
+            
             'Working' => 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400',
             'Under Review' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
             'Completed' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',

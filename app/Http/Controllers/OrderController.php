@@ -29,12 +29,12 @@ class OrderController extends Controller
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('order_code', 'like', "%{$search}%")
-                  ->orWhere('title', 'like', "%{$search}%")
-                  ->orWhereHas('customer', function ($cq) use ($search) {
-                      $cq->where('name', 'like', "%{$search}%")
-                         ->orWhere('company_name', 'like', "%{$search}%")
-                         ->orWhere('phone', 'like', "%{$search}%");
-                  });
+                    ->orWhere('title', 'like', "%{$search}%")
+                    ->orWhereHas('customer', function ($cq) use ($search) {
+                        $cq->where('name', 'like', "%{$search}%")
+                            ->orWhere('company_name', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%");
+                    });
             });
         }
 
@@ -51,26 +51,11 @@ class OrderController extends Controller
             $query->where('order_type', $currentType);
         }
 
-        if ($dueType = $request->input('due_type')) {
-            if ($dueType === 'initial') {
-                $query->where('due_amount', '>', 0);
-            } elseif ($dueType === 'monthly') {
-                $query->where(function ($q) {
-                    $q->where('meta->monthly_due', '>', 0)
-                      ->orWhere(function ($sub) {
-                          $sub->where('meta->subscription_system', 'Monthly')
-                              ->where('meta->subscription_fee', '>', 0);
-                      });
-                });
-            } elseif ($dueType === 'yearly') {
-                $query->where(function ($q) {
-                    $q->where('meta->yearly_due', '>', 0)
-                      ->orWhere(function ($sub) {
-                          $sub->where('meta->subscription_system', 'Yearly')
-                              ->where('meta->subscription_fee', '>', 0);
-                      });
-                });
-            }
+
+
+        // নতুন সাবস্ক্রিপশন সিস্টেম ফিল্টার লজিক
+        if ($subSystem = $request->input('subscription_system')) {
+            $query->where('meta->subscription_system', $subSystem);
         }
 
         // Per Page & Pagination Handler
@@ -86,21 +71,57 @@ class OrderController extends Controller
 
         $orders = $query->orderBy('id', 'desc')->paginate($perPageCount)->withQueryString();
 
-        // ট্যাবের ওপর ভিত্তি করে স্ট্যাটাস লিস্ট ডিফাইন করা
+
+
+
         $availableStatuses = match ($currentType) {
-            'ads' => ['Pending', 'Pused', 'Project Started', 'Active', 'Closed'],
+            'ads' => ['Pending', 'Pused', 'Active', 'Closed'],
             'web_software' => [
-                'Pending', 'Planning/ SRS', 'On Hold', 'In Development',
-                'Testing/ QA', 'Customization', 'Client Review', 'Modification',
-                'Delivered', 'Active', 'Project Started', 'Deactivated', 'Cancel', 'Support'
+                'Pending',
+                'Planning/ SRS',
+                'On Hold',
+                'In Development',
+                'Testing/ QA',
+                'Customization',
+                'Client Review',
+                'Modification',
+                'Delivered',
+                'Active',
+                'Deactivated',
+                'Cancel',
+                'Support'
             ],
             'creative' => [
-                'Pending', 'Working', 'Re-working', 'Pused', 'Project Started', 'Complete',  'Delivery', 'Delay', 'Closed'
+                'Pending',
+                'Working',
+                'Re-working',
+                'Pused',
+                'Complete',
+                'Delivery',
+                'Delay',
+                'Closed'
             ],
             default => [
-                'Pending', 'Planning/ SRS', 'In Development', 'Testing/ QA', 'Customization',
-                'Client Review', 'Modification', 'Project Started', 'Pending', 'Working', 'Re-working', 'Pused',
-                'Complete', 'Delivery', 'Active', 'Deactivated', 'Cancel', 'Delay', 'Closed', 'Support'
+                'Pending',
+                'Planning/ SRS',
+                'On Hold',
+                'In Development',
+                'Testing/ QA',
+                'Customization',
+                'Client Review',
+                'Modification',
+                'Working',
+                'Re-working',
+                'Pused',
+                'Complete',
+                'Delivery',
+                'Delivered',
+                'Active',
+                'Deactivated',
+                'Cancel',
+                'Delay',
+                'Closed',
+                'Support'
             ],
         };
 
@@ -142,7 +163,7 @@ class OrderController extends Controller
 
         $metrics = [
             'total' => Order::count(),
-            'active' => Order::whereIn('status', ['Confirmed', 'Project Started', 'Working', 'Under Review'])->count(),
+            'active' => Order::whereIn('status', ['Confirmed', 'Working', 'Under Review'])->count(),
             'completed' => Order::whereIn('status', ['Completed', 'Delivered'])->count(),
             'total_sales' => Order::where('status', '!=', 'Cancelled')->sum('total_amount'),
             'total_due' => $initialDue,
@@ -171,7 +192,26 @@ class OrderController extends Controller
             $serviceCategories = $storedCategories;
         }
 
-        return view('orders.index', compact('orders', 'metrics', 'serviceCategories', 'availableStatuses', 'statusSummaries', 'currentType'));
+        // সাবস্ক্রিপশন সিস্টেম অনুযায়ী কাউন্ট ও অ্যামাউন্ট ক্যালকুলেশন
+        $subscriptionSummaries = [
+            'one_time' => [
+                'count' => (clone $query)->where('meta->subscription_system', 'One-Time Payment')->count(),
+                'total' => (clone $query)->where('meta->subscription_system', 'One-Time Payment')->sum('total_amount'),
+                'due' => (clone $query)->where('meta->subscription_system', 'One-Time Payment')->sum('due_amount'),
+            ],
+            'monthly' => [
+                'count' => (clone $query)->where('meta->subscription_system', 'Monthly Subscription')->count(),
+                'total' => (clone $query)->where('meta->subscription_system', 'Monthly Subscription')->sum('total_amount'),
+                'due' => (clone $query)->where('meta->subscription_system', 'Monthly Subscription')->sum('due_amount'),
+            ],
+            'yearly' => [
+                'count' => (clone $query)->where('meta->subscription_system', 'Yearly Subscription')->count(),
+                'total' => (clone $query)->where('meta->subscription_system', 'Yearly Subscription')->sum('total_amount'),
+                'due' => (clone $query)->where('meta->subscription_system', 'Yearly Subscription')->sum('due_amount'),
+            ],
+        ];
+
+        return view('orders.index', compact('orders', 'metrics', 'serviceCategories', 'availableStatuses', 'statusSummaries', 'currentType', 'subscriptionSummaries'));
     }
 
     public function create(Request $request): View
@@ -201,8 +241,14 @@ class OrderController extends Controller
         $customers = $this->getRecentClientOptions();
         $users = User::where('status', 'active')->orderBy('name')->get();
         $serviceCategories = Setting::get('service_categories', [
-            'Web Development', 'Software / ERP', 'Video Editing', 'Graphics Design',
-            'Social Media Marketing (SMM)', 'Digital Marketing / Ads', 'Mobile App Development', 'Other'
+            'Web Development',
+            'Software / ERP',
+            'Video Editing',
+            'Graphics Design',
+            'Social Media Marketing (SMM)',
+            'Digital Marketing / Ads',
+            'Mobile App Development',
+            'Other'
         ]);
 
         $orderType = $request->input('type', 'creative');
@@ -225,8 +271,8 @@ class OrderController extends Controller
             $this->applyClientSearch($leadQuery, $q, ['lead_code', 'token_id']);
         }
 
-        $customers = $customerQuery->latest('id')->limit(20)->get()->map(fn ($c) => $this->formatCustomerOption($c));
-        $leads = $leadQuery->latest('id')->limit(30)->get()->map(fn ($l) => $this->formatLeadOption($l));
+        $customers = $customerQuery->latest('id')->limit(20)->get()->map(fn($c) => $this->formatCustomerOption($c));
+        $leads = $leadQuery->latest('id')->limit(30)->get()->map(fn($l) => $this->formatLeadOption($l));
 
         return response()->json([
             'results' => $customers->concat($leads)->values(),
@@ -298,14 +344,14 @@ class OrderController extends Controller
             ->latest('id')
             ->limit(15)
             ->get()
-            ->map(fn ($c) => $this->formatCustomerOption($c));
+            ->map(fn($c) => $this->formatCustomerOption($c));
 
         $leadsList = Lead::whereNull('customer_id')
             ->select('id', 'lead_code', 'token_id', 'name', 'company_name', 'phone', 'whatsapp', 'email')
             ->latest('id')
             ->limit(15)
             ->get()
-            ->map(fn ($l) => $this->formatLeadOption($l));
+            ->map(fn($l) => $this->formatLeadOption($l));
 
         return $customersList->concat($leadsList)->values();
     }
@@ -345,6 +391,132 @@ class OrderController extends Controller
             $request->merge(['customer_id' => $customer->id]);
         }
     }
+
+    // public function store(Request $request): RedirectResponse
+    // {
+    //     $this->resolveClientSelection($request);
+
+    //     $request->validate([
+    //         'customer_id' => ['required', 'exists:customers,id'],
+    //         'title' => ['required', 'string', 'max:255'],
+    //         'service_category' => ['required', 'string'],
+    //         'total_amount' => ['required', 'numeric', 'min:0'],
+    //         'paid_amount' => ['nullable', 'numeric', 'min:0'],
+    //         'order_date' => ['required', 'date'],
+    //         'expected_delivery_date' => ['nullable', 'date', 'after_or_equal:order_date'],
+    //         'sales_person_id' => ['nullable', 'exists:users,id'],
+    //         'project_manager_id' => ['nullable', 'exists:users,id'],
+    //         'status' => ['required', 'string', 'max:50'],
+    //     ]);
+
+    //     $orderCode = OrderService::generateOrderCode();
+    //     $total = floatval($request->input('total_amount'));
+    //     $paid = floatval($request->input('paid_amount', 0));
+
+    //     $orderType = $request->input('order_type', 'creative');
+    //     $meta = $request->input('meta', []);
+
+    //     $paymentsInput = [];
+    //     if ($orderType === 'creative') {
+    //         $paymentsInput = $request->input('creative_payments', $request->input('payments', []));
+    //     } elseif ($orderType === 'web_software') {
+    //         $paymentsInput = $request->input('soft_payments', $request->input('payments', []));
+    //     }
+
+    //     $validPayments = [];
+    //     $totalPaid = 0;
+    //     if ($orderType === 'ads' && $total > 0) {
+    //         $validPayments[] = [
+    //             'amount' => $total,
+    //             'payment_date' => $request->input('order_date', now()->toDateString()),
+    //             'payment_method' => $this->normalizePaymentMethod($request->input('ads_payment_method', 'Cash')),
+    //             'notes' => "Full Ads Campaign payment for Order {$orderCode}",
+    //         ];
+    //         $totalPaid = $total;
+    //     } elseif (is_array($paymentsInput) && !empty($paymentsInput)) {
+    //         foreach ($paymentsInput as $p) {
+    //             $pAmt = floatval($p['amount'] ?? 0);
+    //             if ($pAmt > 0) {
+    //                 $validPayments[] = [
+    //                     'amount' => $pAmt,
+    //                     'payment_date' => $p['payment_date'] ?? now()->toDateString(),
+    //                     'payment_method' => $this->normalizePaymentMethod($p['payment_method'] ?? 'Cash'),
+    //                     'notes' => $p['notes'] ?? null,
+    //                 ];
+    //                 $totalPaid += $pAmt;
+    //             }
+    //         }
+    //     }
+
+    //     if ($totalPaid > 0) {
+    //         $paid = $totalPaid;
+    //     }
+
+    //     $due = max(0, $total - $paid);
+
+    //     $order = Order::create([
+    //         'order_code' => $orderCode,
+    //         'customer_id' => $request->input('customer_id'),
+    //         'quotation_id' => $request->input('quotation_id'),
+    //         'sales_person_id' => $request->input('sales_person_id', auth()->id()),
+    //         'project_manager_id' => $request->input('project_manager_id'),
+    //         'service_category' => $request->input('service_category'),
+    //         'order_type' => $orderType,
+    //         'order_source' => $request->input('order_source', 'Direct'),
+    //         'activity_status' => $request->input('activity_status', 'Active'),
+    //         'title' => $request->input('title'),
+    //         'description' => $request->input('description'),
+    //         'total_amount' => $total,
+    //         'paid_amount' => !empty($validPayments) ? 0 : $paid,
+    //         'due_amount' => !empty($validPayments) ? $total : $due,
+    //         'payment_terms' => $request->input('payment_terms'),
+    //         'order_date' => $request->input('order_date'),
+    //         'start_date' => $meta['starting_date'] ?? $request->input('start_date', $request->input('order_date')),
+    //         'expected_delivery_date' => $meta['end_date'] ?? $request->input('expected_delivery_date'),
+    //         'status' => $request->input('status', 'Pending'),
+    //         'notes' => $request->input('notes'),
+    //         'meta' => $meta,
+    //     ]);
+
+    //     if (!empty($validPayments)) {
+    //         $financeService = app(\App\Services\FinanceService::class);
+    //         foreach ($validPayments as $idx => $vPay) {
+    //             $financeService->recordClientPayment([
+    //                 'customer_id' => $order->customer_id,
+    //                 'order_id' => $order->id,
+    //                 'amount' => $vPay['amount'],
+    //                 'payment_date' => $vPay['payment_date'],
+    //                 'payment_method' => $vPay['payment_method'],
+    //                 'notes' => $vPay['notes'] ?? ("Initial Payment #" . ($idx + 1) . " for Order {$order->order_code}"),
+    //             ]);
+    //         }
+    //     }
+
+    //     if ($quotationId = $request->input('quotation_id')) {
+    //         $quotation = Quotation::find($quotationId);
+    //         if ($quotation) {
+    //             $quotation->update([
+    //                 'status' => 'Accepted',
+    //                 'converted_to_order_at' => now(),
+    //             ]);
+    //         }
+    //     }
+
+    //     ActivityLog::log(
+    //         action: 'order_created',
+    //         description: "New order created: {$order->order_code} ({$order->title}), Total: BDT " . number_format($order->total_amount, 2),
+    //         subject: $order,
+    //         userId: auth()->id()
+    //     );
+
+    //     if ($request->boolean('create_project')) {
+    //         OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
+    //     }
+
+    //     return redirect()->route('orders.index')
+    //         ->with('success', "Order {$order->order_code} created successfully.");
+    // }
+
 
     public function store(Request $request): RedirectResponse
     {
@@ -408,6 +580,22 @@ class OrderController extends Controller
 
         $due = max(0, $total - $paid);
 
+        // Ads Campaign meta dollar calculations
+        if ($orderType === 'ads') {
+            $totalDollar = $total > 0 ? round($total / 150, 2) : 0;
+            $previousDollar = floatval($meta['previous_dollar'] ?? 0);
+            $runningDollar = floatval($meta['running_dollar'] ?? 0);
+            $totalDollarCost = round($runningDollar - $previousDollar, 2);
+            $dollarDue = round($totalDollar - $totalDollarCost, 2);
+
+            $meta['total_dollar'] = number_format($totalDollar, 2, '.', '');
+            $meta['total_dollar_cost'] = number_format($totalDollarCost, 2, '.', '');
+            $meta['dollar_due'] = number_format($dollarDue, 2, '.', '');
+        }
+
+        // ইউজারের সিলেক্ট করা স্ট্যাটাস ক্যাপচার করে রাখা হলো
+        $requestedStatus = $request->input('status', 'Pending');
+
         $order = Order::create([
             'order_code' => $orderCode,
             'customer_id' => $request->input('customer_id'),
@@ -427,7 +615,7 @@ class OrderController extends Controller
             'order_date' => $request->input('order_date'),
             'start_date' => $meta['starting_date'] ?? $request->input('start_date', $request->input('order_date')),
             'expected_delivery_date' => $meta['end_date'] ?? $request->input('expected_delivery_date'),
-            'status' => $request->input('status', 'Pending'),
+            'status' => $requestedStatus,
             'notes' => $request->input('notes'),
             'meta' => $meta,
         ]);
@@ -465,6 +653,11 @@ class OrderController extends Controller
 
         if ($request->boolean('create_project')) {
             OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
+
+            // প্রজেক্ট ইনিশিয়ালাইজ হওয়ার পর ইউজারের সিলেক্ট করা স্ট্যাটাস (যেমন Pending) নিশ্চিতভাবে রি-স্টোর করা
+            if ($order->fresh()->status !== $requestedStatus) {
+                $order->update(['status' => $requestedStatus]);
+            }
         }
 
         return redirect()->route('orders.index')

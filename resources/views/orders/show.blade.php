@@ -9,7 +9,7 @@
                     @php
                         $stClass = match($order->status) {
                             'Confirmed' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                            'Project Started', 'Working' => 'bg-blue-50 text-blue-700 border-blue-200',
+                            
                             'Under Review' => 'bg-purple-50 text-purple-700 border-purple-200',
                             'Completed', 'Delivered' => 'bg-green-50 text-green-700 border-green-200',
                             'Cancelled' => 'bg-rose-50 text-rose-700 border-rose-200',
@@ -117,7 +117,7 @@
                                     <svg class="w-12 h-12 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     <h4 class="font-bold text-gray-800">{{ __('No project has been initialized yet') }}</h4>
                                     <p class="text-xs text-gray-500 mt-1 max-w-sm mx-auto">{{ __('Initialize a dedicated project for this order to assign tasks to developers, designers and editors.') }}</p>
-                                    
+
                                     <form method="POST" action="{{ route('orders.initialize-project', $order) }}" class="mt-4">
                                         @csrf
                                         <button type="submit" class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700 shadow-sm transition">
@@ -421,7 +421,7 @@
                                                 <div class="p-2.5 bg-white rounded-lg border border-gray-200">
                                                     <span class="text-2xs font-bold text-indigo-700 uppercase block mb-1">{{ __('Official Admin Access') }}</span>
                                                     <div class="font-mono text-2xs truncate">
-                                                        <span class="text-gray-500">URL:</span> 
+                                                        <span class="text-gray-500">URL:</span>
                                                         <a href="{{ str_starts_with($meta['official_admin_link'], 'http') ? $meta['official_admin_link'] : 'https://' . $meta['official_admin_link'] }}" target="_blank" class="text-indigo-600 hover:underline">{{ $meta['official_admin_link'] }} ↗</a>
                                                     </div>
                                                     <div class="font-mono text-2xs mt-0.5"><span class="text-gray-500">User:</span> {{ $meta['official_user_id'] ?? '-' }}</div>
@@ -432,7 +432,7 @@
                                                 <div class="p-2.5 bg-white rounded-lg border border-gray-200">
                                                     <span class="text-2xs font-bold text-emerald-700 uppercase block mb-1">{{ __('Client Admin Access') }}</span>
                                                     <div class="font-mono text-2xs truncate">
-                                                        <span class="text-gray-500">URL:</span> 
+                                                        <span class="text-gray-500">URL:</span>
                                                         <a href="{{ str_starts_with($meta['client_admin_link'], 'http') ? $meta['client_admin_link'] : 'https://' . $meta['client_admin_link'] }}" target="_blank" class="text-emerald-600 hover:underline">{{ $meta['client_admin_link'] }} ↗</a>
                                                     </div>
                                                     <div class="font-mono text-2xs mt-0.5"><span class="text-gray-500">User:</span> {{ $meta['client_user_id'] ?? '-' }}</div>
@@ -539,7 +539,7 @@
                                 </span>
                                 <button type="button" @click="showPayModal = false" class="text-gray-400 hover:text-gray-600 text-xs font-bold">&times; Close</button>
                             </div>
-                            
+
                             <form method="POST" action="{{ route('orders.add-payment', $order) }}" class="space-y-3">
                                 @csrf
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">

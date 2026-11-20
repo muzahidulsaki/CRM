@@ -397,6 +397,7 @@ class LeadController extends Controller
                 'Comapany/ Factory',
                 'School & College',
                 'Real Estate',
+                'Salon Business',
                 'Others Business',
             ],
             'countries' => [
