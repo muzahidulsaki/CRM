@@ -22,270 +22,7 @@ class OrderController extends Controller
     /**
      * Display a listing of orders with metrics and filters.
      */
-    // public function index(Request $request): View
-    // {
-    //     $query = Order::with(['customer', 'salesPerson', 'projectManager', 'project']);
 
-    //     if ($search = $request->input('search')) {
-    //         $query->where(function ($q) use ($search) {
-    //             $q->where('order_code', 'like', "%{$search}%")
-    //                 ->orWhere('title', 'like', "%{$search}%")
-    //                 ->orWhereHas('customer', function ($cq) use ($search) {
-    //                     $cq->where('name', 'like', "%{$search}%")
-    //                         ->orWhere('company_name', 'like', "%{$search}%")
-    //                         ->orWhere('phone', 'like', "%{$search}%");
-    //                 });
-    //         });
-    //     }
-
-    //     if ($status = $request->input('status')) {
-    //         $query->where('status', $status);
-    //     }
-
-    //     if ($category = $request->input('category')) {
-    //         $query->where('service_category', $category);
-    //     }
-
-    //     $currentType = $request->input('type', 'all');
-    //     if ($currentType !== 'all') {
-    //         $query->where('order_type', $currentType);
-    //     }
-
-
-    //     if ($dueType = $request->input('due_type')) {
-    //         if ($dueType === 'initial') {
-    //             $query->where('due_amount', '>', 0);
-    //         } elseif ($dueType === 'monthly') {
-    //             $query->where(function ($q) {
-    //                 $q->where('meta->monthly_due', '>', 0)
-    //                     ->orWhere(function ($sub) {
-    //                         $sub->where('meta->subscription_system', 'Monthly')
-    //                             ->where('meta->subscription_fee', '>', 0);
-    //                     });
-    //             });
-    //         } elseif ($dueType === 'yearly') {
-    //             $query->where(function ($q) {
-    //                 $q->where('meta->yearly_due', '>', 0)
-    //                     ->orWhere(function ($sub) {
-    //                         $sub->where('meta->subscription_system', 'Yearly')
-    //                             ->where('meta->subscription_fee', '>', 0);
-    //                     });
-    //             });
-    //         }
-    //     }
-
-    //     $currentType = $request->input('type', 'all');
-    //     if ($currentType !== 'all') {
-    //         $query->where('order_type', $currentType);
-    //     }
-
-    //     // ওয়েব ও সফটওয়্যার স্পেশাল ডিউ এবং রিনিউয়াল ফিল্টার লজিক
-    //     if ($dueType = $request->input('due_type')) {
-    //         $today = now()->toDateString();
-
-    //         if ($dueType === 'initial') {
-    //             $query->where('due_amount', '>', 0);
-    //         } elseif ($dueType === 'today_initial') {
-    //             $query->where('due_amount', '>', 0)
-    //                 ->where(function ($q) use ($today) {
-    //                     $q->whereDate('expected_delivery_date', $today)
-    //                         ->orWhereDate('meta->initial_next_due_date', $today);
-    //                 });
-    //         } elseif ($dueType === 'prev_initial') {
-    //             $query->where('due_amount', '>', 0)
-    //                 ->where(function ($q) use ($today) {
-    //                     $q->whereDate('expected_delivery_date', '<', $today)
-    //                         ->orWhereDate('meta->initial_next_due_date', '<', $today);
-    //                 });
-    //         } elseif ($dueType === 'today_renew') {
-    //             $query->where(function ($q) use ($today) {
-    //                 $q->whereDate('meta->next_renew_date', $today)
-    //                     ->orWhereDate('meta->renewal_date', $today);
-    //             });
-    //         } elseif ($dueType === 'prev_renew') {
-    //             $query->where(function ($q) use ($today) {
-    //                 $q->whereDate('meta->next_renew_date', '<', $today)
-    //                     ->orWhereDate('meta->renewal_date', '<', $today);
-    //             });
-    //         } elseif ($dueType === 'monthly') {
-    //             $query->where(function ($q) {
-    //                 $q->where('meta->monthly_due', '>', 0)
-    //                     ->orWhere(function ($sub) {
-    //                         $sub->where('meta->subscription_system', 'Monthly')
-    //                             ->where('meta->subscription_fee', '>', 0);
-    //                     });
-    //             });
-    //         } elseif ($dueType === 'yearly') {
-    //             $query->where(function ($q) {
-    //                 $q->where('meta->yearly_due', '>', 0)
-    //                     ->orWhere(function ($sub) {
-    //                         $sub->where('meta->subscription_system', 'Yearly')
-    //                             ->where('meta->subscription_fee', '>', 0);
-    //                     });
-    //             });
-    //         }
-    //     }
-
-    //     // নতুন সাবস্ক্রিপশন সিস্টেম ফিল্টার লজিক
-    //     if ($subSystem = $request->input('subscription_system')) {
-    //         $query->where('meta->subscription_system', $subSystem);
-    //     }
-
-    //     // Per Page & Pagination Handler
-    //     $perPageInput = $request->input('per_page', 15);
-    //     if (strtolower((string)$perPageInput) === 'all') {
-    //         $totalCount = (clone $query)->count();
-    //         $perPageCount = max(1, $totalCount);
-    //     } elseif (is_numeric($perPageInput) && intval($perPageInput) > 0) {
-    //         $perPageCount = min(1000, intval($perPageInput));
-    //     } else {
-    //         $perPageCount = 15;
-    //     }
-
-    //     $orders = $query->orderBy('id', 'desc')->paginate($perPageCount)->withQueryString();
-
-
-
-
-    //     $availableStatuses = match ($currentType) {
-    //         'ads' => ['Pending', 'Pused', 'Active', 'Closed'],
-    //         'web_software' => [
-    //             'Pending',
-    //             'Planning/ SRS',
-    //             'On Hold',
-    //             'In Development',
-    //             'Testing/ QA',
-    //             'Customization',
-    //             'Client Review',
-    //             'Modification',
-    //             'Delivered',
-    //             'Active',
-    //             'Deactivated',
-    //             'Cancel',
-    //             'Support'
-    //         ],
-    //         'creative' => [
-    //             'Pending',
-    //             'Working',
-    //             'Re-working',
-    //             'Pused',
-    //             'Complete',
-    //             'Delivery',
-    //             'Delay',
-    //             'Closed'
-    //         ],
-    //         default => [
-    //             'Pending',
-    //             'Planning/ SRS',
-    //             'On Hold',
-    //             'In Development',
-    //             'Testing/ QA',
-    //             'Customization',
-    //             'Client Review',
-    //             'Modification',
-    //             'Working',
-    //             'Re-working',
-    //             'Pused',
-    //             'Complete',
-    //             'Delivery',
-    //             'Delivered',
-    //             'Active',
-    //             'Deactivated',
-    //             'Cancel',
-    //             'Delay',
-    //             'Closed',
-    //             'Support'
-    //         ],
-    //     };
-
-    //     // বর্তমান সার্চ ও ক্যাটাগরি ফিল্টার সহ প্রতিটি স্ট্যাটাসের সামারি ক্যালকুলেশন
-    //     $statusSummaries = [];
-    //     foreach ($availableStatuses as $st) {
-    //         $statQuery = (clone $query)->setEagerLoads([])->where('status', $st);
-
-    //         $statusSummaries[$st] = [
-    //             'count' => (clone $statQuery)->count(),
-    //             'total_amount' => (clone $statQuery)->sum('total_amount'),
-    //             'paid_amount' => (clone $statQuery)->sum('paid_amount'),
-    //             'due_amount' => (clone $statQuery)->sum('due_amount'),
-    //         ];
-    //     }
-
-    //     $activeOrders = Order::where('status', '!=', 'Cancelled')->get();
-    //     $initialDue = floatval($activeOrders->sum('due_amount'));
-    //     $monthlyDue = floatval($activeOrders->sum(function ($order) {
-    //         $m = $order->meta ?? [];
-    //         if (isset($m['monthly_due']) && is_numeric($m['monthly_due']) && floatval($m['monthly_due']) > 0) {
-    //             return floatval($m['monthly_due']);
-    //         }
-    //         if (($m['subscription_system'] ?? '') === 'Monthly' && !empty($m['subscription_fee'])) {
-    //             return floatval($m['subscription_fee']);
-    //         }
-    //         return 0;
-    //     }));
-    //     $yearlyDue = floatval($activeOrders->sum(function ($order) {
-    //         $m = $order->meta ?? [];
-    //         if (isset($m['yearly_due']) && is_numeric($m['yearly_due']) && floatval($m['yearly_due']) > 0) {
-    //             return floatval($m['yearly_due']);
-    //         }
-    //         if (($m['subscription_system'] ?? '') === 'Yearly' && !empty($m['subscription_fee'])) {
-    //             return floatval($m['subscription_fee']);
-    //         }
-    //         return 0;
-    //     }));
-
-    //     $metrics = [
-    //         'total' => Order::count(),
-    //         'active' => Order::whereIn('status', ['Confirmed', 'Working', 'Under Review'])->count(),
-    //         'completed' => Order::whereIn('status', ['Completed', 'Delivered'])->count(),
-    //         'total_sales' => Order::where('status', '!=', 'Cancelled')->sum('total_amount'),
-    //         'total_due' => $initialDue,
-    //         'initial_due' => $initialDue,
-    //         'monthly_due' => $monthlyDue,
-    //         'yearly_due' => $yearlyDue,
-    //         'creative_count' => Order::where('order_type', 'creative')->count(),
-    //         'ads_count' => Order::where('order_type', 'ads')->count(),
-    //         'soft_count' => Order::where('order_type', 'web_software')->count(),
-    //     ];
-
-    //     // ডাটাবেস Setting থেকে ক্যাটাগরি ফেচ করে ট্যাব অনুযায়ী ফিল্টার করা
-    //     $storedCategories = Setting::get('service_categories', []);
-    //     if (is_string($storedCategories)) {
-    //         $storedCategories = json_decode($storedCategories, true) ?? [];
-    //     }
-
-    //     $serviceCategories = match ($currentType) {
-    //         'creative' => array_intersect($storedCategories, ['Video Editing', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Creative Others', 'Other', 'Video Edit']),
-    //         'ads' => array_intersect($storedCategories, ['Ads Campaign', 'Meta Ads', 'Google Ads', 'TikTok Ads', 'YouTube Ads', 'LinkedIn Ads', 'Others Ads']),
-    //         'web_software' => array_diff($storedCategories, ['Video Editing', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Creative Others', 'Ads Campaign', 'Meta Ads', 'Google Ads', 'TikTok Ads']),
-    //         default => is_array($storedCategories) ? $storedCategories : []
-    //     };
-
-    //     if (empty($serviceCategories)) {
-    //         $serviceCategories = $storedCategories;
-    //     }
-
-    //     // সাবস্ক্রিপশন সিস্টেম অনুযায়ী কাউন্ট ও অ্যামাউন্ট ক্যালকুলেশন
-    //     $subscriptionSummaries = [
-    //         'one_time' => [
-    //             'count' => (clone $query)->where('meta->subscription_system', 'One-Time Payment')->count(),
-    //             'total' => (clone $query)->where('meta->subscription_system', 'One-Time Payment')->sum('total_amount'),
-    //             'due' => (clone $query)->where('meta->subscription_system', 'One-Time Payment')->sum('due_amount'),
-    //         ],
-    //         'monthly' => [
-    //             'count' => (clone $query)->where('meta->subscription_system', 'Monthly Subscription')->count(),
-    //             'total' => (clone $query)->where('meta->subscription_system', 'Monthly Subscription')->sum('total_amount'),
-    //             'due' => (clone $query)->where('meta->subscription_system', 'Monthly Subscription')->sum('due_amount'),
-    //         ],
-    //         'yearly' => [
-    //             'count' => (clone $query)->where('meta->subscription_system', 'Yearly Subscription')->count(),
-    //             'total' => (clone $query)->where('meta->subscription_system', 'Yearly Subscription')->sum('total_amount'),
-    //             'due' => (clone $query)->where('meta->subscription_system', 'Yearly Subscription')->sum('due_amount'),
-    //         ],
-    //     ];
-
-    //     return view('orders.index', compact('orders', 'metrics', 'serviceCategories', 'availableStatuses', 'statusSummaries', 'currentType', 'subscriptionSummaries'));
-    // }
 
     public function index(Request $request): View
     {
@@ -446,10 +183,11 @@ class OrderController extends Controller
             ];
         }
 
-        // ডিউ এবং মেট্রিকসের জন্য ফ্রেশ ক্লোন কুয়েরি
+        // প্যাগিনেশনের বাইরে থাকা ডেটা সহ সম্পূর্ণ ফিল্টারকৃত কুয়েরির ওপর ভিত্তি করে সামারি ক্যালকুলেশন
         $allFilteredOrders = (clone $baseQuery)->where('status', '!=', 'Cancelled')->get();
 
         $initialDue = floatval($allFilteredOrders->sum('due_amount'));
+        $initialCollected = floatval($allFilteredOrders->sum('paid_amount')); // ইনিশিয়াল কালেকশন
 
         $monthlyDue = floatval($allFilteredOrders->sum(function ($order) {
             $m = $order->meta ?? [];
@@ -458,6 +196,14 @@ class OrderController extends Controller
             }
             if (($m['subscription_system'] ?? '') === 'Monthly' && !empty($m['subscription_fee'])) {
                 return floatval($m['subscription_fee']);
+            }
+            return 0;
+        }));
+
+        $monthlyCollected = floatval($allFilteredOrders->sum(function ($order) {
+            $m = $order->meta ?? [];
+            if ((isset($m['monthly_due']) && floatval($m['monthly_due']) > 0) || ($m['subscription_system'] ?? '') === 'Monthly') {
+                return floatval($order->paid_amount);
             }
             return 0;
         }));
@@ -473,6 +219,14 @@ class OrderController extends Controller
             return 0;
         }));
 
+        $yearlyCollected = floatval($allFilteredOrders->sum(function ($order) {
+            $m = $order->meta ?? [];
+            if ((isset($m['yearly_due']) && floatval($m['yearly_due']) > 0) || ($m['subscription_system'] ?? '') === 'Yearly') {
+                return floatval($order->paid_amount);
+            }
+            return 0;
+        }));
+
         $metrics = [
             'total' => Order::count(),
             'active' => Order::whereIn('status', ['Confirmed', 'Working', 'Under Review'])->count(),
@@ -480,8 +234,11 @@ class OrderController extends Controller
             'total_sales' => (clone $baseQuery)->where('status', '!=', 'Cancelled')->sum('total_amount'),
             'total_due' => $initialDue,
             'initial_due' => $initialDue,
+            'initial_collected' => $initialCollected, // নতুন যুক্ত হলো
             'monthly_due' => $monthlyDue,
+            'monthly_collected' => $monthlyCollected, // নতুন যুক্ত হলো
             'yearly_due' => $yearlyDue,
+            'yearly_collected' => $yearlyCollected, // নতুন যুক্ত হলো
             'creative_count' => Order::where('order_type', 'creative')->count(),
             'ads_count' => Order::where('order_type', 'ads')->count(),
             'soft_count' => Order::where('order_type', 'web_software')->count(),

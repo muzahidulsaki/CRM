@@ -76,59 +76,6 @@
         </div>
 
 
-        {{-- <!-- ============================================== -->
-        <!-- STATUS-WISE DYNAMIC SUMMARY CARDS (COMPACT & SCROLLABLE) -->
-        <!-- ============================================== -->
-        @if (!empty($availableStatuses))
-            <div class="relative">
-                <div class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 scrollbar-thin scrollbar-thumb-gray-300">
-                    @foreach ($availableStatuses as $st)
-                        @php
-                            $summary = $statusSummaries[$st] ?? [
-                                'count' => 0,
-                                'total_amount' => 0,
-                                'paid_amount' => 0,
-                                'due_amount' => 0,
-                            ];
-                            $isCurrentStatus = request('status') === $st;
-                        @endphp
-                        <a href="{{ route('orders.index', array_merge(request()->except('status', 'page'), ['status' => $st])) }}"
-                            class="bg-white p-3 rounded-xl border transition shadow-sm hover:shadow-md block shrink-0 w-56 {{ $isCurrentStatus ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'border-gray-200 hover:border-indigo-300' }}">
-
-                            <div class="flex items-center justify-between">
-                                <span style="font-size: 12px" class="text-2xs font-bold text-gray-800 uppercase tracking-wider truncate"
-                                    title="{{ __($st) }}">
-                                    {{ __($st) }}
-                                </span>
-                                <span style="font-size: 12px"
-                                    class="text-2xs font-mono font-bold px-1.5 py-0.2 rounded-full {{ $summary['count'] > 0 ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500' }}">
-                                    {{ $summary['count'] }} {{ __('Orders') }}
-                                </span>
-                            </div>
-
-                            <div class="text-xs font-black font-mono text-gray-900 mt-1.5">
-                                BDT {{ number_format($summary['total_amount']) }}
-                            </div>
-
-                            <div
-                                class="mt-1.5 pt-1.5 border-t border-gray-100 flex items-center justify-between text-2xs font-mono">
-                                <div>
-                                    <span class="text-gray-400 text-[9px] block font-sans">{{ __('Paid:') }}</span>
-                                    <span class="font-bold text-emerald-600">BDT
-                                        {{ number_format($summary['paid_amount']) }}</span>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-gray-400 text-[9px] block font-sans">{{ __('Due:') }}</span>
-                                    <span class="font-bold text-rose-600">BDT
-                                        {{ number_format($summary['due_amount']) }}</span>
-                                </div>
-                            </div>
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        @endif --}}
-
         <!-- ============================================== -->
         <!-- STATUS-WISE DYNAMIC SUMMARY CARDS (COMPACT & SCROLLABLE WITH SCROLL PRESERVATION) -->
         <!-- ============================================== -->
@@ -204,17 +151,15 @@
         <!-- All 7 Due & Payment Breakdown Cards in a Single Line (Compact Grid Layout) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
 
-            <!-- 1. Initial Due Card -->
+           <!-- 1. Initial Due Card -->
             <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
                 class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20' }}">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-bold text-rose-800 uppercase tracking-tight truncate">💳
-                        {{ __('Initial') }}</span>
-                    <span
-                        class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-mono">Due</span>
+                    <span class="text-[10px] font-bold text-rose-800 uppercase tracking-tight truncate">💳 {{ __('Initial') }}</span>
+                    <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-mono">Due</span>
                 </div>
-                <div class="text-xs font-black font-mono text-rose-600 truncate">BDT
-                    {{ number_format($metrics['initial_due']) }}</div>
+                <div class="text-[10px] font-mono font-bold text-rose-600 truncate">Due: {{ number_format($metrics['initial_due']) }}</div>
+                <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll: {{ number_format($metrics['initial_collected']) }}</div>
             </a>
 
             @if (!in_array($currentType, ['creative', 'ads']))
@@ -222,26 +167,22 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-amber-800 uppercase tracking-tight truncate">🗓️
-                            {{ __('Monthly') }}</span>
-                        <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">Due</span>
+                        <span class="text-[10px] font-bold text-amber-800 uppercase tracking-tight truncate">🗓️ {{ __('Monthly') }}</span>
+                        <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">Due</span>
                     </div>
-                    <div class="text-xs font-black font-mono text-amber-600 truncate">BDT
-                        {{ number_format($metrics['monthly_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-amber-600 truncate">Due: {{ number_format($metrics['monthly_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll: {{ number_format($metrics['monthly_collected']) }}</div>
                 </a>
 
                 <!-- 3. Yearly Due Card -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-purple-800 uppercase tracking-tight truncate">📅
-                            {{ __('Yearly') }}</span>
-                        <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-purple-100 text-purple-800 font-mono">Due</span>
+                        <span class="text-[10px] font-bold text-purple-800 uppercase tracking-tight truncate">📅 {{ __('Yearly') }}</span>
+                        <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-purple-100 text-purple-800 font-mono">Due</span>
                     </div>
-                    <div class="text-xs font-black font-mono text-purple-600 truncate">BDT
-                        {{ number_format($metrics['yearly_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-purple-600 truncate">Due: {{ number_format($metrics['yearly_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll: {{ number_format($metrics['yearly_collected']) }}</div>
                 </a>
             @endif
 
