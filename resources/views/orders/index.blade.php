@@ -151,15 +151,19 @@
         <!-- All 7 Due & Payment Breakdown Cards in a Single Line (Compact Grid Layout) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
 
-           <!-- 1. Initial Due Card -->
+            <!-- 1. Initial Due Card -->
             <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
                 class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20' }}">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-bold text-rose-800 uppercase tracking-tight truncate">💳 {{ __('Initial') }}</span>
-                    <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-mono">Due</span>
+                    <span class="text-[10px] font-bold text-rose-800 uppercase tracking-tight truncate">💳
+                        {{ __('Initial') }}</span>
+                    <span
+                        class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-mono">Due</span>
                 </div>
-                <div class="text-[10px] font-mono font-bold text-rose-600 truncate">Due: {{ number_format($metrics['initial_due']) }}</div>
-                <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll: {{ number_format($metrics['initial_collected']) }}</div>
+                <div class="text-[10px] font-mono font-bold text-rose-600 truncate">Due:
+                    {{ number_format($metrics['initial_due']) }}</div>
+                <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                    {{ number_format($metrics['initial_collected']) }}</div>
             </a>
 
             @if (!in_array($currentType, ['creative', 'ads']))
@@ -167,22 +171,30 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-amber-800 uppercase tracking-tight truncate">🗓️ {{ __('Monthly') }}</span>
-                        <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">Due</span>
+                        <span class="text-[10px] font-bold text-amber-800 uppercase tracking-tight truncate">🗓️
+                            {{ __('Monthly') }}</span>
+                        <span
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">Due</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-amber-600 truncate">Due: {{ number_format($metrics['monthly_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll: {{ number_format($metrics['monthly_collected']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-amber-600 truncate">Due:
+                        {{ number_format($metrics['monthly_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                        {{ number_format($metrics['monthly_collected']) }}</div>
                 </a>
 
                 <!-- 3. Yearly Due Card -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-purple-800 uppercase tracking-tight truncate">📅 {{ __('Yearly') }}</span>
-                        <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-purple-100 text-purple-800 font-mono">Due</span>
+                        <span class="text-[10px] font-bold text-purple-800 uppercase tracking-tight truncate">📅
+                            {{ __('Yearly') }}</span>
+                        <span
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-purple-100 text-purple-800 font-mono">Due</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-purple-600 truncate">Due: {{ number_format($metrics['yearly_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll: {{ number_format($metrics['yearly_collected']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-purple-600 truncate">Due:
+                        {{ number_format($metrics['yearly_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                        {{ number_format($metrics['yearly_collected']) }}</div>
                 </a>
             @endif
 
@@ -921,6 +933,7 @@
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Status') }}</th>
                                 <th class="py-3.5 px-4 whitespace-nowrap">{{ __('Order Name & Category') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Client & Contact Info') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Lifecycle') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Dollar Due ($)') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Total $ Cost') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Total Days') }}</th>
@@ -1026,6 +1039,13 @@
                                         @else
                                             <span class="text-gray-400">-</span>
                                         @endif
+                                    </td>
+
+                                    <td class="py-3 px-3 whitespace-nowrap">
+                                        <span
+                                            class="px-2 py-0.5 rounded-full text-2xs font-bold {{ ($meta['time_to_run'] ?? '') === 'Daily Budget' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800' }}">
+                                            {{ $meta['time_to_run'] ?? 'NA' }}
+                                        </span>
                                     </td>
 
                                     <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-rose-600">

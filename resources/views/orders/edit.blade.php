@@ -654,6 +654,20 @@
 
                         <div>
                             <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Advertising Lifecycle') }}</label>
+                            <select name="meta[time_to_run]" :disabled="orderType !== 'ads'"
+                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-amber-500">
+                                <option value="Lifetime" @selected(old('meta.time_to_run', $meta['time_to_run'] ?? 'Lifetime') === 'Lifetime')>
+                                    {{ __('Lifetime') }}
+                                </option>
+                                <option value="Daily Budget" @selected(old('meta.time_to_run', $meta['time_to_run'] ?? '') === 'Daily Budget')>
+                                    {{ __('Daily Budget') }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Lifetime/ Daily Budget ($)') }}</label>
                             <input type="number" step="0.01" name="meta[lifetime_daily_budget]"
                                 value="{{ old('meta.lifetime_daily_budget', $meta['lifetime_daily_budget'] ?? '') }}"

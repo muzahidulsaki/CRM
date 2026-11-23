@@ -513,6 +513,9 @@ class OrderController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+
+   
+
         $this->resolveClientSelection($request);
 
         $request->validate([
