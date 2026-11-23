@@ -76,7 +76,7 @@
         </div>
 
 
-        <!-- ============================================== -->
+        {{-- <!-- ============================================== -->
         <!-- STATUS-WISE DYNAMIC SUMMARY CARDS (COMPACT & SCROLLABLE) -->
         <!-- ============================================== -->
         @if (!empty($availableStatuses))
@@ -127,8 +127,79 @@
                     @endforeach
                 </div>
             </div>
-        @endif
+        @endif --}}
 
+        <!-- ============================================== -->
+        <!-- STATUS-WISE DYNAMIC SUMMARY CARDS (COMPACT & SCROLLABLE WITH SCROLL PRESERVATION) -->
+        <!-- ============================================== -->
+        @if (!empty($availableStatuses))
+            <div class="relative" id="status-scroll-container">
+                <div class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 scrollbar-thin scrollbar-thumb-gray-300"
+                    id="status-cards-wrapper">
+                    @foreach ($availableStatuses as $st)
+                        @php
+                            $summary = $statusSummaries[$st] ?? [
+                                'count' => 0,
+                                'total_amount' => 0,
+                                'paid_amount' => 0,
+                                'due_amount' => 0,
+                            ];
+                            $isCurrentStatus = request('status') === $st;
+                            // একটি ইউনিক আইডি তৈরি করা হচ্ছে স্ক্রল পজিশন ট্র্যাক করার জন্য
+                            $cardId = 'status-card-' . Str::slug($st);
+                        @endphp
+                        <a href="{{ route('orders.index', array_merge(request()->except('status', 'page'), ['status' => $st])) }}"
+                            id="{{ $cardId }}"
+                            class="bg-white p-3 rounded-xl border transition shadow-sm hover:shadow-md block shrink-0 w-56 {{ $isCurrentStatus ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/30 selected-status-card' : 'border-gray-200 hover:border-indigo-300' }}">
+
+                            <div class="flex items-center justify-between">
+                                <span style="font-size: 12px"
+                                    class="text-2xs font-bold text-gray-800 uppercase tracking-wider truncate"
+                                    title="{{ __($st) }}">
+                                    {{ __($st) }}
+                                </span>
+                                <span style="font-size: 12px"
+                                    class="text-2xs font-mono font-bold px-1.5 py-0.2 rounded-full {{ $summary['count'] > 0 ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500' }}">
+                                    {{ $summary['count'] }} {{ __('Orders') }}
+                                </span>
+                            </div>
+
+                            <div class="text-xs font-black font-mono text-gray-900 mt-1.5">
+                                BDT {{ number_format($summary['total_amount']) }}
+                            </div>
+
+                            <div
+                                class="mt-1.5 pt-1.5 border-t border-gray-100 flex items-center justify-between text-2xs font-mono">
+                                <div>
+                                    <span class="text-gray-400 text-[9px] block font-sans">{{ __('Paid:') }}</span>
+                                    <span class="font-bold text-emerald-600">BDT
+                                        {{ number_format($summary['paid_amount']) }}</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-gray-400 text-[9px] block font-sans">{{ __('Due:') }}</span>
+                                    <span class="font-bold text-rose-600">BDT
+                                        {{ number_format($summary['due_amount']) }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- JavaScript to Auto-Scroll to Active Status Card on Page Load -->
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    const activeCard = document.querySelector('.selected-status-card');
+                    if (activeCard) {
+                        activeCard.scrollIntoView({
+                            behavior: 'smooth',
+                            inline: 'center',
+                            block: 'nearest'
+                        });
+                    }
+                });
+            </script>
+        @endif
 
 
         <!-- Due Payment Breakdown Cards -->
