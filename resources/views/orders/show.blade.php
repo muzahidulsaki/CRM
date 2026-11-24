@@ -797,7 +797,7 @@
                     {{ $currentDue <= 0 ? 'PAID' : 'UNPAID' }}
                 </div>
                 <div
-                    style="font-size: 9px; font-weight: bold; color: {{ $currentDue <= 0 ? '#10B981' : '#EF4444' }}; margin-top: 2px; letter-spacing: 0.5px;">
+                    style="font-size: 8px; font-weight: bold; color: {{ $currentDue <= 0 ? '#10B981' : '#EF4444' }}; margin-top: 2px; letter-spacing: 0.5px;">
                     PROJUKTI SHEBA &bull; {{ now()->format('Y-m-d') }}
                 </div>
             </div>
