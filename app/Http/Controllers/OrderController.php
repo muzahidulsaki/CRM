@@ -514,7 +514,7 @@ class OrderController extends Controller
     public function store(Request $request): RedirectResponse
     {
 
-   
+
 
         $this->resolveClientSelection($request);
 
@@ -679,6 +679,7 @@ class OrderController extends Controller
 
     public function addPayment(Request $request, Order $order): RedirectResponse
     {
+
         $validated = $request->validate([
             'amount' => ['required', 'numeric', 'min:1'],
             'payment_date' => ['required', 'date'],
