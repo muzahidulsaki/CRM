@@ -23,25 +23,7 @@
 
     $creativeStatuses = ['Pending', 'Working', 'Re-working', 'Pused', 'Complete', 'Delivery', 'Delay', 'Closed'];
     $adsStatuses = ['Pending', 'Pused', 'Active', 'Closed'];
-    $softStatuses = [
-        'Pending',
-        'Requirements',
-        'Planning/ SRS',
-        'UI/UX Design',
-        'On Hold',
-        'In Development',
-        'Dev. Review',
-        'Testing/ QA',
-        'Customization',
-        'Client Review',
-        'Modification',
-        'Delivery Ready',
-        'Delivered',
-        'Active',
-        'Deactivated',
-        'Cancel',
-        'Support',
-    ];
+    $softStatuses = ['Pending', 'Planning/ SRS', 'On Hold', 'In Development', 'Testing/ QA', 'Customization', 'Client Review', 'Modification', 'Delivered', 'Active', 'Deactivated', 'Cancel', 'Support'];
 
     $rawSubSystem = old('meta.subscription_system', $meta['subscription_system'] ?? 'One-Time Payment');
     $normalizedSubSystem = match ($rawSubSystem) {

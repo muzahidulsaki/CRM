@@ -562,10 +562,10 @@
         $currentDue = $totalSale - ($totalCashReceived - $totalCashOut);
     @endphp
 
-    <div id="printable-invoice-area" class="hidden font-sans text-gray-900 bg-white">
+    <div id="printable-invoice-area" class="hidden font-sans text-gray-900 bg-white" style="position: relative;">
 
         <!-- HEADER BANNER IMAGE -->
-        <div class="mb-2">
+        <div class="mb-2 mt-0">
             <img src="{{ asset('images/invoice_header.png') }}" alt="Projukti Sheba Header"
                 class="w-full h-auto object-contain">
         </div>
@@ -580,51 +580,51 @@
             <!-- Left: Customer Details -->
             <div class="space-y-2 border-r border-gray-200 pr-4">
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Customer Name</span>
-                    <span class="col-span-2 font-semibold">: {{ $order->customer->name ?? 'N/A' }}</span>
+                    <span class="font-bold text-gray-700">Customer Name :</span>
+                    <span class="col-span-2 font-semibold"> {{ $order->customer->name ?? 'N/A' }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Customer ID</span>
-                    <span class="col-span-2 font-mono">: {{ $order->customer->customer_code ?? 'N/A' }}</span>
+                    <span class="font-bold text-gray-700">Customer ID :</span>
+                    <span class="col-span-2 font-mono"> {{ $order->customer->customer_code ?? 'N/A' }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Address</span>
-                    <span class="col-span-2">: {{ $order->customer->address ?? 'Dhaka, Bangladesh' }}</span>
+                    <span class="font-bold text-gray-700">Address :</span>
+                    <span class="col-span-2"> {{ $order->customer->address ?? 'Dhaka, Bangladesh' }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Phone</span>
-                    <span class="col-span-2">: {{ $order->customer->phone ?? 'N/A' }}</span>
+                    <span class="font-bold text-gray-700">Phone :</span>
+                    <span class="col-span-2"> {{ $order->customer->phone ?? 'N/A' }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Email</span>
-                    <span class="col-span-2">: {{ $order->customer->email ?? 'N/A' }}</span>
+                    <span class="font-bold text-gray-700">Email :</span>
+                    <span class="col-span-2"> {{ $order->customer->email ?? 'N/A' }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Service</span>
-                    <span class="col-span-2 font-semibold">: {{ __($order->service_category) }}</span>
+                    <span class="font-bold text-gray-700">Service :</span>
+                    <span class="col-span-2 font-semibold"> {{ __($order->service_category) }}</span>
                 </div>
 
                 <!-- Single Single Rows for Meta Details -->
                 @if (!empty($meta['subscription_system']))
                     <div class="grid grid-cols-3">
-                        <span class="font-bold text-gray-700">Subscription</span>
-                        <span class="col-span-2 font-semibold text-indigo-700">:
+                        <span class="font-bold text-gray-700">Subscription :</span>
+                        <span class="col-span-2 font-semibold text-indigo-700">
                             {{ $meta['subscription_system'] }}</span>
                     </div>
                 @endif
 
                 @if (!empty($meta['subscription_fee']))
                     <div class="grid grid-cols-3">
-                        <span class="font-bold text-gray-700">Renew Fee</span>
-                        <span class="col-span-2 font-mono font-bold text-emerald-700">:
+                        <span class="font-bold text-gray-700">Renew Fee :</span>
+                        <span class="col-span-2 font-mono font-bold text-emerald-700">
                             ৳{{ number_format((float) $meta['subscription_fee']) }}</span>
                     </div>
                 @endif
 
                 @if (!empty($meta['domain']))
                     <div class="grid grid-cols-3">
-                        <span class="font-bold text-gray-700">Live URL</span>
-                        <span class="col-span-2 font-mono text-indigo-600 truncate">:
+                        <span class="font-bold text-gray-700">Live URL :</span>
+                        <span class="col-span-2 font-mono text-indigo-600 truncate">
                             <a href="{{ $meta['domain'] }}" target="_blank"
                                 class=" font-semibold">{{ $meta['domain'] }}</a>
                         </span>
@@ -637,24 +637,24 @@
             <div class="space-y-1 pl-2">
                 <div
                     class="text-sm font-black uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1 mb-2">
-                    CUSTOMER INVOICE
+                    CUSTOMER INVOICE :
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Date</span>
-                    <span class="col-span-2">: {{ now()->format('d F Y') }}</span>
+                    <span class="font-bold text-gray-700">Date :</span>
+                    <span> {{ now()->format('d F Y') }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Order / Invoice</span>
-                    <span class="col-span-2 font-mono font-bold">: {{ $order->order_code }}</span>
+                    <span class="font-bold text-gray-700">Order / Invoice :</span>
+                    <span class="col-span-2 font-mono font-bold"> {{ $order->order_code }}</span>
                 </div>
 
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Salesperson</span>
-                    <span class="col-span-2">: {{ $order->salesPerson?->name ?? 'Admin' }}</span>
+                    <span class="font-bold text-gray-700">Salesperson :</span>
+                    <span class="col-span-2"> {{ $order->salesPerson?->name ?? 'Admin' }}</span>
                 </div>
                 <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Ledger Period</span>
-                    <span class="col-span-2">:
+                    <span class="font-bold text-gray-700">Ledger Period :</span>
+                    <span class="col-span-2">
                         {{ $order->order_date ? $order->order_date->format('d M Y') : 'Beginning' }} to Today</span>
                 </div>
             </div>
@@ -689,26 +689,34 @@
 
         <!-- Ledger / Installment Transaction Table -->
         <table class="w-full border-collapse border border-gray-400 text-[11px] mb-6">
-            <thead class="font-bold border-b border-gray-400 text-white"
-                style="background-color: #0E2C4F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+            <thead class="font-bold border-b border-gray-400 text-center"
+                style="background-color: #BAC8D4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
                 <tr>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-left"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Date</th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-left"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Invoice / Receipt No
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Date</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Invoice / Receipt No
                     </th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-left"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Transaction</th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-right"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Total Sale</th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-right"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Cash Received</th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-right"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Cash Out</th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-right"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Running Balance</th>
-                    <th class="border text-white border-gray-400 py-2.5 px-2 text-center"
-                        style="background-color: #0E2C4F !important; color: #ffffff !important;">Status</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Transaction</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Total Sale</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Cash Received</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Cash Out</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Running Balance</th>
+                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                        style="background-color: #BAC8D4 !important; color: #000 !important; text-align: center !important;">
+                        Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -778,50 +786,68 @@
             </tbody>
         </table>
 
-        <!-- Bottom Balance Summary Section -->
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem;"
-            class="border border-gray-300 rounded-lg p-4 mb-6 text-xs">
-            <div class="space-y-1.5 border-r border-gray-200 pr-6">
-                <div class="font-bold uppercase text-gray-800 border-b border-gray-300 pb-1 mb-2">Balance Summary</div>
-                <div class="flex justify-between">
-                    <span class="font-semibold text-gray-700">Total Sale</span>
-                    <span class="font-mono font-bold">: ৳{{ number_format($totalSale) }}</span>
+        <!-- Bottom Balance Summary Section (Parent Wrapper for Watermark Fixed Positioning) -->
+        <div style="position: relative;">
+
+            <!-- WATERMARK STAMP (Locked directly in the blank space between Balance Summary & Notes) -->
+            <div
+                style="position: absolute; top: 50%; left: 75%; transform: translate(-50%, -50%) rotate(-15deg); opacity: 0.18; pointer-events: none; z-index: 10; border: 4px solid {{ $currentDue <= 0 ? '#10B981' : '#EF4444' }}; border-radius: 15px; padding: 6px 18px; text-align: center; width: 180px;">
+                <div
+                    style="font-size: 38px; font-weight: 900; font-family: monospace; color: {{ $currentDue <= 0 ? '#10B981' : '#EF4444' }}; text-transform: uppercase; letter-spacing: 3px; line-height: 1.1;">
+                    {{ $currentDue <= 0 ? 'PAID' : 'UNPAID' }}
                 </div>
-                <div class="flex justify-between">
-                    <span class="font-semibold text-gray-700">Total Cash Received</span>
-                    <span class="font-mono font-bold">: ৳{{ number_format($totalCashReceived) }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="font-semibold text-gray-700">Total Cash Out</span>
-                    <span class="font-mono font-bold">: ৳{{ number_format($totalCashOut) }}</span>
-                </div>
-                <div class="flex justify-between pt-1 border-t border-gray-200">
-                    <span class="font-bold text-gray-900">Current Due</span>
-                    <span class="font-mono font-black">: ৳{{ number_format(max(0, $currentDue)) }}</span>
+                <div
+                    style="font-size: 9px; font-weight: bold; color: {{ $currentDue <= 0 ? '#10B981' : '#EF4444' }}; margin-top: 2px; letter-spacing: 0.5px;">
+                    PROJUKTI SHEBA &bull; {{ now()->format('Y-m-d') }}
                 </div>
             </div>
 
-            <div class="space-y-1.5 pl-2">
-                <div class="font-bold uppercase text-gray-800 border-b border-gray-300 pb-1 mb-2">Account
-                    Reconciliation</div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem;"
+                class="border border-gray-300 rounded-lg p-4 mb-6 text-xs bg-white">
+                <div class="space-y-1.5 border-r border-gray-200 pr-6">
+                    <div class="font-bold uppercase text-gray-800 border-b border-gray-300 pb-1 mb-2">Balance Summary
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">Total Sale</span>
+                        <span class="font-mono ">: ৳{{ number_format($totalSale) }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">Total Cash Received</span>
+                        <span class="font-mono ">: ৳{{ number_format($totalCashReceived) }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">Total Cash Out</span>
+                        <span class="font-mono ">: ৳{{ number_format($totalCashOut) }}</span>
+                    </div>
+                    <div class="flex justify-between pt-1 border-t border-gray-200">
+                        <span class="font-bold text-gray-900">Current Due</span>
+                        <span class="font-mono font-black">: ৳{{ number_format(max(0, $currentDue)) }}</span>
+                    </div>
+                </div>
 
-                <div class="flex justify-between">
-                    <span class="font-semibold text-gray-700">Total Sale</span>
-                    <span class="font-mono">: ৳{{ number_format($totalSale) }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="font-semibold text-gray-700">Total Cash Received</span>
-                    <span class="font-mono">: ৳{{ number_format($totalCashReceived) }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="font-semibold text-gray-700">Total Cash Out</span>
-                    <span class="font-mono">: ৳{{ number_format($totalCashOut) }}</span>
-                </div>
-                <div class="flex justify-between pt-1 border-t border-gray-200">
-                    <span class="font-bold text-gray-900">Closing Balance</span>
-                    <span class="font-mono font-black">: ৳{{ number_format($currentDue) }}</span>
+                <div class="space-y-1.5 pl-2">
+                    <div class="font-bold uppercase text-gray-800 border-b border-gray-300 pb-1 mb-2">Account
+                        Reconciliation</div>
+
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">Total Sale</span>
+                        <span class="font-mono">: ৳{{ number_format($totalSale) }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">Total Cash Received</span>
+                        <span class="font-mono">: ৳{{ number_format($totalCashReceived) }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold text-gray-700">Total Cash Out</span>
+                        <span class="font-mono">: ৳{{ number_format($totalCashOut) }}</span>
+                    </div>
+                    <div class="flex justify-between pt-1 border-t border-gray-200">
+                        <span class="font-bold text-gray-900">Closing Balance</span>
+                        <span class="font-mono font-black">: ৳{{ number_format($currentDue) }}</span>
+                    </div>
                 </div>
             </div>
+
         </div>
 
         <!-- Notes & Signature Footer -->
@@ -861,9 +887,14 @@
 
             printWindow.document.write('<html><head><title>Invoice Ledger - {{ $order->order_code }}</title>');
             printWindow.document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-            printWindow.document.write(
-                '<style>@page { size: A4 portrait; margin: 1mm 10mm 5mm 10mm; } body { background-color: #ffffff; padding: 5px; font-family: sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>'
-            );
+            printWindow.document.write(`
+                <style>
+                    @page { size: A4 portrait; margin: 0mm 10mm 5mm 10mm; }
+                    body { background-color: #ffffff; padding: 0px 5px 5px 5px; font-family: sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                    thead { background-color: #BAC8D4 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                    th { background-color: #BAC8D4 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                </style>
+            `);
             printWindow.document.write('</head><body>');
             printWindow.document.write(printableContent);
             printWindow.document.write('</body></html>');

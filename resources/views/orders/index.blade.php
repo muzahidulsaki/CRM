@@ -685,6 +685,7 @@
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription / Renew Fee') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Monthly Due') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Yearly Due') }}</th>
+                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Next Renew Payment Date') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Next Renew Payment Date') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap text-indigo-700 bg-indigo-50/50">
                                     {{ __('Developer Assign') }}</th>
@@ -883,6 +884,11 @@
                                     <!-- 12. Yearly Due -->
                                     <td class="py-3 px-3 whitespace-nowrap font-mono font-semibold text-purple-700">
                                         {{ number_format(floatval($meta['yearly_due'] ?? 0)) }}
+                                    </td>
+
+                                      <!-- 13. Next Renew Payment Date -->
+                                    <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
+                                        {{ $meta['upcoming_renew_date'] ?? '-' }}
                                     </td>
 
                                     <!-- 13. Next Renew Payment Date -->
@@ -1131,7 +1137,7 @@
                                                     </svg>
                                                     <span>{{ __('View Details') }}</span>
                                                 </a>
-                                                
+
                                                 <a href="{{ route('orders.edit', [$order, 'return_to' => request()->fullUrl()]) }}"
                                                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition">
                                                     <svg class="w-4 h-4 text-amber-500" fill="none"
