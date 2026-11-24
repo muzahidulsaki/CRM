@@ -1131,8 +1131,8 @@
                                                     </svg>
                                                     <span>{{ __('View Details') }}</span>
                                                 </a>
-
-                                                <a href="{{ route('orders.edit', $order) }}"
+                                                
+                                                <a href="{{ route('orders.edit', [$order, 'return_to' => request()->fullUrl()]) }}"
                                                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition">
                                                     <svg class="w-4 h-4 text-amber-500" fill="none"
                                                         stroke="currentColor" viewBox="0 0 24 24">

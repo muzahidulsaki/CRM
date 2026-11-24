@@ -29,13 +29,21 @@ class OrderController extends Controller
         $baseQuery = Order::with(['customer', 'salesPerson', 'projectManager', 'project']);
 
         if ($search = $request->input('search')) {
-            $baseQuery->where(function ($q) use ($search) {
+            $normalizedSearch = \App\Services\PhoneHelper::normalize($search);
+
+            $baseQuery->where(function ($q) use ($search, $normalizedSearch) {
                 $q->where('order_code', 'like', "%{$search}%")
                     ->orWhere('title', 'like', "%{$search}%")
-                    ->orWhereHas('customer', function ($cq) use ($search) {
+                    ->orWhereHas('customer', function ($cq) use ($search, $normalizedSearch) {
                         $cq->where('name', 'like', "%{$search}%")
                             ->orWhere('company_name', 'like', "%{$search}%")
-                            ->orWhere('phone', 'like', "%{$search}%");
+                            ->orWhere('phone', 'like', "%{$search}%")
+                            ->orWhere('whatsapp', 'like', "%{$search}%");
+
+                        if ($normalizedSearch) {
+                            $cq->orWhere('normalized_phone', 'like', "%{$normalizedSearch}%")
+                                ->orWhere('normalized_whatsapp', 'like', "%{$normalizedSearch}%");
+                        }
                     });
             });
         }
@@ -660,7 +668,7 @@ class OrderController extends Controller
             ->with('success', "Order {$order->order_code} created successfully.");
     }
 
-    public function show(Order $order): View
+    public function show(Request $request, Order $order): View
     {
         $order->load(['customer', 'quotation', 'lead', 'salesPerson', 'projectManager', 'project.tasks', 'clientPayments.receivedBy']);
 
@@ -674,7 +682,17 @@ class OrderController extends Controller
 
         $currentType = $order->order_type ?? 'all';
 
-        return view('orders.show', compact('order', 'metrics', 'currentType'));
+        // আগের ফিল্টার করা পেজের URL ক্যাচ করা
+        $returnTo = $request->input('return_to');
+        if (empty($returnTo)) {
+            $prev = url()->previous();
+            if ($prev && str_contains($prev, '/orders') && !str_contains($prev, '/show')) {
+                $returnTo = $prev;
+            }
+        }
+        $returnTo = $returnTo ?: route('orders.index', ['type' => $currentType]);
+
+        return view('orders.show', compact('order', 'metrics', 'currentType', 'returnTo'));
     }
 
     public function addPayment(Request $request, Order $order): RedirectResponse
@@ -700,7 +718,22 @@ class OrderController extends Controller
         return back()->with('success', "Payment of BDT " . number_format($payment->amount, 2) . " recorded successfully.");
     }
 
-    public function edit(Order $order): View
+    // public function edit(Order $order): View
+    // {
+    //     $order->load(['customer', 'clientPayments']);
+    //     $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
+    //     $customers = $this->getRecentClientOptions();
+    //     $users = User::where('status', 'active')->orderBy('name')->get();
+    //     $serviceCategories = Setting::get('service_categories', []);
+
+    //     $hasReceipts = $order->clientPayments->isNotEmpty();
+    //     $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
+
+    //     return view('orders.edit', compact('order', 'selectedCustomer', 'customers', 'users', 'serviceCategories', 'hasReceipts', 'receiptPaidTotal'));
+    // }
+
+
+    public function edit(Request $request, Order $order): View
     {
         $order->load(['customer', 'clientPayments']);
         $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
@@ -711,7 +744,26 @@ class OrderController extends Controller
         $hasReceipts = $order->clientPayments->isNotEmpty();
         $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
 
-        return view('orders.edit', compact('order', 'selectedCustomer', 'customers', 'users', 'serviceCategories', 'hasReceipts', 'receiptPaidTotal'));
+        // আগের ফিল্টার করা পেজের URL ধরে রাখা
+        $returnTo = $request->input('return_to');
+        if (empty($returnTo)) {
+            $prev = url()->previous();
+            if ($prev && str_contains($prev, '/orders') && !str_contains($prev, '/edit')) {
+                $returnTo = $prev;
+            }
+        }
+        $returnTo = $returnTo ?: route('orders.index', ['type' => $order->order_type]);
+
+        return view('orders.edit', compact(
+            'order',
+            'selectedCustomer',
+            'customers',
+            'users',
+            'serviceCategories',
+            'hasReceipts',
+            'receiptPaidTotal',
+            'returnTo'
+        ));
     }
 
     private function normalizePaymentMethod(?string $method): string
@@ -792,12 +844,26 @@ class OrderController extends Controller
             'meta' => $meta,
         ]);
 
+        // ActivityLog::log(
+        //     action: 'order_updated',
+        //     description: "Order {$order->order_code} updated.",
+        //     subject: $order,
+        //     userId: auth()->id()
+        // );
+
         ActivityLog::log(
             action: 'order_updated',
             description: "Order {$order->order_code} updated.",
             subject: $order,
             userId: auth()->id()
         );
+
+        // যদি ফিল্টার করা URL থাকে তবে হুবহু সেখানেই ব্যাক করবে
+        $returnTo = $request->input('return_to');
+        if (!empty($returnTo) && filter_var($returnTo, FILTER_VALIDATE_URL)) {
+            return redirect($returnTo)
+                ->with('success', "Order {$order->order_code} updated successfully.");
+        }
 
         return redirect()->route('orders.index', ['type' => $order->order_type])
             ->with('success', "Order {$order->order_code} updated successfully.");

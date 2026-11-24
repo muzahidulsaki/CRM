@@ -755,10 +755,20 @@
 
                         <div>
                             <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Up Coming Renew Date') }}</label>
+                            <input type="date" name="meta[upcoming_renew_date]"
+                                value="{{ old('meta.upcoming_renew_date', $meta['upcoming_renew_date'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'"
+                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500 font-mono">
+                        </div>
+
+                        <div>
+                            <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Next Renew Payment Date') }}</label>
                             <input type="date" name="meta[next_renew_date]"
-                                value="{{ old('meta.next_renew_date') }}" :disabled="orderType !== 'web_software'"
-                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
+                                value="{{ old('meta.next_renew_date', $meta['next_renew_date'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'"
+                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500 font-mono">
                         </div>
 
                         <div>

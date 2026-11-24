@@ -76,7 +76,7 @@
                     class="inline-flex items-center px-4 py-2 bg-indigo-50 text-indigo-700 border border-indigo-200 text-sm font-semibold rounded-lg hover:bg-indigo-100 transition">
                     {{ __('View Order') }}
                 </a>
-                <a href="{{ route('orders.index') }}"
+                <a href="{{ $returnTo ?? route('orders.index') }}"
                     class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-200 transition">
                     <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -105,6 +105,9 @@
             class="space-y-6">
             @csrf
             @method('PUT')
+
+            <!-- এটি ফিল্টার করা ইউআরএল ধরে রাখবে -->
+            <input type="hidden" name="return_to" value="{{ old('return_to', $returnTo ?? '') }}">
 
             <!-- SECTION 1: CLIENT SELECTION (Pre-filled + Live Search) -->
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
@@ -885,6 +888,15 @@
 
                         <div>
                             <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Up Coming Renew Date') }}</label>
+                            <input type="date" name="meta[upcoming_renew_date]"
+                                value="{{ old('meta.upcoming_renew_date', $meta['upcoming_renew_date'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'"
+                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500 font-mono">
+                        </div>
+
+                        <div>
+                            <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Next Renew Payment Date') }}</label>
                             <input type="date" name="meta[next_renew_date]"
                                 value="{{ old('meta.next_renew_date', $meta['next_renew_date'] ?? '') }}"
@@ -1220,7 +1232,7 @@
 
             <!-- Submit Buttons -->
             <div class="flex items-center justify-end gap-3 pt-2">
-                <a href="{{ route('orders.show', $order) }}"
+                <a href="{{ $returnTo ?? route('orders.index') }}"
                     class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg text-sm transition">
                     {{ __('Cancel') }}
                 </a>
