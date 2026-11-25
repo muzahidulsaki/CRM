@@ -78,7 +78,7 @@
                 <input type="hidden" name="customer_id" :value="selectedCustomer ? selectedCustomer.id : ''" required>
 
                 <!-- Selected Customer Preview Card -->
-                <template x-if="selectedCustomer">
+                {{-- <template x-if="selectedCustomer">
                     <div
                         class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -113,6 +113,76 @@
                                             <span>💬 WhatsApp:</span>
                                             <span x-text="selectedCustomer.whatsapp"></span>
                                         </span>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" @click="clearCustomer()"
+                            class="px-3 py-1.5 bg-white border border-gray-200 hover:bg-rose-50 hover:border-rose-300 text-rose-600 rounded-lg text-xs font-semibold transition">
+                            {{ __('Change Client') }}
+                        </button>
+                    </div>
+                </template> --}}
+
+                <!-- Selected Customer Preview Card -->
+                <template x-if="selectedCustomer">
+                    <div
+                        class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
+                                <span x-text="(selectedCustomer.name || '?').charAt(0)"></span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-emerald-950 text-sm" x-text="selectedCustomer.name"></h4>
+                                    <span
+                                        class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-200/60 text-emerald-900"
+                                        x-text="selectedCustomer.customer_code"></span>
+                                    <template x-if="selectedCustomer.badge">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold"
+                                            :class="selectedCustomer.type === 'lead' ? 'bg-amber-100 text-amber-800' :
+                                                'bg-emerald-100 text-emerald-800'"
+                                            x-text="selectedCustomer.badge"></span>
+                                    </template>
+                                </div>
+                                <div class="text-xs text-emerald-800 flex flex-wrap items-center gap-3 mt-1">
+                                    <template x-if="selectedCustomer.company_name">
+                                        <span x-text="selectedCustomer.company_name + ' &bull;'"></span>
+                                    </template>
+                                    <template x-if="selectedCustomer.phone">
+                                        <span class="font-mono font-semibold"
+                                            x-text="'📞 ' + selectedCustomer.phone"></span>
+                                    </template>
+                                    <template x-if="selectedCustomer.whatsapp">
+                                        <span
+                                            class="inline-flex items-center gap-1 font-mono font-bold text-emerald-700">
+                                            <span>💬 WhatsApp:</span>
+                                            <span x-text="selectedCustomer.whatsapp"></span>
+                                        </span>
+                                    </template>
+
+
+                                    <!-- ========================================== -->
+                                    <!-- CLIENT TEMPERATURE BADGE & SELECTOR        -->
+                                    <!-- ========================================== -->
+                                    <template x-if="selectedCustomer.lead_id">
+                                        <div
+                                            class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-amber-300 shadow-2xs">
+                                            <span class="font-bold text-gray-700 text-[11px]">🌡️ Temperature:</span>
+                                            <select x-model="selectedCustomer.lead_temperature"
+                                                @change="updateLeadTemp(selectedCustomer)"
+                                                class="text-xs font-bold py-0.5 px-2 rounded border-gray-300 text-amber-800 bg-amber-50 focus:ring-amber-500 focus:border-amber-500">
+                                                <option value="Will Pay">Will Pay</option>
+                                                <option value="Hot">Hot</option>
+                                                <option value="Warm">Warm</option>
+                                                <option value="Cold">Cold</option>
+                                                <option value="Won">Won</option>
+                                                <option value="Won Hot">Won Hot</option>
+                                            </select>
+                                            <span x-show="tempUpdating"
+                                                class="text-[10px] text-indigo-600 font-semibold">Updating...</span>
+                                        </div>
                                     </template>
                                 </div>
                             </div>
@@ -755,7 +825,7 @@
 
                         <div>
                             <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Up Coming Renew Date') }}</label>
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Upcoming Renew Date') }}</label>
                             <input type="date" name="meta[upcoming_renew_date]"
                                 value="{{ old('meta.upcoming_renew_date', $meta['upcoming_renew_date'] ?? '') }}"
                                 :disabled="orderType !== 'web_software'"
@@ -1308,7 +1378,38 @@
                         return this.softTotalPaid();
                     }
                     return 0;
-                }
+                },
+                tempUpdating: false,
+                async updateLeadTemp(customer) {
+                    if (!customer || !customer.lead_id) return;
+
+                    this.tempUpdating = true;
+
+                    try {
+                        let res = await fetch(`{{ route('orders.update-lead-temperature') }}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                lead_id: customer.lead_id,
+                                lead_temperature: customer.lead_temperature
+                            })
+                        });
+
+                        let data = await res.json();
+                        if (!data.success) {
+                            alert('Failed to update temperature');
+                        }
+                    } catch (err) {
+                        console.error('Temperature update error:', err);
+                    } finally {
+                        this.tempUpdating = false;
+                    }
+                },
+
             };
         }
     </script>

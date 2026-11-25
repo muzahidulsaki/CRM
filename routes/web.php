@@ -86,8 +86,9 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::post('/orders/{order}/payments', [\App\Http\Controllers\OrderController::class, 'addPayment'])->name('orders.add-payment');
     Route::patch('/orders/{order}/status', [\App\Http\Controllers\OrderController::class, 'updateStatus'])->name('orders.update-status');
     Route::resource('orders', \App\Http\Controllers\OrderController::class);
-
     Route::post('/orders/{order}/refund', [\App\Http\Controllers\OrderController::class, 'recordRefund'])->name('orders.refund');
+    Route::post('/orders/update-lead-temperature', [OrderController::class, 'updateLeadTemperature'])->name('orders.update-lead-temperature');
+
 
     // Ads Campaign Reports & Daily Tracking (CRM Format.xlsx Parity)
     Route::post('/ads-reports/{adsReport}/toggle-check', [\App\Http\Controllers\AdsCampaignReportController::class, 'toggleCheck'])->name('ads-reports.toggle-check');
@@ -175,7 +176,6 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::get('/notifications', [\App\Http\Controllers\AutomationController::class, 'notifications'])->name('notifications.index');
     Route::patch('/notifications/{notification}/read', [\App\Http\Controllers\AutomationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [\App\Http\Controllers\AutomationController::class, 'markAllAsRead'])->name('notifications.read-all');
-
 });
 
 // ==========================================
@@ -218,5 +218,4 @@ Route::middleware(['auth'])->prefix('portal')->name('portal.')->group(function (
     Route::post('/profile', [\App\Http\Controllers\PortalController::class, 'updateProfile'])->name('profile.update');
 });
 
-require __DIR__.'/auth.php';
-
+require __DIR__ . '/auth.php';

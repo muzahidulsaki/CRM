@@ -89,6 +89,10 @@ class OrderController extends Controller
                     $q->whereDate('meta->next_renew_date', '<', $today)
                         ->orWhereDate('meta->renewal_date', '<', $today);
                 });
+            } elseif ($dueType === 'upcoming_renew') {
+                $baseQuery->where(function ($q) use ($today) {
+                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+                });
             } elseif ($dueType === 'monthly') {
                 $baseQuery->where(function ($q) {
                     $q->where('meta->monthly_due', '>', 0)
@@ -112,7 +116,7 @@ class OrderController extends Controller
             $baseQuery->where('meta->subscription_system', $subSystem);
         }
 
-        // টেবিলের ডেটার জন্য আলাদা কুয়েরি ক্লোন (যেখানে প্যাগিনেশন এপ্লাই হবে)
+        // টেবিলের ডেটার জন্য আলাদা কুয়েরি ক্লোন (যেখানে প্যাগিনেশন এপ্লাই হবে)
         $tableQuery = clone $baseQuery;
 
         // Per Page & Pagination Handler
@@ -179,7 +183,7 @@ class OrderController extends Controller
             ],
         };
 
-        // স্ট্যাটাস সামারি কার্ডের জন্য ফ্রেশ ক্লোন কুয়েরি
+        // স্ট্যাটাস সামারি কার্ডের জন্য ফ্রেশ ক্লোন কুয়েরি
         $statusSummaries = [];
         foreach ($availableStatuses as $st) {
             $statQuery = (clone $baseQuery)->setEagerLoads([])->where('status', $st);
@@ -195,7 +199,7 @@ class OrderController extends Controller
         $allFilteredOrders = (clone $baseQuery)->where('status', '!=', 'Cancelled')->get();
 
         $initialDue = floatval($allFilteredOrders->sum('due_amount'));
-        $initialCollected = floatval($allFilteredOrders->sum('paid_amount')); // ইনিশিয়াল কালেকশন
+        $initialCollected = floatval($allFilteredOrders->sum('paid_amount'));
 
         $monthlyDue = floatval($allFilteredOrders->sum(function ($order) {
             $m = $order->meta ?? [];
@@ -242,11 +246,11 @@ class OrderController extends Controller
             'total_sales' => (clone $baseQuery)->where('status', '!=', 'Cancelled')->sum('total_amount'),
             'total_due' => $initialDue,
             'initial_due' => $initialDue,
-            'initial_collected' => $initialCollected, // নতুন যুক্ত হলো
+            'initial_collected' => $initialCollected,
             'monthly_due' => $monthlyDue,
-            'monthly_collected' => $monthlyCollected, // নতুন যুক্ত হলো
+            'monthly_collected' => $monthlyCollected,
             'yearly_due' => $yearlyDue,
-            'yearly_collected' => $yearlyCollected, // নতুন যুক্ত হলো
+            'yearly_collected' => $yearlyCollected,
             'creative_count' => Order::where('order_type', 'creative')->count(),
             'ads_count' => Order::where('order_type', 'ads')->count(),
             'soft_count' => Order::where('order_type', 'web_software')->count(),
@@ -277,6 +281,17 @@ class OrderController extends Controller
                 })->sum('due_amount'),
                 'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
                     $q->whereDate('expected_delivery_date', '<', $today)->orWhereDate('meta->initial_next_due_date', '<', $today);
+                })->sum('paid_amount'),
+            ],
+            'upcoming_renew' => [
+                'count' => (clone $webQuery)->where(function ($q) use ($today) {
+                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+                })->count(),
+                'total_due' => (clone $webQuery)->where(function ($q) use ($today) {
+                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+                })->sum('due_amount'),
+                'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
+                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
                 })->sum('paid_amount'),
             ],
             'today_renew' => [
@@ -390,7 +405,7 @@ class OrderController extends Controller
             ->select('id', 'customer_code', 'name', 'company_name', 'phone', 'whatsapp', 'email');
 
         $leadQuery = Lead::whereNull('customer_id')
-            ->select('id', 'lead_code', 'token_id', 'name', 'company_name', 'phone', 'whatsapp', 'email');
+            ->select('id', 'lead_code', 'token_id', 'name', 'company_name', 'phone', 'whatsapp', 'email', 'lead_temperature');
 
         if ($q !== '') {
             $this->applyClientSearch($customerQuery, $q, ['customer_code']);
@@ -434,9 +449,13 @@ class OrderController extends Controller
 
     private function formatCustomerOption(Customer $c): array
     {
+        $lead = Lead::where('customer_id', $c->id)->first();
+
         return [
             'id' => $c->id,
             'type' => 'customer',
+            'lead_id' => $lead?->id,
+            'lead_temperature' => $lead?->lead_temperature ?? 'Warm',
             'customer_code' => $c->customer_code,
             'name' => (!empty($c->name) && $c->name !== '-') ? $c->name : ($c->company_name ?: $c->customer_code),
             'company_name' => $c->company_name,
@@ -452,6 +471,7 @@ class OrderController extends Controller
         return [
             'id' => 'lead_' . $l->id,
             'type' => 'lead',
+            'lead_id' => $l->id,
             'customer_code' => $l->lead_code,
             'token_id' => $l->token_id,
             'name' => (!empty($l->name) && $l->name !== '-') ? $l->name : ($l->company_name ?: $l->lead_code),
@@ -459,6 +479,7 @@ class OrderController extends Controller
             'phone' => $l->phone,
             'whatsapp' => $l->whatsapp,
             'email' => $l->email,
+            'lead_temperature' => $l->lead_temperature ?? 'Warm',
             'badge' => 'Lead (' . $l->lead_code . ($l->token_id ? ' / ' . $l->token_id : '') . ')',
         ];
     }
@@ -472,8 +493,10 @@ class OrderController extends Controller
             ->get()
             ->map(fn($c) => $this->formatCustomerOption($c));
 
+
+
         $leadsList = Lead::whereNull('customer_id')
-            ->select('id', 'lead_code', 'token_id', 'name', 'company_name', 'phone', 'whatsapp', 'email')
+            ->select('id', 'lead_code', 'token_id', 'name', 'company_name', 'phone', 'whatsapp', 'email', 'lead_temperature')
             ->latest('id')
             ->limit(15)
             ->get()
@@ -733,10 +756,46 @@ class OrderController extends Controller
     // }
 
 
+    // public function edit(Request $request, Order $order): View
+    // {
+    //     $order->load(['customer', 'clientPayments']);
+    //     $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
+    //     $customers = $this->getRecentClientOptions();
+    //     $users = User::where('status', 'active')->orderBy('name')->get();
+    //     $serviceCategories = Setting::get('service_categories', []);
+
+    //     $hasReceipts = $order->clientPayments->isNotEmpty();
+    //     $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
+
+    //     // আগের ফিল্টার করা পেজের URL ধরে রাখা
+    //     $returnTo = $request->input('return_to');
+    //     if (empty($returnTo)) {
+    //         $prev = url()->previous();
+    //         if ($prev && str_contains($prev, '/orders') && !str_contains($prev, '/edit')) {
+    //             $returnTo = $prev;
+    //         }
+    //     }
+    //     $returnTo = $returnTo ?: route('orders.index', ['type' => $order->order_type]);
+
+    //     return view('orders.edit', compact(
+    //         'order',
+    //         'selectedCustomer',
+    //         'customers',
+    //         'users',
+    //         'serviceCategories',
+    //         'hasReceipts',
+    //         'receiptPaidTotal',
+    //         'returnTo'
+    //     ));
+    // }
+
     public function edit(Request $request, Order $order): View
     {
         $order->load(['customer', 'clientPayments']);
+
+        // কাস্টমার বা লিড ডেটার সাথে লিড আইডি এবং টেম্পারেচার ফরম্যাট করা
         $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
+
         $customers = $this->getRecentClientOptions();
         $users = User::where('status', 'active')->orderBy('name')->get();
         $serviceCategories = Setting::get('service_categories', []);
@@ -744,7 +803,6 @@ class OrderController extends Controller
         $hasReceipts = $order->clientPayments->isNotEmpty();
         $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
 
-        // আগের ফিল্টার করা পেজের URL ধরে রাখা
         $returnTo = $request->input('return_to');
         if (empty($returnTo)) {
             $prev = url()->previous();
@@ -942,5 +1000,29 @@ class OrderController extends Controller
         );
 
         return back()->with('success', "Refund of BDT " . number_format($validated['amount'], 2) . " processed successfully.");
+    }
+
+    public function updateLeadTemperature(Request $request): JsonResponse
+    {
+        $request->validate([
+            'lead_id' => ['required', 'integer'],
+            'lead_temperature' => ['required', 'string'],
+        ]);
+
+        $lead = Lead::find($request->input('lead_id'));
+        if ($lead) {
+            $lead->update(['lead_temperature' => $request->input('lead_temperature')]);
+
+            \App\Models\ActivityLog::log(
+                action: 'lead_temperature_updated',
+                description: "Lead {$lead->lead_code} temperature updated to '{$lead->lead_temperature}' from Order creation page.",
+                subject: $lead,
+                userId: auth()->id()
+            );
+
+            return response()->json(['success' => true, 'message' => 'Temperature updated successfully.']);
+        }
+
+        return response()->json(['success' => false, 'message' => 'Lead not found.'], 404);
     }
 }

@@ -148,8 +148,8 @@
             </script>
         @endif
 
-        <!-- All 7 Due & Payment Breakdown Cards in a Single Line (Compact Grid Layout) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+       <!-- All 8 Due & Payment Breakdown Cards in a Single Line -->
+        <div class="grid gap-2 overflow-x-auto pb-1" style="grid-template-columns: repeat(8, minmax(125px, 1fr));">
 
             <!-- 1. Initial Due Card -->
             <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
@@ -259,6 +259,21 @@
                         {{ number_format($webCardSummaries['prev_renew']['total_due']) }}</div>
                     <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
                         {{ number_format($webCardSummaries['prev_renew']['total_collected']) }}</div>
+                </a>
+
+                <!-- 8. Upcoming Renew Card -->
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'upcoming_renew'])) }}"
+                    class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'upcoming_renew' ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/40' : 'border-gray-200' }}">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-indigo-800 uppercase tracking-tight truncate">🔄
+                            {{ __('Upcoming Renew') }}</span>
+                        <span
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-indigo-100 text-indigo-800 font-mono">{{ $webCardSummaries['upcoming_renew']['count'] }}</span>
+                    </div>
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
+                        {{ number_format($webCardSummaries['upcoming_renew']['total_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                        {{ number_format($webCardSummaries['upcoming_renew']['total_collected']) }}</div>
                 </a>
             @endif
 
@@ -685,7 +700,7 @@
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription / Renew Fee') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Monthly Due') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Yearly Due') }}</th>
-                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Next Renew Payment Date') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Upcoming Renew Date') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap">{{ __('Next Renew Payment Date') }}</th>
                                 <th class="py-3 px-3 whitespace-nowrap text-indigo-700 bg-indigo-50/50">
                                     {{ __('Developer Assign') }}</th>
@@ -886,7 +901,7 @@
                                         {{ number_format(floatval($meta['yearly_due'] ?? 0)) }}
                                     </td>
 
-                                      <!-- 13. Next Renew Payment Date -->
+                                    <!-- 13. Next Renew Payment Date -->
                                     <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
                                         {{ $meta['upcoming_renew_date'] ?? '-' }}
                                     </td>
