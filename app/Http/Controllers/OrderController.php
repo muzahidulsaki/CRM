@@ -542,11 +542,159 @@ class OrderController extends Controller
     }
 
 
+    // public function store(Request $request): RedirectResponse
+    // {
+
+
+
+    //     $this->resolveClientSelection($request);
+
+    //     $request->validate([
+    //         'customer_id' => ['required', 'exists:customers,id'],
+    //         'title' => ['required', 'string', 'max:255'],
+    //         'service_category' => ['required', 'string'],
+    //         'total_amount' => ['required', 'numeric', 'min:0'],
+    //         'paid_amount' => ['nullable', 'numeric', 'min:0'],
+    //         'order_date' => ['required', 'date'],
+    //         'expected_delivery_date' => ['nullable', 'date', 'after_or_equal:order_date'],
+    //         'sales_person_id' => ['nullable', 'exists:users,id'],
+    //         'project_manager_id' => ['nullable', 'exists:users,id'],
+    //         'status' => ['required', 'string', 'max:50'],
+    //     ]);
+
+    //     $orderCode = OrderService::generateOrderCode();
+    //     $total = floatval($request->input('total_amount'));
+    //     $paid = floatval($request->input('paid_amount', 0));
+
+    //     $orderType = $request->input('order_type', 'creative');
+    //     $meta = $request->input('meta', []);
+
+    //     $paymentsInput = [];
+    //     if ($orderType === 'creative') {
+    //         $paymentsInput = $request->input('creative_payments', $request->input('payments', []));
+    //     } elseif ($orderType === 'web_software') {
+    //         $paymentsInput = $request->input('soft_payments', $request->input('payments', []));
+    //     }
+
+    //     $validPayments = [];
+    //     $totalPaid = 0;
+    //     if ($orderType === 'ads' && $total > 0) {
+    //         $validPayments[] = [
+    //             'amount' => $total,
+    //             'payment_date' => $request->input('order_date', now()->toDateString()),
+    //             'payment_method' => $this->normalizePaymentMethod($request->input('ads_payment_method', 'Cash')),
+    //             'notes' => "Full Ads Campaign payment for Order {$orderCode}",
+    //         ];
+    //         $totalPaid = $total;
+    //     } elseif (is_array($paymentsInput) && !empty($paymentsInput)) {
+    //         foreach ($paymentsInput as $p) {
+    //             $pAmt = floatval($p['amount'] ?? 0);
+    //             if ($pAmt > 0) {
+    //                 $validPayments[] = [
+    //                     'amount' => $pAmt,
+    //                     'payment_date' => $p['payment_date'] ?? now()->toDateString(),
+    //                     'payment_method' => $this->normalizePaymentMethod($p['payment_method'] ?? 'Cash'),
+    //                     'notes' => $p['notes'] ?? null,
+    //                 ];
+    //                 $totalPaid += $pAmt;
+    //             }
+    //         }
+    //     }
+
+    //     if ($totalPaid > 0) {
+    //         $paid = $totalPaid;
+    //     }
+
+    //     $due = max(0, $total - $paid);
+
+    //     // Ads Campaign meta dollar calculations
+    //     if ($orderType === 'ads') {
+    //         $totalDollar = $total > 0 ? round($total / 150, 2) : 0;
+    //         $previousDollar = floatval($meta['previous_dollar'] ?? 0);
+    //         $runningDollar = floatval($meta['running_dollar'] ?? 0);
+    //         $totalDollarCost = round($runningDollar - $previousDollar, 2);
+    //         $dollarDue = round($totalDollar - $totalDollarCost, 2);
+
+    //         $meta['total_dollar'] = number_format($totalDollar, 2, '.', '');
+    //         $meta['total_dollar_cost'] = number_format($totalDollarCost, 2, '.', '');
+    //         $meta['dollar_due'] = number_format($dollarDue, 2, '.', '');
+    //     }
+
+    //     // ইউজারের সিলেক্ট করা স্ট্যাটাস ক্যাপচার করে রাখা হলো
+    //     $requestedStatus = $request->input('status', 'Pending');
+
+    //     $order = Order::create([
+    //         'order_code' => $orderCode,
+    //         'customer_id' => $request->input('customer_id'),
+    //         'quotation_id' => $request->input('quotation_id'),
+    //         'sales_person_id' => $request->input('sales_person_id', auth()->id()),
+    //         'project_manager_id' => $request->input('project_manager_id'),
+    //         'service_category' => $request->input('service_category'),
+    //         'order_type' => $orderType,
+    //         'order_source' => $request->input('order_source', 'Direct'),
+    //         'activity_status' => $request->input('activity_status', 'Active'),
+    //         'title' => $request->input('title'),
+    //         'description' => $request->input('description'),
+    //         'total_amount' => $total,
+    //         'paid_amount' => !empty($validPayments) ? 0 : $paid,
+    //         'due_amount' => !empty($validPayments) ? $total : $due,
+    //         'payment_terms' => $request->input('payment_terms'),
+    //         'order_date' => $request->input('order_date'),
+    //         'start_date' => $meta['starting_date'] ?? $request->input('start_date', $request->input('order_date')),
+    //         'expected_delivery_date' => $meta['end_date'] ?? $request->input('expected_delivery_date'),
+    //         'status' => $requestedStatus,
+    //         'notes' => $request->input('notes'),
+    //         'meta' => $meta,
+    //     ]);
+
+    //     if (!empty($validPayments)) {
+    //         $financeService = app(\App\Services\FinanceService::class);
+    //         foreach ($validPayments as $idx => $vPay) {
+    //             $financeService->recordClientPayment([
+    //                 'customer_id' => $order->customer_id,
+    //                 'order_id' => $order->id,
+    //                 'amount' => $vPay['amount'],
+    //                 'payment_date' => $vPay['payment_date'],
+    //                 'payment_method' => $vPay['payment_method'],
+    //                 'notes' => $vPay['notes'] ?? ("Initial Payment #" . ($idx + 1) . " for Order {$order->order_code}"),
+    //             ]);
+    //         }
+    //     }
+
+    //     if ($quotationId = $request->input('quotation_id')) {
+    //         $quotation = Quotation::find($quotationId);
+    //         if ($quotation) {
+    //             $quotation->update([
+    //                 'status' => 'Accepted',
+    //                 'converted_to_order_at' => now(),
+    //             ]);
+    //         }
+    //     }
+
+    //     ActivityLog::log(
+    //         action: 'order_created',
+    //         description: "New order created: {$order->order_code} ({$order->title}), Total: BDT " . number_format($order->total_amount, 2),
+    //         subject: $order,
+    //         userId: auth()->id()
+    //     );
+
+    //     if ($request->boolean('create_project')) {
+    //         OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
+
+    //         // প্রজেক্ট ইনিশিয়ালাইজ হওয়ার পর ইউজারের সিলেক্ট করা স্ট্যাটাস (যেমন Pending) নিশ্চিতভাবে রি-স্টোর করা
+    //         if ($order->fresh()->status !== $requestedStatus) {
+    //             $order->update(['status' => $requestedStatus]);
+    //         }
+    //     }
+
+    //     return redirect()->route('orders.index')
+    //         ->with('success', "Order {$order->order_code} created successfully.");
+    // }
+
+
+
     public function store(Request $request): RedirectResponse
     {
-
-
-
         $this->resolveClientSelection($request);
 
         $request->validate([
@@ -607,7 +755,6 @@ class OrderController extends Controller
 
         $due = max(0, $total - $paid);
 
-        // Ads Campaign meta dollar calculations
         if ($orderType === 'ads') {
             $totalDollar = $total > 0 ? round($total / 150, 2) : 0;
             $previousDollar = floatval($meta['previous_dollar'] ?? 0);
@@ -620,8 +767,9 @@ class OrderController extends Controller
             $meta['dollar_due'] = number_format($dollarDue, 2, '.', '');
         }
 
-        // ইউজারের সিলেক্ট করা স্ট্যাটাস ক্যাপচার করে রাখা হলো
         $requestedStatus = $request->input('status', 'Pending');
+        $startDate = $meta['starting_date'] ?? $request->input('start_date', $request->input('order_date'));
+        $expectedDelivery = $meta['end_date'] ?? $request->input('expected_delivery_date');
 
         $order = Order::create([
             'order_code' => $orderCode,
@@ -640,12 +788,64 @@ class OrderController extends Controller
             'due_amount' => !empty($validPayments) ? $total : $due,
             'payment_terms' => $request->input('payment_terms'),
             'order_date' => $request->input('order_date'),
-            'start_date' => $meta['starting_date'] ?? $request->input('start_date', $request->input('order_date')),
-            'expected_delivery_date' => $meta['end_date'] ?? $request->input('expected_delivery_date'),
+            'start_date' => $startDate,
+            'expected_delivery_date' => $expectedDelivery,
             'status' => $requestedStatus,
             'notes' => $request->input('notes'),
             'meta' => $meta,
         ]);
+
+        // 🎬 Video Editor Ledger Sync on Store (নতুন এক্সেল কলামসহ)
+        if ($orderType === 'creative' && $request->input('service_category') === 'Video Edit') {
+            $editorName = $meta['service_provider'] ?? null;
+            $videoSeconds = intval($meta['second'] ?? 0);
+
+            if ($editorName && $videoSeconds > 0) {
+                $editor = \App\Models\VideoEditor::where('name', $editorName)->first();
+                if ($editor) {
+                    $ratePerSec = floatval($editor->rate);
+
+                    $isReceivable = in_array($requestedStatus, ['Delivery', 'Delivered', 'Delay', 'Closed']);
+
+                    $pendingSec = $isReceivable ? 0 : $videoSeconds;
+                    $receivableSec = $isReceivable ? $videoSeconds : 0;
+
+                    $pendingAmt = round($pendingSec * $ratePerSec, 2);
+                    $receivableAmt = round($receivableSec * $ratePerSec, 2);
+
+                    $prevLedger = \App\Models\VideoEditorLedger::where('video_editor_id', $editor->id)->latest('id')->first();
+                    $prevBalance = $prevLedger ? floatval($prevLedger->net_balance) : 0.00;
+                    $totalBalance = round($prevBalance + $receivableAmt, 2);
+                    $netBalance = max(0, $totalBalance);
+
+                    $customer = $order->customer;
+
+                    \App\Models\VideoEditorLedger::create([
+                        'ledger_code' => 'VEL-' . date('Y') . '-' . str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT),
+                        'video_editor_id' => $editor->id,
+                        'order_id' => $order->id,
+                        'month_year' => date('Y-m'),
+                        'ledger_date' => $order->order_date ?? now()->toDateString(),
+                        'per_second_rate' => $ratePerSec,
+                        'order_status' => $requestedStatus,
+                        'start_date' => $startDate,
+                        'complete_date' => $expectedDelivery,
+                        'project_name' => $order->title,
+                        'client_whatsapp' => $customer->whatsapp ?? $customer->phone ?? null,
+                        'pending_second' => $pendingSec,
+                        'receivable_second' => $receivableSec,
+                        'pending_amount' => $pendingAmt,
+                        'receivable_amount' => $receivableAmt,
+                        'prev_balance' => $prevBalance,
+                        'total_balance' => $totalBalance,
+                        'pay_amount' => 0.00,
+                        'net_balance' => $netBalance,
+                        'created_by' => auth()->id() ?? 1,
+                        'notes' => "Auto ledger entry for Order #{$order->order_code}",
+                    ]);
+                }
+            }
+        }
 
         if (!empty($validPayments)) {
             $financeService = app(\App\Services\FinanceService::class);
@@ -681,7 +881,6 @@ class OrderController extends Controller
         if ($request->boolean('create_project')) {
             OrderService::createProjectFromOrder($order, $request->input('project_manager_id'));
 
-            // প্রজেক্ট ইনিশিয়ালাইজ হওয়ার পর ইউজারের সিলেক্ট করা স্ট্যাটাস (যেমন Pending) নিশ্চিতভাবে রি-স্টোর করা
             if ($order->fresh()->status !== $requestedStatus) {
                 $order->update(['status' => $requestedStatus]);
             }
@@ -690,6 +889,9 @@ class OrderController extends Controller
         return redirect()->route('orders.index')
             ->with('success', "Order {$order->order_code} created successfully.");
     }
+
+
+
 
     public function show(Request $request, Order $order): View
     {
@@ -741,53 +943,7 @@ class OrderController extends Controller
         return back()->with('success', "Payment of BDT " . number_format($payment->amount, 2) . " recorded successfully.");
     }
 
-    // public function edit(Order $order): View
-    // {
-    //     $order->load(['customer', 'clientPayments']);
-    //     $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
-    //     $customers = $this->getRecentClientOptions();
-    //     $users = User::where('status', 'active')->orderBy('name')->get();
-    //     $serviceCategories = Setting::get('service_categories', []);
 
-    //     $hasReceipts = $order->clientPayments->isNotEmpty();
-    //     $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
-
-    //     return view('orders.edit', compact('order', 'selectedCustomer', 'customers', 'users', 'serviceCategories', 'hasReceipts', 'receiptPaidTotal'));
-    // }
-
-
-    // public function edit(Request $request, Order $order): View
-    // {
-    //     $order->load(['customer', 'clientPayments']);
-    //     $selectedCustomer = $this->resolveOldClientOption() ?? ($order->customer ? $this->formatCustomerOption($order->customer) : null);
-    //     $customers = $this->getRecentClientOptions();
-    //     $users = User::where('status', 'active')->orderBy('name')->get();
-    //     $serviceCategories = Setting::get('service_categories', []);
-
-    //     $hasReceipts = $order->clientPayments->isNotEmpty();
-    //     $receiptPaidTotal = $hasReceipts ? floatval($order->clientPayments->sum('amount')) : floatval($order->paid_amount);
-
-    //     // আগের ফিল্টার করা পেজের URL ধরে রাখা
-    //     $returnTo = $request->input('return_to');
-    //     if (empty($returnTo)) {
-    //         $prev = url()->previous();
-    //         if ($prev && str_contains($prev, '/orders') && !str_contains($prev, '/edit')) {
-    //             $returnTo = $prev;
-    //         }
-    //     }
-    //     $returnTo = $returnTo ?: route('orders.index', ['type' => $order->order_type]);
-
-    //     return view('orders.edit', compact(
-    //         'order',
-    //         'selectedCustomer',
-    //         'customers',
-    //         'users',
-    //         'serviceCategories',
-    //         'hasReceipts',
-    //         'receiptPaidTotal',
-    //         'returnTo'
-    //     ));
-    // }
 
     public function edit(Request $request, Order $order): View
     {
@@ -833,6 +989,101 @@ class OrderController extends Controller
         $allowed = ['Cash', 'Bank Transfer', 'bKash', 'Nagad', 'Rocket', 'Card', 'Cheque', 'Other'];
         return in_array($method, $allowed, true) ? $method : 'Cash';
     }
+
+    // public function update(Request $request, Order $order): RedirectResponse
+    // {
+    //     $this->resolveClientSelection($request);
+
+    //     $validated = $request->validate([
+    //         'customer_id' => ['required', 'exists:customers,id'],
+    //         'order_type' => ['required', 'in:creative,ads,web_software'],
+    //         'title' => ['required', 'string', 'max:255'],
+    //         'service_category' => ['required', 'string', 'max:100'],
+    //         'total_amount' => ['required', 'numeric', 'min:0'],
+    //         'paid_amount' => ['nullable', 'numeric', 'min:0'],
+    //         'order_date' => ['required', 'date'],
+    //         'expected_delivery_date' => ['nullable', 'date'],
+    //         'sales_person_id' => ['nullable', 'exists:users,id'],
+    //         'project_manager_id' => ['nullable', 'exists:users,id'],
+    //         'status' => ['required', 'string', 'max:50'],
+    //         'notes' => ['nullable', 'string'],
+    //         'meta' => ['nullable', 'array'],
+    //     ]);
+
+    //     $orderType = $validated['order_type'];
+    //     $total = floatval($validated['total_amount']);
+
+    //     $receiptTotal = floatval($order->clientPayments()->sum('amount'));
+    //     $hasReceipts = $order->clientPayments()->exists();
+    //     if ($orderType === 'ads') {
+    //         $paid = $receiptTotal;
+    //     } else {
+    //         $paid = $hasReceipts ? $receiptTotal : floatval($validated['paid_amount'] ?? $order->paid_amount);
+    //     }
+    //     $due = max(0, $total - $paid);
+
+    //     $incomingMeta = $request->input('meta', []);
+    //     $meta = array_merge($order->meta ?? [], is_array($incomingMeta) ? $incomingMeta : []);
+
+    //     if ($orderType === 'ads') {
+    //         $totalDollar = $total > 0 ? round($total / 150, 2) : 0;
+    //         $previousDollar = floatval($meta['previous_dollar'] ?? 0);
+    //         $runningDollar = floatval($meta['running_dollar'] ?? 0);
+    //         $totalDollarCost = round($runningDollar - $previousDollar, 2);
+    //         $dollarDue = round($totalDollar - $totalDollarCost, 2);
+
+    //         $meta['total_dollar'] = number_format($totalDollar, 2, '.', '');
+    //         $meta['total_dollar_cost'] = number_format($totalDollarCost, 2, '.', '');
+    //         $meta['dollar_due'] = number_format($dollarDue, 2, '.', '');
+    //     }
+
+    //     $startDate = !empty($meta['starting_date']) ? $meta['starting_date'] : $order->start_date;
+    //     $expectedDelivery = $request->filled('expected_delivery_date') ? $validated['expected_delivery_date'] : (!empty($meta['end_date']) ? $meta['end_date'] : $order->expected_delivery_date);
+
+    //     $order->update([
+    //         'customer_id' => $validated['customer_id'],
+    //         'order_type' => $orderType,
+    //         'title' => $validated['title'],
+    //         'service_category' => $validated['service_category'],
+    //         'total_amount' => $total,
+    //         'paid_amount' => $paid,
+    //         'due_amount' => $due,
+    //         'order_date' => $validated['order_date'],
+    //         'start_date' => $startDate,
+    //         'expected_delivery_date' => $expectedDelivery,
+    //         'sales_person_id' => $validated['sales_person_id'] ?? null,
+    //         'project_manager_id' => $validated['project_manager_id'] ?? null,
+    //         'status' => $validated['status'],
+    //         'notes' => $validated['notes'] ?? null,
+    //         'meta' => $meta,
+    //     ]);
+
+    //     // ActivityLog::log(
+    //     //     action: 'order_updated',
+    //     //     description: "Order {$order->order_code} updated.",
+    //     //     subject: $order,
+    //     //     userId: auth()->id()
+    //     // );
+
+    //     ActivityLog::log(
+    //         action: 'order_updated',
+    //         description: "Order {$order->order_code} updated.",
+    //         subject: $order,
+    //         userId: auth()->id()
+    //     );
+
+    //     // যদি ফিল্টার করা URL থাকে তবে হুবহু সেখানেই ব্যাক করবে
+    //     $returnTo = $request->input('return_to');
+    //     if (!empty($returnTo) && filter_var($returnTo, FILTER_VALIDATE_URL)) {
+    //         return redirect($returnTo)
+    //             ->with('success', "Order {$order->order_code} updated successfully.");
+    //     }
+
+    //     return redirect()->route('orders.index', ['type' => $order->order_type])
+    //         ->with('success', "Order {$order->order_code} updated successfully.");
+    // }
+
+
 
     public function update(Request $request, Order $order): RedirectResponse
     {
@@ -902,12 +1153,64 @@ class OrderController extends Controller
             'meta' => $meta,
         ]);
 
-        // ActivityLog::log(
-        //     action: 'order_updated',
-        //     description: "Order {$order->order_code} updated.",
-        //     subject: $order,
-        //     userId: auth()->id()
-        // );
+        // 🎬 Video Editor Ledger Sync on Update (নতুন এক্সেল কলামসহ)
+        if ($orderType === 'creative' && $validated['service_category'] === 'Video Edit') {
+            $editorName = $meta['service_provider'] ?? null;
+            $videoSeconds = intval($meta['second'] ?? 0);
+
+            if ($editorName && $videoSeconds > 0) {
+                $editor = \App\Models\VideoEditor::where('name', $editorName)->first();
+                if ($editor) {
+                    $ratePerSec = floatval($editor->rate);
+
+                    $isReceivable = in_array($validated['status'], ['Delivery', 'Delivered', 'Delay', 'Closed']);
+                    $pendingSec = $isReceivable ? 0 : $videoSeconds;
+                    $receivableSec = $isReceivable ? $videoSeconds : 0;
+
+                    $pendingAmt = round($pendingSec * $ratePerSec, 2);
+                    $receivableAmt = round($receivableSec * $ratePerSec, 2);
+
+                    $prevLedger = \App\Models\VideoEditorLedger::where('video_editor_id', $editor->id)
+                        ->where('order_id', '!=', $order->id)
+                        ->latest('id')
+                        ->first();
+                    $prevBalance = $prevLedger ? floatval($prevLedger->net_balance) : 0.00;
+                    $totalBalance = round($prevBalance + $receivableAmt, 2);
+                    $netBalance = max(0, $totalBalance);
+
+                    $customer = $order->customer;
+
+                    \App\Models\VideoEditorLedger::updateOrCreate(
+                        ['order_id' => $order->id],
+                        [
+                            'ledger_code' => 'VEL-' . date('Y') . '-' . str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT),
+                            'video_editor_id' => $editor->id,
+                            'month_year' => date('Y-m'),
+                            'ledger_date' => $order->order_date ?? now()->toDateString(),
+                            'per_second_rate' => $ratePerSec,
+                            'order_status' => $validated['status'],
+                            'start_date' => $startDate,
+                            'complete_date' => $expectedDelivery,
+                            'project_name' => $order->title,
+                            'client_whatsapp' => $customer->whatsapp ?? $customer->phone ?? null,
+                            'pending_second' => $pendingSec,
+                            'receivable_second' => $receivableSec,
+                            'pending_amount' => $pendingAmt,
+                            'receivable_amount' => $receivableAmt,
+                            'prev_balance' => $prevBalance,
+                            'total_balance' => $totalBalance,
+                            'net_balance' => $netBalance,
+                            'created_by' => auth()->id() ?? 1,
+                            'notes' => "Updated ledger for Order #{$order->order_code}",
+                        ]
+                    );
+                }
+            } else {
+                \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
+            }
+        } else {
+            \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
+        }
 
         ActivityLog::log(
             action: 'order_updated',
@@ -916,7 +1219,6 @@ class OrderController extends Controller
             userId: auth()->id()
         );
 
-        // যদি ফিল্টার করা URL থাকে তবে হুবহু সেখানেই ব্যাক করবে
         $returnTo = $request->input('return_to');
         if (!empty($returnTo) && filter_var($returnTo, FILTER_VALIDATE_URL)) {
             return redirect($returnTo)

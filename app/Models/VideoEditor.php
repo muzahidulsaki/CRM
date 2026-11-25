@@ -37,4 +37,15 @@ class VideoEditor extends Model
         'nid_path',
         'status',
     ];
+
+
+    public function ledgers()
+    {
+        return $this->hasMany(VideoEditorLedger::class, 'video_editor_id');
+    }
+
+    public function payouts()
+    {
+        return $this->hasMany(VideoEditorPayout::class, 'video_editor_id');
+    }
 }

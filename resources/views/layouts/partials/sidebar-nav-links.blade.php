@@ -234,18 +234,31 @@
                     </a>
                 </li>
 
-               <li>
-                    <a href="{{ route('video-editors.index') }}"
-                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
-                        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                        <span>{{ __('Video Editors') }}</span>
-                    </a>
-                </li>
+             <!-- 1. Video Editors Menu -->
+<li>
+    <a href="{{ route('video-editors.index') }}"
+        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.index') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
+            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span>{{ __('Video Editors') }}</span>
+    </a>
+</li>
 
+<!-- 2. Video Editor Ledger Menu -->
+<li>
+    <a href="{{ route('video-editors.ledgers.index') }}"
+        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.ledgers.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
+            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V5.257c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z" />
+        </svg>
+        <span>{{ __('Video Editor Ledger') }}</span>
+    </a>
+</li>
 
 
                 @if (Auth::user()->isAdmin() || Auth::user()->hasRole('project_manager'))

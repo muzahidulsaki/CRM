@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VideoEditorController;
+use App\Http\Controllers\VideoEditorLedgerController;
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -125,6 +126,11 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::put('/video-editors/{videoEditor}', [VideoEditorController::class, 'update'])->name('video-editors.update');
     Route::delete('/video-editors/{videoEditor}', [VideoEditorController::class, 'destroy'])->name('video-editors.destroy');
 
+
+
+    Route::get('video-editors/ledgers', [VideoEditorLedgerController::class, 'index'])->name('video-editors.ledgers.index');
+    Route::get('video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])->name('video-editors.ledgers.show');
+    Route::post('video-editors/{videoEditor}/ledger-payment', [VideoEditorLedgerController::class, 'storePayment'])->name('video-editors.ledgers.payment');
 
 
     // Employee Daily Reports (Accountability & Progress Tracking)

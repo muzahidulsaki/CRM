@@ -102,10 +102,9 @@
             @csrf
             @method('PUT')
 
-            <!-- এটি ফিল্টার করা ইউআরএল ধরে রাখবে -->
             <input type="hidden" name="return_to" value="{{ old('return_to', $returnTo ?? '') }}">
 
-            <!-- SECTION 1: CLIENT SELECTION (Pre-filled + Live Search) -->
+            <!-- SECTION 1: CLIENT SELECTION -->
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
@@ -120,8 +119,6 @@
 
                 <input type="hidden" name="customer_id" :value="selectedCustomer ? selectedCustomer.id : ''" required>
 
-                <!-- Selected Customer Preview Card -->
-                <!-- Selected Customer Preview Card -->
                 <template x-if="selectedCustomer">
                     <div
                         class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -159,9 +156,6 @@
                                         </span>
                                     </template>
 
-                                    <!-- ========================================== -->
-                                    <!-- CLIENT TEMPERATURE BADGE & SELECTOR        -->
-                                    <!-- ========================================== -->
                                     <template x-if="selectedCustomer.lead_id">
                                         <div
                                             class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-amber-300 shadow-2xs">
@@ -190,7 +184,6 @@
                     </div>
                 </template>
 
-                <!-- Interactive Live Search Dropdown -->
                 <div x-show="!selectedCustomer" x-cloak class="relative" @click.away="isOpen = false">
                     <div class="relative">
                         <input type="text" x-model="searchQuery" @focus="isOpen = true"
@@ -261,14 +254,10 @@
                         </div>
                     </div>
 
-                    <!-- Tab buttons + Format Lock Controls -->
                     <div class="flex flex-wrap items-center gap-2">
                         <div class="flex items-center gap-1 bg-gray-200 p-1.5 rounded-xl">
-                            <!-- Creative Order Button -->
                             <button type="button" @click="switchOrderType('creative')"
                                 :disabled="!typeUnlocked && orderType !== 'creative'"
-                                :title="!typeUnlocked && orderType !== 'creative' ?
-                                    '{{ __('Locked! Click Change Order Type to switch format.') }}' : ''"
                                 :class="orderType === 'creative' ? 'bg-indigo-600 text-white shadow-md font-bold' : (
                                     typeUnlocked ?
                                     'text-gray-800 hover:bg-gray-300 hover:text-black font-semibold cursor-pointer' :
@@ -276,14 +265,10 @@
                                 class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 flex items-center gap-1.5">
                                 <span>🎨</span>
                                 <span>{{ __('Creative Order') }}</span>
-                                <span x-show="!typeUnlocked && orderType !== 'creative'" class="text-[10px]">🔒</span>
                             </button>
 
-                            <!-- Ads Campaign Button -->
                             <button type="button" @click="switchOrderType('ads')"
                                 :disabled="!typeUnlocked && orderType !== 'ads'"
-                                :title="!typeUnlocked && orderType !== 'ads' ?
-                                    '{{ __('Locked! Click Change Order Type to switch format.') }}' : ''"
                                 :class="orderType === 'ads' ? 'bg-amber-600 text-white shadow-md font-bold' : (
                                     typeUnlocked ?
                                     'text-gray-800 hover:bg-gray-300 hover:text-black font-semibold cursor-pointer' :
@@ -291,14 +276,10 @@
                                 class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 flex items-center gap-1.5">
                                 <span>📈</span>
                                 <span>{{ __('Ads Campaign') }}</span>
-                                <span x-show="!typeUnlocked && orderType !== 'ads'" class="text-[10px]">🔒</span>
                             </button>
 
-                            <!-- Website & Software Button -->
                             <button type="button" @click="switchOrderType('web_software')"
                                 :disabled="!typeUnlocked && orderType !== 'web_software'"
-                                :title="!typeUnlocked && orderType !== 'web_software' ?
-                                    '{{ __('Locked! Click Change Order Type to switch format.') }}' : ''"
                                 :class="orderType === 'web_software' ? 'bg-blue-600 text-white shadow-md font-bold' : (
                                     typeUnlocked ?
                                     'text-gray-800 hover:bg-gray-300 hover:text-black font-semibold cursor-pointer' :
@@ -306,53 +287,19 @@
                                 class="px-3.5 py-1.5 rounded-lg text-xs transition-all duration-200 flex items-center gap-1.5">
                                 <span>💻</span>
                                 <span>{{ __('Website & Software') }}</span>
-                                <span x-show="!typeUnlocked && orderType !== 'web_software'"
-                                    class="text-[10px]">🔒</span>
                             </button>
                         </div>
 
-                        <!-- Change Type Button -->
                         <button type="button" x-show="!typeUnlocked" @click="unlockOrderType()"
-                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-200 hover:border-amber-400 hover:text-amber-950 hover:shadow-sm transition-all duration-200 flex items-center gap-1">
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-200 transition flex items-center gap-1">
                             <span>🔓</span> {{ __('Change Type') }}
                         </button>
 
-                        <!-- Lock / Revert Button -->
                         <button type="button" x-show="typeUnlocked" x-cloak @click="revertOrderType()"
-                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-900 hover:shadow-sm transition-all duration-200 flex items-center gap-1">
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition flex items-center gap-1">
                             <span>🔒</span> {{ __('Lock / Revert') }}
                         </button>
                     </div>
-                </div>
-
-                <!-- Type Switching Lock & Warning Banner -->
-                <div x-show="typeUnlocked || orderType !== originalOrderType" x-cloak
-                    :class="orderType !== originalOrderType ? 'bg-rose-50 border-rose-300 text-rose-900' :
-                        'bg-amber-50 border-amber-300 text-amber-900'"
-                    class="p-3.5 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div class="flex items-start gap-2">
-                        <span class="text-base leading-none">⚠️</span>
-                        <div>
-                            <div class="font-bold">
-                                <span
-                                    x-show="orderType === originalOrderType">{{ __('Order Type Switching Unlocked') }}</span>
-                                <span x-show="orderType !== originalOrderType">
-                                    {{ __('Warning: Order type will change from') }}
-                                    <span class="uppercase font-mono underline"
-                                        x-text="typeLabel(originalOrderType)"></span>
-                                    {{ __('to') }}
-                                    <span class="uppercase font-mono underline" x-text="typeLabel(orderType)"></span>!
-                                </span>
-                            </div>
-                            <p class="mt-0.5 opacity-90">
-                                {{ __('Switching order type converts this single order to the new format and hides previous format specifications on the details page. To keep separate services for the same client, create a separate order instead.') }}
-                            </p>
-                        </div>
-                    </div>
-                    <button type="button" @click="revertOrderType()"
-                        class="shrink-0 px-3 py-1.5 bg-white border border-gray-300 rounded-lg font-semibold text-gray-800 hover:bg-gray-100 transition">
-                        {{ __('Keep Original Type') }}
-                    </button>
                 </div>
 
                 <input type="hidden" name="order_type" :value="orderType">
@@ -377,7 +324,8 @@
 
                         <!-- Creative Services Category -->
                         <div x-show="orderType === 'creative'">
-                            <select name="service_category" :disabled="orderType !== 'creative'"
+                            <select name="service_category" x-model="serviceCategory"
+                                :disabled="orderType !== 'creative'"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
                                 <optgroup label="Creative Services">
                                     @foreach ($creativeCategories as $cat)
@@ -385,12 +333,6 @@
                                             {{ $cat }}</option>
                                     @endforeach
                                 </optgroup>
-                                @if ($selectedCategory && !in_array($selectedCategory, $creativeCategories))
-                                    <optgroup label="Current Category">
-                                        <option value="{{ $selectedCategory }}" selected>{{ $selectedCategory }}
-                                        </option>
-                                    </optgroup>
-                                @endif
                             </select>
                         </div>
 
@@ -404,12 +346,6 @@
                                             {{ $cat }}</option>
                                     @endforeach
                                 </optgroup>
-                                @if ($selectedCategory && !in_array($selectedCategory, $adsCategories))
-                                    <optgroup label="Current Category">
-                                        <option value="{{ $selectedCategory }}" selected>{{ $selectedCategory }}
-                                        </option>
-                                    </optgroup>
-                                @endif
                             </select>
                         </div>
 
@@ -423,12 +359,6 @@
                                             {{ $cat }}</option>
                                     @endforeach
                                 </optgroup>
-                                @if ($selectedCategory && !in_array($selectedCategory, $softCategories))
-                                    <optgroup label="Current Category">
-                                        <option value="{{ $selectedCategory }}" selected>{{ $selectedCategory }}
-                                        </option>
-                                    </optgroup>
-                                @endif
                             </select>
                         </div>
                     </div>
@@ -439,23 +369,77 @@
                 <!-- ========================================== -->
                 <div x-show="orderType === 'creative'" class="space-y-4 pt-2">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Service Provider') }}</label>
-                            <input type="text" name="meta[service_provider]"
-                                value="{{ old('meta.service_provider', $meta['service_provider'] ?? '') }}"
-                                :disabled="orderType !== 'creative'" placeholder="e.g. Mahfuz, Jahid Hasan"
-                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
-                        </div>
 
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🟢
-                                {{ __('Service Provider WhatsApp') }}</label>
-                            <input type="text" name="meta[service_provider_whatsapp]"
-                                value="{{ old('meta.service_provider_whatsapp', $order->meta['service_provider_whatsapp'] ?? '') }}"
-                                placeholder="e.g. 017XXXXXXXX"
-                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
-                        </div>
+                        <!-- CONDITION A: যখন Service Category === 'Video Edit' হবে -->
+                        <template x-if="serviceCategory === 'Video Edit'">
+                            <div class="contents">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        {{ __('Service Provider (Video Editor)') }}
+                                    </label>
+                                    <select name="meta[service_provider]" :disabled="orderType !== 'creative'"
+                                        @change="onEditorSelect($event)"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-semibold">
+                                        <option value="">{{ __('Select Video Editor') }}</option>
+                                        @php
+                                            $activeEditors = \App\Models\VideoEditor::where('status', 'active')->get();
+                                            $currentProvider = old(
+                                                'meta.service_provider',
+                                                $meta['service_provider'] ?? '',
+                                            );
+                                        @endphp
+                                        @foreach ($activeEditors as $editor)
+                                            <option value="{{ $editor->name }}"
+                                                data-whatsapp="{{ $editor->whatsapp }}" @selected($currentProvider === $editor->name)>
+                                                🎬 {{ $editor->name }} (Rate: BDT {{ $editor->rate }}/s)
+                                            </option>
+                                        @endforeach
+                                        @if ($currentProvider && !$activeEditors->contains('name', $currentProvider))
+                                            <option value="{{ $currentProvider }}"
+                                                data-whatsapp="{{ old('meta.service_provider_whatsapp', $meta['service_provider_whatsapp'] ?? '') }}"
+                                                selected>
+                                                {{ $currentProvider }}
+                                            </option>
+                                        @endif
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        🟢 {{ __('Service Provider WhatsApp') }}
+                                    </label>
+                                    <input type="text" name="meta[service_provider_whatsapp]"
+                                        x-model="providerWhatsapp" :disabled="orderType !== 'creative'"
+                                        placeholder="e.g. 017XXXXXXXX"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono bg-gray-50">
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- CONDITION B: যখন Service Category !== 'Video Edit' -->
+                        <template x-if="serviceCategory !== 'Video Edit'">
+                            <div class="contents">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        {{ __('Service Provider') }}
+                                    </label>
+                                    <input type="text" name="meta[service_provider]"
+                                        value="{{ old('meta.service_provider', $meta['service_provider'] ?? '') }}"
+                                        :disabled="orderType !== 'creative'" placeholder="e.g. Mahfuz, Jahid Hasan"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        🟢 {{ __('Service Provider WhatsApp') }}
+                                    </label>
+                                    <input type="text" name="meta[service_provider_whatsapp]"
+                                        value="{{ old('meta.service_provider_whatsapp', $meta['service_provider_whatsapp'] ?? '') }}"
+                                        :disabled="orderType !== 'creative'" placeholder="e.g. 017XXXXXXXX"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                                </div>
+                            </div>
+                        </template>
 
                         <div>
                             <label
@@ -515,9 +499,6 @@
                                     <option value="{{ $opt }}" @selected($scriptStatusVal === $opt)>
                                         {{ $opt }}</option>
                                 @endforeach
-                                @if ($scriptStatusVal && !in_array($scriptStatusVal, $creativeStatusOptions))
-                                    <option value="{{ $scriptStatusVal }}" selected>{{ $scriptStatusVal }}</option>
-                                @endif
                             </select>
                         </div>
 
@@ -539,9 +520,6 @@
                                     <option value="{{ $opt }}" @selected($voiceStatusVal === $opt)>
                                         {{ $opt }}</option>
                                 @endforeach
-                                @if ($voiceStatusVal && !in_array($voiceStatusVal, $creativeStatusOptions))
-                                    <option value="{{ $voiceStatusVal }}" selected>{{ $voiceStatusVal }}</option>
-                                @endif
                             </select>
                         </div>
 
@@ -573,7 +551,7 @@
                         </div>
                     </div>
 
-                    <!-- Creative Financials & Payment Ledger Summary -->
+                    <!-- Creative Financials -->
                     <div class="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100 space-y-4 mt-4">
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 pb-3">
@@ -582,13 +560,6 @@
                                     class="text-xs font-bold text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
                                     <span>💳</span> {{ __('Creative Financials & Payment Ledger') }}
                                 </h4>
-                                <p class="text-2xs text-gray-500">
-                                    @if ($hasReceipts)
-                                        {{ __('Paid amount is synced automatically from recorded Money Receipts.') }}
-                                    @else
-                                        {{ __('Adjust Initial Total or Paid Amount, or record receipts from the Order Details page.') }}
-                                    @endif
-                                </p>
                             </div>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div>
@@ -640,21 +611,20 @@
                             </div>
                         @endif
 
-                        <!-- Live Calculation Bar -->
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-indigo-200 text-xs gap-3">
                             <div class="flex items-center gap-4">
                                 <span class="text-gray-600">{{ __('Initial Total:') }} <strong
                                         class="text-indigo-900 font-mono font-bold"
-                                        x-text="'BDT ' + (parseFloat(creativeTotal) || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
+                                        x-text="'BDT ' + (parseFloat(creativeTotal) || 0).toLocaleString()"></strong></span>
                                 <span class="text-gray-600">{{ __('Total Paid:') }} <strong
                                         class="text-emerald-700 font-mono font-bold"
-                                        x-text="'BDT ' + currentPaid().toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
+                                        x-text="'BDT ' + currentPaid().toLocaleString()"></strong></span>
                             </div>
                             <div>
                                 <span class="text-gray-600">{{ __('Calculated Due:') }} <strong
                                         class="text-rose-600 font-mono font-bold text-sm"
-                                        x-text="'BDT ' + Math.max(0, (parseFloat(creativeTotal) || 0) - currentPaid()).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
+                                        x-text="'BDT ' + Math.max(0, (parseFloat(creativeTotal) || 0) - currentPaid()).toLocaleString()"></strong></span>
                             </div>
                         </div>
                     </div>
@@ -679,11 +649,8 @@
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Advertising Lifecycle') }}</label>
                             <select name="meta[time_to_run]" :disabled="orderType !== 'ads'"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-amber-500">
-                                <option value="Lifetime" @selected(old('meta.time_to_run', $meta['time_to_run'] ?? 'Lifetime') === 'Lifetime')>
-                                    {{ __('Lifetime') }}
-                                </option>
-                                <option value="Daily Budget" @selected(old('meta.time_to_run', $meta['time_to_run'] ?? '') === 'Daily Budget')>
-                                    {{ __('Daily Budget') }}
+                                <option value="Lifetime" @selected(old('meta.time_to_run', $meta['time_to_run'] ?? 'Lifetime') === 'Lifetime')>{{ __('Lifetime') }}</option>
+                                <option value="Daily Budget" @selected(old('meta.time_to_run', $meta['time_to_run'] ?? '') === 'Daily Budget')>{{ __('Daily Budget') }}
                                 </option>
                             </select>
                         </div>
@@ -693,7 +660,7 @@
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Lifetime/ Daily Budget ($)') }}</label>
                             <input type="number" step="0.01" name="meta[lifetime_daily_budget]"
                                 value="{{ old('meta.lifetime_daily_budget', $meta['lifetime_daily_budget'] ?? '') }}"
-                                :disabled="orderType !== 'ads'" placeholder="e.g. 5.00 or 150.00"
+                                :disabled="orderType !== 'ads'" placeholder="e.g. 5.00"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-amber-500 font-mono font-bold">
                         </div>
 
@@ -706,17 +673,14 @@
                         </div>
 
                         <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1 flex items-center justify-between">
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
                                 <span>{{ __('Total Dollar ($ Budget)') }}</span>
-                                <span
-                                    class="text-[10px] text-amber-700 font-normal">({{ __('Auto: BDT ÷ 150') }})</span>
                             </label>
                             <input type="number" step="0.01" name="meta[total_dollar]"
                                 :disabled="orderType !== 'ads'"
                                 :value="adsTotalAmount > 0 ? (adsTotalAmount / 150).toFixed(2) : ''" readonly
                                 placeholder="0.00"
-                                class="w-full text-sm rounded-lg border-gray-300 bg-gray-100 cursor-not-allowed focus:ring-0 font-mono font-bold text-amber-900">
+                                class="w-full text-sm rounded-lg border-gray-300 bg-gray-100 font-mono font-bold text-amber-900">
                         </div>
 
                         <div>
@@ -756,33 +720,26 @@
                         </div>
 
                         <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1 flex items-center justify-between">
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
                                 <span>{{ __('Total $ Cost') }}</span>
-                                <span
-                                    class="text-[10px] text-gray-500 font-normal">({{ __('Auto: Running - Previous') }})</span>
                             </label>
                             <input type="number" step="0.01" name="meta[total_dollar_cost]"
                                 :disabled="orderType !== 'ads'" :value="adsTotalDollarCost()" readonly
                                 placeholder="0.00"
-                                class="w-full text-sm rounded-lg border-gray-300 bg-gray-100 cursor-not-allowed focus:ring-0 font-mono font-bold text-gray-800">
+                                class="w-full text-sm rounded-lg border-gray-300 bg-gray-100 font-mono font-bold text-gray-800">
                         </div>
 
                         <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1 flex items-center justify-between">
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
                                 <span>{{ __('Dollar Due ($)') }}</span>
-                                <span
-                                    class="text-[10px] text-rose-500 font-normal">({{ __('Auto: Budget - Cost') }})</span>
                             </label>
                             <input type="number" step="0.01" name="meta[dollar_due]"
                                 :disabled="orderType !== 'ads'" :value="adsDollarDue()" readonly
                                 placeholder="0.00"
-                                class="w-full text-sm rounded-lg border-gray-300 bg-gray-100 cursor-not-allowed focus:ring-0 font-mono font-bold text-rose-600">
+                                class="w-full text-sm rounded-lg border-gray-300 bg-gray-100 font-mono font-bold text-rose-600">
                         </div>
                     </div>
 
-                    <!-- Ads BDT Budget & Payment Summary (Auto Full Paid) -->
                     <div class="p-4 bg-amber-50/50 rounded-xl border border-amber-200 space-y-3 mt-4">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                             <div>
@@ -795,12 +752,11 @@
                             </div>
                             <div>
                                 <label
-                                    class="block text-2xs font-semibold text-gray-700 uppercase mb-1">{{ __('Payment Method (Auto Receipt)') }}</label>
+                                    class="block text-2xs font-semibold text-gray-700 uppercase mb-1">{{ __('Payment Method') }}</label>
                                 <select name="ads_payment_method" :disabled="orderType !== 'ads'"
                                     class="w-full text-sm font-semibold rounded-lg border-gray-300 focus:ring-amber-500">
                                     @foreach (['Cash' => '💵 Cash', 'Bank Transfer' => '🏦 Bank Transfer', 'bKash' => '📱 bKash', 'Nagad' => '📱 Nagad', 'Rocket' => '📱 Rocket'] as $mVal => $mLabel)
-                                        <option value="{{ $mVal }}" @selected(old('ads_payment_method', 'Cash') === $mVal)>
-                                            {{ $mLabel }}</option>
+                                        <option value="{{ $mVal }}">order_payments</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -809,29 +765,11 @@
                                 <div>
                                     <div class="text-2xs font-bold text-gray-500 uppercase">
                                         {{ __('Total Dollar ($ Budget)') }}</div>
-                                    <div class="text-[10px] text-gray-400">{{ __('Auto-calculated (BDT ÷ 150)') }}
-                                    </div>
                                 </div>
                                 <div class="text-lg font-black text-amber-700 font-mono"
                                     x-text="'$' + (adsTotalAmount > 0 ? (adsTotalAmount / 150).toFixed(2) : '0.00')">
                                 </div>
                             </div>
-                        </div>
-
-                        <div
-                            class="flex flex-wrap items-center justify-between p-2.5 bg-white rounded-xl border border-amber-200 text-xs gap-3">
-                            <div class="flex items-center gap-4">
-                                <span class="text-gray-600">{{ __('Total Paid (Auto):') }} <strong
-                                        class="text-emerald-700 font-mono font-bold"
-                                        x-text="'BDT ' + currentPaid().toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
-                                <span class="text-gray-600">{{ __('Due (BDT):') }} <strong
-                                        class="text-emerald-600 font-mono font-bold"
-                                        x-text="'BDT ' + Math.max(0, (parseFloat(adsTotalAmount) || 0) - currentPaid()).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
-                            </div>
-                            <a href="{{ route('orders.show', $order) }}"
-                                class="text-xs font-semibold text-amber-700 hover:underline">
-                                + {{ __('Record / Manage Payments on Order Page') }} &rarr;
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -871,10 +809,6 @@
                                     <option value="{{ $subOpt }}" @selected($normalizedSubSystem === $subOpt)>
                                         {{ $subOpt }}</option>
                                 @endforeach
-                                @if ($normalizedSubSystem && !in_array($normalizedSubSystem, $subOptions))
-                                    <option value="{{ $normalizedSubSystem }}" selected>{{ $normalizedSubSystem }}
-                                    </option>
-                                @endif
                             </select>
                         </div>
 
@@ -932,9 +866,6 @@
                                     <option value="{{ $rOpt }}" @selected($renewStatusVal === $rOpt)>
                                         {{ $rOpt }}</option>
                                 @endforeach
-                                @if ($renewStatusVal && !in_array($renewStatusVal, $renewOptions))
-                                    <option value="{{ $renewStatusVal }}" selected>{{ $renewStatusVal }}</option>
-                                @endif
                             </select>
                         </div>
 
@@ -984,7 +915,6 @@
                         </div>
                     </div>
 
-                    <!-- Software & Web Financials & Payment Ledger -->
                     <div class="p-5 bg-blue-50/50 rounded-2xl border border-blue-200 space-y-4 mt-4">
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-200 pb-3">
@@ -993,13 +923,6 @@
                                     class="text-xs font-bold text-blue-950 uppercase tracking-wider flex items-center gap-1.5">
                                     <span>💳</span> {{ __('Software & Web Financials & Payment Ledger') }}
                                 </h4>
-                                <p class="text-2xs text-gray-500">
-                                    @if ($hasReceipts)
-                                        {{ __('Paid amount is synced automatically from recorded Money Receipts.') }}
-                                    @else
-                                        {{ __('Adjust Initial Total or Paid Amount, or record receipts from the Order Details page.') }}
-                                    @endif
-                                </p>
                             </div>
                             <div class="flex flex-wrap items-center gap-3">
                                 <div>
@@ -1021,124 +944,18 @@
                             </div>
                         </div>
 
-                        @if ($hasReceipts)
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="text-2xs font-bold text-gray-600 uppercase">{{ __('Recorded Payment Receipts') }}
-                                        ({{ $order->clientPayments->count() }})</span>
-                                    <a href="{{ route('orders.show', $order) }}"
-                                        class="text-xs font-semibold text-blue-700 hover:underline">
-                                        + {{ __('Record / Manage Payments on Order Page') }} &rarr;
-                                    </a>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                                    @foreach ($order->clientPayments as $pay)
-                                        <div
-                                            class="p-2.5 bg-white rounded-xl border border-blue-100 flex items-center justify-between text-xs">
-                                            <div>
-                                                <div class="font-bold text-gray-800 font-mono">
-                                                    {{ $pay->payment_date?->format('d M Y') ?? '-' }}</div>
-                                                <div class="text-[11px] text-gray-500">{{ $pay->payment_method }}
-                                                </div>
-                                            </div>
-                                            <div class="font-mono font-bold text-emerald-700">BDT
-                                                {{ number_format($pay->amount) }}</div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endif
-
-                        <!-- Live Calculation Bar & Next Due Date -->
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-blue-200 text-xs gap-3 mt-3">
                             <div class="flex flex-wrap items-center gap-4">
                                 <span class="text-gray-600">{{ __('Initial Total:') }} <strong
                                         class="text-blue-950 font-mono font-bold"
-                                        x-text="'BDT ' + (parseFloat(softTotal) || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
+                                        x-text="'BDT ' + (parseFloat(softTotal) || 0).toLocaleString()"></strong></span>
                                 <span class="text-gray-600">{{ __('Total Paid:') }} <strong
                                         class="text-emerald-700 font-mono font-bold"
-                                        x-text="'BDT ' + currentPaid().toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
+                                        x-text="'BDT ' + currentPaid().toLocaleString()"></strong></span>
                                 <span class="text-gray-600">{{ __('Calculated Due:') }} <strong
                                         class="text-rose-600 font-mono font-bold text-sm"
-                                        x-text="'BDT ' + Math.max(0, (parseFloat(softTotal) || 0) - currentPaid()).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"></strong></span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <label
-                                    class="text-2xs font-semibold text-gray-700 uppercase whitespace-nowrap">{{ __('Initial Next Due Pay Date') }}:</label>
-                                <input type="date" name="meta[initial_next_due_date]"
-                                    value="{{ old('meta.initial_next_due_date', $meta['initial_next_due_date'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'"
-                                    class="text-xs rounded-lg border-gray-300 focus:ring-blue-500 py-1 px-2 font-mono">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Credentials & Links -->
-                    <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3 mt-4">
-                        <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider flex items-center gap-1.5">
-                            <span>🔐</span> {{ __('Admin Credentials & Access Portals') }}
-                        </h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Official Admin Link') }}</label>
-                                <input type="text" name="meta[official_admin_link]"
-                                    value="{{ old('meta.official_admin_link', $meta['official_admin_link'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="https://crm.../admin"
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
-                            </div>
-                            <div>
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Official User ID') }}</label>
-                                <input type="text" name="meta[official_user_id]"
-                                    value="{{ old('meta.official_user_id', $meta['official_user_id'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="admin_user"
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
-                            </div>
-                            <div>
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Official Password') }}</label>
-                                <input type="text" name="meta[official_password]"
-                                    value="{{ old('meta.official_password', $meta['official_password'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="Secret password"
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
-                            </div>
-
-                            <div>
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Client Admin Link') }}</label>
-                                <input type="text" name="meta[client_admin_link]"
-                                    value="{{ old('meta.client_admin_link', $meta['client_admin_link'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="https://client.../wp-admin"
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
-                            </div>
-                            <div>
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Client User ID') }}</label>
-                                <input type="text" name="meta[client_user_id]"
-                                    value="{{ old('meta.client_user_id', $meta['client_user_id'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="client_admin"
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
-                            </div>
-                            <div>
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Client Password') }}</label>
-                                <input type="text" name="meta[client_password]"
-                                    value="{{ old('meta.client_password', $meta['client_password'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="Client secret password"
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
-                            </div>
-
-                            <div class="sm:col-span-3">
-                                <label
-                                    class="block text-2xs font-semibold text-gray-600 uppercase mb-1">{{ __('Client Others User ID & Password') }}</label>
-                                <input type="text" name="meta[client_other_credentials]"
-                                    value="{{ old('meta.client_other_credentials', $meta['client_other_credentials'] ?? '') }}"
-                                    :disabled="orderType !== 'web_software'"
-                                    placeholder="cPanel, DB, Hosting or extra staff credentials..."
-                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                        x-text="'BDT ' + Math.max(0, (parseFloat(softTotal) || 0) - currentPaid()).toLocaleString()"></strong></span>
                             </div>
                         </div>
                     </div>
@@ -1171,7 +988,6 @@
                             class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
                     </div>
 
-                    <!-- Single Clean Dynamic Order Status Dropdown -->
                     <div>
                         <label
                             class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }}
@@ -1179,7 +995,6 @@
 
                         <select name="status" required
                             class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
-                            <!-- Creative Statuses -->
                             <template x-if="orderType === 'creative'">
                                 <optgroup label="Creative Statuses">
                                     @foreach ($creativeStatuses as $st)
@@ -1189,7 +1004,6 @@
                                 </optgroup>
                             </template>
 
-                            <!-- Ads Campaign Statuses -->
                             <template x-if="orderType === 'ads'">
                                 <optgroup label="Ads Statuses">
                                     @foreach ($adsStatuses as $st)
@@ -1199,7 +1013,6 @@
                                 </optgroup>
                             </template>
 
-                            <!-- Website & Software Statuses -->
                             <template x-if="orderType === 'web_software'">
                                 <optgroup label="Software & Web Statuses">
                                     @foreach ($softStatuses as $st)
@@ -1279,6 +1092,17 @@
                 orderType: @json($currentOrderType),
                 typeUnlocked: @json($currentOrderType !== ($order->order_type ?? 'creative')),
                 orderTitle: @json(old('title', $order->title)),
+                serviceCategory: @json($selectedCategory ?? 'Video Edit'),
+                providerWhatsapp: @json(old('meta.service_provider_whatsapp', $meta['service_provider_whatsapp'] ?? '')),
+
+                onEditorSelect(event) {
+                    const selectedOption = event.target.selectedOptions[0];
+                    if (selectedOption && selectedOption.dataset.whatsapp) {
+                        this.providerWhatsapp = selectedOption.dataset.whatsapp;
+                    } else {
+                        this.providerWhatsapp = '';
+                    }
+                },
 
                 typeLabel(type) {
                     if (type === 'creative') return 'Creative Order';
@@ -1315,7 +1139,6 @@
                     }
                 },
 
-                // Client live search
                 initialCustomers: allCustomers,
                 searchResults: allCustomers,
                 selectedCustomer: preselected || null,
@@ -1325,13 +1148,11 @@
                 searchTimer: null,
                 searchAbortController: null,
 
-                // Totals & Paid state (synced across tabs from order's saved amount)
                 creativeTotal: initialTotal,
                 adsTotalAmount: initialTotal,
                 softTotal: initialTotal,
                 manualPaid: {{ $initialPaid }},
 
-                // Ads calculations
                 adsTotalDays: {{ is_numeric(old('meta.total_days', $meta['total_days'] ?? null)) ? floatval(old('meta.total_days', $meta['total_days'])) : 'null' }},
                 adsPreviousDollar: {{ floatval(old('meta.previous_dollar', $meta['previous_dollar'] ?? 0)) }},
                 adsRunningDollar: {{ floatval(old('meta.running_dollar', $meta['running_dollar'] ?? 0)) }},

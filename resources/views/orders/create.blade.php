@@ -78,53 +78,6 @@
                 <input type="hidden" name="customer_id" :value="selectedCustomer ? selectedCustomer.id : ''" required>
 
                 <!-- Selected Customer Preview Card -->
-                {{-- <template x-if="selectedCustomer">
-                    <div
-                        class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-                                <span x-text="(selectedCustomer.name || '?').charAt(0)"></span>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h4 class="font-bold text-emerald-950 text-sm" x-text="selectedCustomer.name"></h4>
-                                    <span
-                                        class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-200/60 text-emerald-900"
-                                        x-text="selectedCustomer.customer_code"></span>
-                                    <template x-if="selectedCustomer.badge">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold"
-                                            :class="selectedCustomer.type === 'lead' ? 'bg-amber-100 text-amber-800' :
-                                                'bg-emerald-100 text-emerald-800'"
-                                            x-text="selectedCustomer.badge"></span>
-                                    </template>
-                                </div>
-                                <div class="text-xs text-emerald-800 flex flex-wrap items-center gap-2 mt-0.5">
-                                    <template x-if="selectedCustomer.company_name">
-                                        <span x-text="selectedCustomer.company_name + ' &bull;'"></span>
-                                    </template>
-                                    <template x-if="selectedCustomer.phone">
-                                        <span class="font-mono font-semibold"
-                                            x-text="'📞 ' + selectedCustomer.phone"></span>
-                                    </template>
-                                    <template x-if="selectedCustomer.whatsapp">
-                                        <span
-                                            class="inline-flex items-center gap-1 font-mono font-bold text-emerald-700">
-                                            <span>💬 WhatsApp:</span>
-                                            <span x-text="selectedCustomer.whatsapp"></span>
-                                        </span>
-                                    </template>
-                                </div>
-                            </div>
-                        </div>
-                        <button type="button" @click="clearCustomer()"
-                            class="px-3 py-1.5 bg-white border border-gray-200 hover:bg-rose-50 hover:border-rose-300 text-rose-600 rounded-lg text-xs font-semibold transition">
-                            {{ __('Change Client') }}
-                        </button>
-                    </div>
-                </template> --}}
-
-                <!-- Selected Customer Preview Card -->
                 <template x-if="selectedCustomer">
                     <div
                         class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -162,10 +115,7 @@
                                         </span>
                                     </template>
 
-
-                                    <!-- ========================================== -->
-                                    <!-- CLIENT TEMPERATURE BADGE & SELECTOR        -->
-                                    <!-- ========================================== -->
+                                    <!-- CLIENT TEMPERATURE BADGE & SELECTOR -->
                                     <template x-if="selectedCustomer.lead_id">
                                         <div
                                             class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-amber-300 shadow-2xs">
@@ -315,11 +265,12 @@
 
                         <!-- Creative Services Category -->
                         <div x-show="orderType === 'creative'">
-                            <select name="service_category" :disabled="orderType !== 'creative'"
+                            <select name="service_category" x-model="serviceCategory"
+                                :disabled="orderType !== 'creative'"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
                                 <optgroup label="Creative Services">
                                     @foreach (['Video Edit', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Others Work'] as $cat)
-                                        <option value="{{ $cat }}" @selected(old('service_category') === $cat)>
+                                        <option value="{{ $cat }}" @selected(old('service_category', 'Video Edit') === $cat)>
                                             {{ $cat }}</option>
                                     @endforeach
                                 </optgroup>
@@ -359,23 +310,69 @@
                 <!-- ========================================== -->
                 <div x-show="orderType === 'creative'" class="space-y-4 pt-2">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Service Provider') }}</label>
-                            <input type="text" name="meta[service_provider]"
-                                value="{{ old('meta.service_provider') }}" :disabled="orderType !== 'creative'"
-                                placeholder="e.g. Mahfuz, Jahid Hasan"
-                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
-                        </div>
 
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">🟢
-                                {{ __('Service Provider WhatsApp') }}</label>
-                            <input type="number" name="meta[service_provider_whatsapp]"
-                                value="{{ old('meta.service_provider_whatsapp') }}"
-                                :disabled="orderType !== 'creative'" placeholder="e.g. 017XXXXXXXX / 9665XXXXXXX"
-                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
-                        </div>
+                        <!-- CONDITION A: যখন Service Category === 'Video Edit' হবে -->
+                        <template x-if="serviceCategory === 'Video Edit'">
+                            <div class="contents">
+                                <!-- Video Editor Dropdown -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        {{ __('Service Provider (Video Editor)') }}
+                                    </label>
+                                    <select name="meta[service_provider]" :disabled="orderType !== 'creative'"
+                                        @change="onEditorSelect($event)"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-semibold">
+                                        <option value="">{{ __('Select Video Editor') }}</option>
+                                        @php
+                                            $activeEditors = \App\Models\VideoEditor::where('status', 'active')->get();
+                                        @endphp
+                                        @foreach ($activeEditors as $editor)
+                                            <option value="{{ $editor->name }}"
+                                                data-whatsapp="{{ $editor->whatsapp }}" @selected(old('meta.service_provider') === $editor->name)>
+                                                🎬 {{ $editor->name }} (Rate: BDT {{ $editor->rate }}/s)
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                <!-- Auto-filled Video Editor WhatsApp -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        🟢 {{ __('Service Provider WhatsApp') }}
+                                    </label>
+                                    <input type="text" name="meta[service_provider_whatsapp]"
+                                        x-model="providerWhatsapp" :disabled="orderType !== 'creative'"
+                                        placeholder="e.g. 017XXXXXXXX / 9665XXXXXXX"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono bg-gray-50">
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- CONDITION B: যখন Service Category !== 'Video Edit' (অন্যান্য ক্যাটাগরির জন্য নরমাল ইনপুট) -->
+                        <template x-if="serviceCategory !== 'Video Edit'">
+                            <div class="contents">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        {{ __('Service Provider') }}
+                                    </label>
+                                    <input type="text" name="meta[service_provider]"
+                                        value="{{ old('meta.service_provider') }}"
+                                        :disabled="orderType !== 'creative'" placeholder="e.g. Mahfuz, Jahid Hasan"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                                        🟢 {{ __('Service Provider WhatsApp') }}
+                                    </label>
+                                    <input type="text" name="meta[service_provider_whatsapp]"
+                                        value="{{ old('meta.service_provider_whatsapp') }}"
+                                        :disabled="orderType !== 'creative'"
+                                        placeholder="e.g. 017XXXXXXXX / 9665XXXXXXX"
+                                        class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                                </div>
+                            </div>
+                        </template>
 
                         <div>
                             <label
@@ -1233,6 +1230,16 @@
                 orderType: @json($oldOrderType),
                 orderTitle: @json(old('title', $preselectedQuotation?->title ?? '')),
                 serviceCategory: @json(old('service_category', 'Video Edit')),
+                providerWhatsapp: @json(old('meta.service_provider_whatsapp', '')),
+
+                onEditorSelect(event) {
+                    const selectedOption = event.target.selectedOptions[0];
+                    if (selectedOption && selectedOption.dataset.whatsapp) {
+                        this.providerWhatsapp = selectedOption.dataset.whatsapp;
+                    } else {
+                        this.providerWhatsapp = '';
+                    }
+                },
 
                 // Customer live search state
                 initialCustomers: allCustomers,
@@ -1379,6 +1386,7 @@
                     }
                     return 0;
                 },
+
                 tempUpdating: false,
                 async updateLeadTemp(customer) {
                     if (!customer || !customer.lead_id) return;
@@ -1409,7 +1417,6 @@
                         this.tempUpdating = false;
                     }
                 },
-
             };
         }
     </script>
