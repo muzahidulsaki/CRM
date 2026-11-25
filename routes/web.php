@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\VideoEditorController;
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -114,6 +115,17 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
 
     // Employees (Team Management & Financial Ledger)
     Route::resource('employees', \App\Http\Controllers\EmployeeController::class);
+
+
+    // Video Editors Management (Single Routes)
+    Route::get('/video-editors', [VideoEditorController::class, 'index'])->name('video-editors.index');
+    Route::get('/video-editors/create', [VideoEditorController::class, 'create'])->name('video-editors.create');
+    Route::post('/video-editors', [VideoEditorController::class, 'store'])->name('video-editors.store');
+    Route::get('/video-editors/{videoEditor}/edit', [VideoEditorController::class, 'edit'])->name('video-editors.edit');
+    Route::put('/video-editors/{videoEditor}', [VideoEditorController::class, 'update'])->name('video-editors.update');
+    Route::delete('/video-editors/{videoEditor}', [VideoEditorController::class, 'destroy'])->name('video-editors.destroy');
+
+
 
     // Employee Daily Reports (Accountability & Progress Tracking)
     Route::post('/daily-reports/{dailyReport}/feedback', [\App\Http\Controllers\EmployeeDailyReportController::class, 'feedback'])->name('daily-reports.feedback');

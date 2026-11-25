@@ -19,6 +19,8 @@ class Order extends Model
         'lead_id',
         'sales_person_id',
         'project_manager_id',
+        'video_editor_id',       // 👈 নতুন যুক্ত হলো
+        'editor_payable_amount', // 👈 নতুন যুক্ত হলো
         'service_category',
         'order_type',
         'order_source',
@@ -46,6 +48,7 @@ class Order extends Model
         'total_amount' => 'decimal:2',
         'paid_amount' => 'decimal:2',
         'due_amount' => 'decimal:2',
+        'editor_payable_amount' => 'decimal:2', // 👈 নতুন যুক্ত হলো
         'attachments' => 'array',
         'meta' => 'array',
     ];
@@ -112,6 +115,11 @@ class Order extends Model
         return $this->belongsTo(User::class, 'project_manager_id');
     }
 
+    public function videoEditor(): BelongsTo
+    {
+        return $this->belongsTo(VideoEditor::class, 'video_editor_id'); // 👈 নতুন রিলেশনশিপ
+    }
+
     public function project(): HasOne
     {
         return $this->hasOne(Project::class);
@@ -131,7 +139,6 @@ class Order extends Model
     {
         return match ($this->status) {
             'Confirmed' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400',
-            
             'Working' => 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400',
             'Under Review' => 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
             'Completed' => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
