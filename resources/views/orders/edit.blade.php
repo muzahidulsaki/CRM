@@ -921,53 +921,9 @@
                                 :disabled="orderType !== 'web_software'" placeholder="Customizer / PM Name"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
                         </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Domain / Live URL') }}</label>
-                            <input type="text" name="meta[domain]"
-                                value="{{ old('meta.domain', $meta['domain'] ?? '') }}"
-                                :disabled="orderType !== 'web_software'" placeholder="https://clientdomain.com"
-                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
-                            <input type="text" name="meta[webmail_link]"
-                                value="{{ old('meta.webmail_link', $meta['webmail_link'] ?? '') }}"
-                                :disabled="orderType !== 'web_software'" placeholder="https://webmail.domain.com"
-                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
-                            <input type="email" name="meta[webmail_address]"
-                                value="{{ old('meta.webmail_address', $meta['webmail_address'] ?? '') }}"
-                                :disabled="orderType !== 'web_software'" placeholder="info@domain.com"
-                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
-                        </div>
-
-                        <div class="lg:col-span-2">
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
-                            <input type="text" name="meta[webmail_password]"
-                                value="{{ old('meta.webmail_password', $meta['webmail_password'] ?? '') }}"
-                                :disabled="orderType !== 'web_software'" placeholder="Webmail password"
-                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
-                        </div>
-
-                        <div class="sm:col-span-2 lg:col-span-2">
-                            <label
-                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
-                            <input type="email" name="meta[webmail_recovery_mail]"
-                                value="{{ old('meta.webmail_recovery_mail', $meta['webmail_recovery_mail'] ?? '') }}"
-                                :disabled="orderType !== 'web_software'" placeholder="recovery@gmail.com"
-                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
-                        </div>
                     </div>
 
+                    <!-- Software & Web Financials -->
                     <div class="p-5 bg-blue-50/50 rounded-2xl border border-blue-200 space-y-4 mt-4">
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-200 pb-3">
@@ -1009,6 +965,94 @@
                                 <span class="text-gray-600">{{ __('Calculated Due:') }} <strong
                                         class="text-rose-600 font-mono font-bold text-sm"
                                         x-text="'BDT ' + Math.max(0, (parseFloat(softTotal) || 0) - currentPaid()).toLocaleString()"></strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Domain & Webmail Credentials (Separate Section) -->
+                    <div class="p-5 bg-blue-50/30 rounded-2xl border border-blue-200 space-y-4 mt-4">
+                        <h4 class="text-xs font-bold text-blue-950 uppercase tracking-wider flex items-center gap-1.5">
+                            <span>🌐</span> {{ __('Domain & Webmail Credentials') }}
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Domain / Live URL') }}</label>
+                                <input type="text" name="meta[domain]"
+                                    value="{{ old('meta.domain', $meta['domain'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="https://clientdomain.com"
+                                    class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
+                                <input type="text" name="meta[webmail_link]"
+                                    value="{{ old('meta.webmail_link', $meta['webmail_link'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="https://webmail.domain.com"
+                                    class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
+                                <input type="email" name="meta[webmail_address]"
+                                    value="{{ old('meta.webmail_address', $meta['webmail_address'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="info@domain.com"
+                                    class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
+                                <input type="text" name="meta[webmail_password]"
+                                    value="{{ old('meta.webmail_password', $meta['webmail_password'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="Webmail password"
+                                    class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
+                                <input type="email" name="meta[webmail_recovery_mail]"
+                                    value="{{ old('meta.webmail_recovery_mail', $meta['webmail_recovery_mail'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="recovery@gmail.com"
+                                    class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Credentials & Access Portals -->
+                    <div class="p-5 bg-gray-50 rounded-2xl border border-gray-200 space-y-4 mt-4">
+                        <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider flex items-center gap-1.5">
+                            <span>🔐</span> {{ __('Admin Credentials & Access Portals') }}
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official Admin Link') }}</label>
+                                <input type="text" name="meta[official_admin_link]" value="{{ old('meta.official_admin_link', $meta['official_admin_link'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="https://crm.../admin" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official User ID') }}</label>
+                                <input type="text" name="meta[official_user_id]" value="{{ old('meta.official_user_id', $meta['official_user_id'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="admin_user" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official Password') }}</label>
+                                <input type="text" name="meta[official_password]" value="{{ old('meta.official_password', $meta['official_password'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="Secret password" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Admin Link') }}</label>
+                                <input type="text" name="meta[client_admin_link]" value="{{ old('meta.client_admin_link', $meta['client_admin_link'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="https://client.../wp-admin" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client User ID') }}</label>
+                                <input type="text" name="meta[client_user_id]" value="{{ old('meta.client_user_id', $meta['client_user_id'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="client_admin" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Password') }}</label>
+                                <input type="text" name="meta[client_password]" value="{{ old('meta.client_password', $meta['client_password'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="Client secret password" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Others User ID & Password') }}</label>
+                                <input type="text" name="meta[client_other_credentials]" value="{{ old('meta.client_other_credentials', $meta['client_other_credentials'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="cPanel, DB, Hosting or extra staff credentials..." class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
                         </div>
                     </div>
