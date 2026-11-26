@@ -700,6 +700,7 @@ class OrderController extends Controller
         $request->validate([
             'customer_id' => ['required', 'exists:customers,id'],
             'title' => ['required', 'string', 'max:255'],
+            'order_source' => ['required', 'string', 'max:100'],
             'service_category' => ['required', 'string'],
             'total_amount' => ['required', 'numeric', 'min:0'],
             'paid_amount' => ['nullable', 'numeric', 'min:0'],
@@ -795,57 +796,8 @@ class OrderController extends Controller
             'meta' => $meta,
         ]);
 
-        // 🎬 Video Editor Ledger Sync on Store (নতুন এক্সেল কলামসহ)
-        if ($orderType === 'creative' && $request->input('service_category') === 'Video Edit') {
-            $editorName = $meta['service_provider'] ?? null;
-            $videoSeconds = intval($meta['second'] ?? 0);
-
-            if ($editorName && $videoSeconds > 0) {
-                $editor = \App\Models\VideoEditor::where('name', $editorName)->first();
-                if ($editor) {
-                    $ratePerSec = floatval($editor->rate);
-
-                    $isReceivable = in_array($requestedStatus, ['Delivery', 'Delivered', 'Delay', 'Closed']);
-
-                    $pendingSec = $isReceivable ? 0 : $videoSeconds;
-                    $receivableSec = $isReceivable ? $videoSeconds : 0;
-
-                    $pendingAmt = round($pendingSec * $ratePerSec, 2);
-                    $receivableAmt = round($receivableSec * $ratePerSec, 2);
-
-                    $prevLedger = \App\Models\VideoEditorLedger::where('video_editor_id', $editor->id)->latest('id')->first();
-                    $prevBalance = $prevLedger ? floatval($prevLedger->net_balance) : 0.00;
-                    $totalBalance = round($prevBalance + $receivableAmt, 2);
-                    $netBalance = max(0, $totalBalance);
-
-                    $customer = $order->customer;
-
-                    \App\Models\VideoEditorLedger::create([
-                        'ledger_code' => 'VEL-' . date('Y') . '-' . str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT),
-                        'video_editor_id' => $editor->id,
-                        'order_id' => $order->id,
-                        'month_year' => date('Y-m'),
-                        'ledger_date' => $order->order_date ?? now()->toDateString(),
-                        'per_second_rate' => $ratePerSec,
-                        'order_status' => $requestedStatus,
-                        'start_date' => $startDate,
-                        'complete_date' => $expectedDelivery,
-                        'project_name' => $order->title,
-                        'client_whatsapp' => $customer->whatsapp ?? $customer->phone ?? null,
-                        'pending_second' => $pendingSec,
-                        'receivable_second' => $receivableSec,
-                        'pending_amount' => $pendingAmt,
-                        'receivable_amount' => $receivableAmt,
-                        'prev_balance' => $prevBalance,
-                        'total_balance' => $totalBalance,
-                        'pay_amount' => 0.00,
-                        'net_balance' => $netBalance,
-                        'created_by' => auth()->id() ?? 1,
-                        'notes' => "Auto ledger entry for Order #{$order->order_code}",
-                    ]);
-                }
-            }
-        }
+        // 🎬 Video Editor Ledger Sync (accurate Prev Balance & month_year)
+        $this->syncVideoEditorLedger($order);
 
         if (!empty($validPayments)) {
             $financeService = app(\App\Services\FinanceService::class);
@@ -1093,6 +1045,7 @@ class OrderController extends Controller
             'customer_id' => ['required', 'exists:customers,id'],
             'order_type' => ['required', 'in:creative,ads,web_software'],
             'title' => ['required', 'string', 'max:255'],
+            'order_source' => ['required', 'string', 'max:100'],
             'service_category' => ['required', 'string', 'max:100'],
             'total_amount' => ['required', 'numeric', 'min:0'],
             'paid_amount' => ['nullable', 'numeric', 'min:0'],
@@ -1139,6 +1092,7 @@ class OrderController extends Controller
             'customer_id' => $validated['customer_id'],
             'order_type' => $orderType,
             'title' => $validated['title'],
+            'order_source' => $validated['order_source'],
             'service_category' => $validated['service_category'],
             'total_amount' => $total,
             'paid_amount' => $paid,
@@ -1153,64 +1107,9 @@ class OrderController extends Controller
             'meta' => $meta,
         ]);
 
-        // 🎬 Video Editor Ledger Sync on Update (নতুন এক্সেল কলামসহ)
-        if ($orderType === 'creative' && $validated['service_category'] === 'Video Edit') {
-            $editorName = $meta['service_provider'] ?? null;
-            $videoSeconds = intval($meta['second'] ?? 0);
-
-            if ($editorName && $videoSeconds > 0) {
-                $editor = \App\Models\VideoEditor::where('name', $editorName)->first();
-                if ($editor) {
-                    $ratePerSec = floatval($editor->rate);
-
-                    $isReceivable = in_array($validated['status'], ['Delivery', 'Delivered', 'Delay', 'Closed']);
-                    $pendingSec = $isReceivable ? 0 : $videoSeconds;
-                    $receivableSec = $isReceivable ? $videoSeconds : 0;
-
-                    $pendingAmt = round($pendingSec * $ratePerSec, 2);
-                    $receivableAmt = round($receivableSec * $ratePerSec, 2);
-
-                    $prevLedger = \App\Models\VideoEditorLedger::where('video_editor_id', $editor->id)
-                        ->where('order_id', '!=', $order->id)
-                        ->latest('id')
-                        ->first();
-                    $prevBalance = $prevLedger ? floatval($prevLedger->net_balance) : 0.00;
-                    $totalBalance = round($prevBalance + $receivableAmt, 2);
-                    $netBalance = max(0, $totalBalance);
-
-                    $customer = $order->customer;
-
-                    \App\Models\VideoEditorLedger::updateOrCreate(
-                        ['order_id' => $order->id],
-                        [
-                            'ledger_code' => 'VEL-' . date('Y') . '-' . str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT),
-                            'video_editor_id' => $editor->id,
-                            'month_year' => date('Y-m'),
-                            'ledger_date' => $order->order_date ?? now()->toDateString(),
-                            'per_second_rate' => $ratePerSec,
-                            'order_status' => $validated['status'],
-                            'start_date' => $startDate,
-                            'complete_date' => $expectedDelivery,
-                            'project_name' => $order->title,
-                            'client_whatsapp' => $customer->whatsapp ?? $customer->phone ?? null,
-                            'pending_second' => $pendingSec,
-                            'receivable_second' => $receivableSec,
-                            'pending_amount' => $pendingAmt,
-                            'receivable_amount' => $receivableAmt,
-                            'prev_balance' => $prevBalance,
-                            'total_balance' => $totalBalance,
-                            'net_balance' => $netBalance,
-                            'created_by' => auth()->id() ?? 1,
-                            'notes' => "Updated ledger for Order #{$order->order_code}",
-                        ]
-                    );
-                }
-            } else {
-                \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
-            }
-        } else {
-            \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
-        }
+        // 🎬 Video Editor Ledger Sync (accurate Prev Balance, month_year & Paid status)
+        $order->refresh();
+        $this->syncVideoEditorLedger($order);
 
         ActivityLog::log(
             action: 'order_updated',
@@ -1246,6 +1145,9 @@ class OrderController extends Controller
         $order->status = $request->input('status');
         $order->save();
 
+        // 🎬 Video Editor Ledger Sync on quick status change
+        $this->syncVideoEditorLedger($order);
+
         ActivityLog::log(
             action: 'order_status_updated',
             description: "Order {$order->order_code} status: '{$old}' -> '{$order->status}'",
@@ -1259,6 +1161,10 @@ class OrderController extends Controller
     public function destroy(Order $order): RedirectResponse
     {
         $code = $order->order_code;
+
+        // 🎬 অর্ডার ডিলিট হলে ওই অর্ডারের ভিডিও এডিটর লেজার এন্ট্রিও ডিলিট করা
+        \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
+
         $order->delete();
 
         ActivityLog::log(
@@ -1271,7 +1177,6 @@ class OrderController extends Controller
         return redirect()->route('orders.index')
             ->with('success', "Order {$code} deleted successfully.");
     }
-
 
     public function recordRefund(Request $request, Order $order): RedirectResponse
     {
@@ -1326,5 +1231,89 @@ class OrderController extends Controller
         }
 
         return response()->json(['success' => false, 'message' => 'Lead not found.'], 404);
+    }
+
+    /**
+     * Sync an Order's Video Edit data with the video_editor_ledgers table.
+     */
+    private function syncVideoEditorLedger(Order $order): void
+    {
+        $meta = $order->meta ?? [];
+
+        if ($order->order_type !== 'creative' || $order->service_category !== 'Video Edit') {
+            \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
+            return;
+        }
+
+        $editorName   = $meta['service_provider'] ?? null;
+        $videoSeconds = intval($meta['second'] ?? 0);
+
+        if (!$editorName || $videoSeconds <= 0) {
+            \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
+            return;
+        }
+
+        $editor = \App\Models\VideoEditor::where('name', $editorName)->first();
+        if (!$editor) {
+            return;
+        }
+
+        $ratePerSec    = floatval($editor->rate);
+        $isReceivable  = in_array($order->status, ['Delivery', 'Delivered', 'Delay', 'Closed']);
+        $pendingSec    = $isReceivable ? 0 : $videoSeconds;
+        $receivableSec = $isReceivable ? $videoSeconds : 0;
+
+        $pendingAmt    = round($pendingSec * $ratePerSec, 2);
+        $receivableAmt = round($receivableSec * $ratePerSec, 2);
+
+        // ওই অর্ডার বাদে এডিটরের বর্তমান মোট আনপেইড বকেয়া (Prev Balance)
+        $prevBalance = max(0, round(
+            floatval(\App\Models\VideoEditorLedger::where('video_editor_id', $editor->id)
+                ->where('order_id', '!=', $order->id)
+                ->selectRaw('COALESCE(SUM(receivable_amount - pay_amount), 0) as due')
+                ->value('due') ?? 0),
+            2
+        ));
+
+        $existingLedger = \App\Models\VideoEditorLedger::where('order_id', $order->id)->first();
+        $existingPaid   = $existingLedger ? floatval($existingLedger->pay_amount) : 0.00;
+        $ledgerDate     = $order->order_date ? \Carbon\Carbon::parse($order->order_date)->toDateString() : now()->toDateString();
+        $monthYear      = \Carbon\Carbon::parse($ledgerDate)->format('Y-m');
+
+        $totalBalance = round($prevBalance + $receivableAmt, 2);
+        $netBalance   = max(0, round($totalBalance - $existingPaid, 2));
+
+        // আগে থেকেই ফুল পেইড থাকলে Paid স্ট্যাটাস ধরে রাখা
+        $ledgerStatus = ($existingPaid > 0 && $receivableAmt > 0 && $existingPaid >= $receivableAmt)
+            ? 'Paid'
+            : $order->status;
+
+        $customer = $order->customer;
+
+        \App\Models\VideoEditorLedger::updateOrCreate(
+            ['order_id' => $order->id],
+            [
+                'ledger_code'       => $existingLedger?->ledger_code ?? ('VEL-' . date('Y') . '-' . str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT)),
+                'video_editor_id'   => $editor->id,
+                'month_year'        => $monthYear,
+                'ledger_date'       => $ledgerDate,
+                'per_second_rate'   => $ratePerSec,
+                'order_status'      => $ledgerStatus,
+                'start_date'        => $order->start_date,
+                'complete_date'     => $order->expected_delivery_date,
+                'project_name'      => $order->title,
+                'client_whatsapp'   => $customer->whatsapp ?? $customer->phone ?? null,
+                'pending_second'    => $pendingSec,
+                'receivable_second' => $receivableSec,
+                'pending_amount'    => $pendingAmt,
+                'receivable_amount' => $receivableAmt,
+                'prev_balance'      => $prevBalance,
+                'total_balance'     => $totalBalance,
+                'pay_amount'        => $existingPaid,
+                'net_balance'       => $netBalance,
+                'created_by'        => $existingLedger?->created_by ?? (auth()->id() ?? 1),
+                'notes'             => $existingLedger?->notes ?? "Auto ledger entry for Order #{$order->order_code}",
+            ]
+        );
     }
 }

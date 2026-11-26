@@ -127,8 +127,8 @@
                                                 <option value="Hot">Hot</option>
                                                 <option value="Warm">Warm</option>
                                                 <option value="Cold">Cold</option>
-                                                <option value="Won">Won</option>
-                                                <option value="Won Hot">Won Hot</option>
+                                                <option value="Won">Win</option>
+                                                <option value="Win Hot">Win Hot</option>
                                             </select>
                                             <span x-show="tempUpdating"
                                                 class="text-[10px] text-indigo-600 font-semibold">Updating...</span>
@@ -248,7 +248,7 @@
                 <input type="hidden" name="paid_amount" :value="currentPaid()">
 
                 <!-- Common Title & Category -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
                         <label
                             class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Title / Project Name') }}
@@ -256,6 +256,22 @@
                         <input type="text" name="title" required x-model="orderTitle"
                             placeholder="e.g. Promotional Video for Moonway Tour"
                             class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <!-- New Dropdown: Order / Client Source -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                            {{ __('Order Source') }} <span class="text-rose-500">*</span>
+                        </label>
+                        <select name="order_source" required
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">{{ __('Select Source') }}</option>
+                            @foreach (['PS Ads', 'PSC Ads', 'Repeat', 'Referral', 'Linkedin', 'Google', 'Facebook', 'YouTube', 'Office Contact', 'Local', 'Others'] as $source)
+                                <option value="{{ $source }}" @selected(old('order_source') === $source)>
+                                    {{ $source }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <div>
