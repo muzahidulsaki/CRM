@@ -34,30 +34,43 @@ class Expense extends Model
     ];
 
     public const CATEGORIES = [
+        'PS Emp Salary',
+        'PS Adv Salary',
+        'PS commission',
+        'PSC Emp Salary',
+        'PSC Adv Salary',
+        'PSC commission',
+        'VE Salary',
         'Office Rent',
         'Internet',
         'Electricity',
-        'VPS/Server',
-        'Hosting',
-        'Domain',
-        'Software/Tools',
-        'Advertising',
-        'Marketing',
+        'Hosting BD',
+        'Hosting OM',
+        'Domain Buy',
+        'AI Tools',
+        'Meta Ads $',
+        'Google Ads $',
+        'YouTube Ads $',
+        'Linkedin Ads $',
+        'Clintes Ads $',
+        'Markating',
         'Office Supplies',
-        'Travel',
-        'Employee Salary',
-        'Contractual Payment',
-        'Other'
+        'IT Equipmemt',
+        'Like Follower',
+        'Ready Web',
+        'Transport',
+        'Entertainment',
+        'Mobile Bill',
+        'Others Cost'
     ];
 
     public const METHODS = [
         'Cash',
-        'Bank Transfer',
+        'Bank',
         'bKash',
         'Nagad',
         'Rocket',
-        'Card',
-        'Other'
+        'Others'
     ];
 
     public function paidBy()
@@ -67,7 +80,7 @@ class Expense extends Model
 
     public function getStatusBadgeColorAttribute(): string
     {
-        return match($this->status) {
+        return match ($this->status) {
             'Paid' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
             'Pending' => 'bg-amber-100 text-amber-800 border-amber-300',
             'Overdue' => 'bg-rose-100 text-rose-800 border-rose-300',

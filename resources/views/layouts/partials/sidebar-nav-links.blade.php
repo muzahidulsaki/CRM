@@ -234,31 +234,31 @@
                     </a>
                 </li>
 
-             <!-- 1. Video Editors Menu -->
-<li>
-    <a href="{{ route('video-editors.index') }}"
-        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.index') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
-        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
-            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
-        <span>{{ __('Video Editors') }}</span>
-    </a>
-</li>
+                <!-- 1. Video Editors Menu -->
+                <li>
+                    <a href="{{ route('video-editors.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.index') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+                        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span>{{ __('Video Editors') }}</span>
+                    </a>
+                </li>
 
-<!-- 2. Video Editor Ledger Menu -->
-<li>
-    <a href="{{ route('video-editors.ledgers.index') }}"
-        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.ledgers.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
-        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
-            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V5.257c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z" />
-        </svg>
-        <span>{{ __('Video Editor Ledger') }}</span>
-    </a>
-</li>
+                <!-- 2. Video Editor Ledger Menu -->
+                <li>
+                    <a href="{{ route('video-editors.ledgers.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-editors.ledgers.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+                        <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V5.257c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z" />
+                        </svg>
+                        <span>{{ __('Video Editor Ledger') }}</span>
+                    </a>
+                </li>
 
 
                 @if (Auth::user()->isAdmin() || Auth::user()->hasRole('project_manager'))
@@ -334,7 +334,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6H2.25m0 0v8.25m0-8.25h16.5m0 0h1.5A2.25 2.25 0 0122.5 8.25v10.5A2.25 2.25 0 0120.25 21H3.75m16.5-16.5V3a1.5 1.5 0 00-1.5-1.5h-13.5A1.5 1.5 0 003.75 3v1.5m16.5 0h-16.5" />
                         </svg>
-                        <span>{{ __('Office Expenses') }}</span>
+                        <span>{{ __('Total Expenses') }}</span>
                     </a>
                 </li>
                 @if (Auth::user()->isAdmin() || Auth::user()->hasRole(['project_manager', 'sales_manager']))

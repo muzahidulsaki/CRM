@@ -772,7 +772,8 @@
                                 <select name="ads_payment_method" :disabled="orderType !== 'ads'"
                                     class="w-full text-sm font-semibold rounded-lg border-gray-300 focus:ring-amber-500">
                                     @foreach (['Cash' => '💵 Cash', 'Bank Transfer' => '🏦 Bank Transfer', 'bKash' => '📱 bKash', 'Nagad' => '📱 Nagad', 'Rocket' => '📱 Rocket'] as $mVal => $mLabel)
-                                        <option value="{{ $mVal }}">order_payments</option>
+                                        <option value="{{ $mVal }}" @selected(old('ads_payment_method', 'Cash') === $mVal)>
+                                            {{ $mLabel }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -929,6 +930,42 @@
                                 :disabled="orderType !== 'web_software'" placeholder="https://clientdomain.com"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
                         </div>
+
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
+                            <input type="text" name="meta[webmail_link]"
+                                value="{{ old('meta.webmail_link', $meta['webmail_link'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'" placeholder="https://webmail.domain.com"
+                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
+                            <input type="email" name="meta[webmail_address]"
+                                value="{{ old('meta.webmail_address', $meta['webmail_address'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'" placeholder="info@domain.com"
+                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
+                            <input type="text" name="meta[webmail_password]"
+                                value="{{ old('meta.webmail_password', $meta['webmail_password'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'" placeholder="Webmail password"
+                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-2">
+                            <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
+                            <input type="email" name="meta[webmail_recovery_mail]"
+                                value="{{ old('meta.webmail_recovery_mail', $meta['webmail_recovery_mail'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'" placeholder="recovery@gmail.com"
+                                class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
+                        </div>
                     </div>
 
                     <div class="p-5 bg-blue-50/50 rounded-2xl border border-blue-200 space-y-4 mt-4">
@@ -988,8 +1025,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                     <div>
-                        <label
-                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Date') }}
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Date') }}
                             <span class="text-rose-500">*</span></label>
                         <input type="date" name="order_date" required
                             value="{{ old('order_date', $order->order_date?->format('Y-m-d')) }}"
@@ -1005,8 +1041,7 @@
                     </div>
 
                     <div>
-                        <label
-                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }}
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }}
                             <span class="text-rose-500">*</span></label>
 
                         <select name="status" required

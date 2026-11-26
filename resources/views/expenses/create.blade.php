@@ -45,7 +45,7 @@
 
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                                Expense Title / Description <span class="text-rose-500">*</span>
+                                Expense Details <span class="text-rose-500">*</span>
                             </label>
                             <input type="text" name="title" value="{{ old('title') }}" required
                                 class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 outline-none"
@@ -82,7 +82,7 @@
 
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                                Paid To / Vendor / Landlord
+                                Paid To
                             </label>
                             <input type="text" name="paid_to" value="{{ old('paid_to') }}"
                                 class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 outline-none"
@@ -93,7 +93,7 @@
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Payment Status</label>
                             <select name="status" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 outline-none">
                                 <option value="Paid" selected>Paid</option>
-                                <option value="Pending">Pending / Unpaid Bill</option>
+                                <option value="Pending"> Unpaid</option>
                             </select>
                         </div>
 
@@ -103,19 +103,20 @@
                             </label>
                             <select name="recurring_frequency" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 outline-none">
                                 <option value="">-- One-time Expense --</option>
-                                <option value="Monthly">Recurring Monthly</option>
-                                <option value="Quarterly">Recurring Quarterly</option>
-                                <option value="Yearly">Recurring Yearly</option>
+                                <option value="Monthly">Monthly</option>
+                                 <option value="Yearly">Yearly</option>
+                                <option value="Initial">Initial</option>
+
                             </select>
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Attach Receipt / Invoice Voucher (Optional)</label>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Attach Receipt</label>
                             <input type="file" name="attachment" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-slate-100 file:font-semibold">
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Notes / Description</label>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Notes</label>
                             <textarea name="notes" rows="2" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 outline-none"
                                 placeholder="Any additional notes or transaction details...">{{ old('notes') }}</textarea>
                         </div>

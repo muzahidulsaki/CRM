@@ -148,7 +148,7 @@
             </script>
         @endif
 
-       <!-- All 8 Due & Payment Breakdown Cards in a Single Line -->
+        <!-- All 8 Due & Payment Breakdown Cards in a Single Line -->
         <div class="grid gap-2 overflow-x-auto pb-1" style="grid-template-columns: repeat(8, minmax(125px, 1fr));">
 
             <!-- 1. Initial Due Card -->
@@ -280,125 +280,120 @@
         </div>
 
 
-        <!-- Filters & Search -->
-        <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
-            <form method="GET" action="{{ route('orders.index') }}"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-                <input type="hidden" name="type" value="{{ $currentType }}">
 
-                <div>
-                    <label
-                        class="block text-xs font-medium text-gray-700 mb-1">{{ __('Search (Order / Client / WhatsApp)') }}</label>
+
+        <!-- Filters & Search (Single Line - Compact Search & Wide Inputs) -->
+        <div class="bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
+            <form method="GET" action="{{ route('orders.index') }}"
+                class="flex flex-wrap xl:flex-nowrap items-end gap-2">
+                <input type="hidden" name="type" value="{{ $currentType }}">
+                @if (request('per_page'))
+                    <input type="hidden" name="per_page" value="{{ request('per_page') }}">
+                @endif
+
+                <!-- 1. Search (Fixed Small Width) -->
+                <div class="w-100 shrink-0">
+                    <label class="block text-[101px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('Search') }}
+                    </label>
                     <input type="text" name="search" value="{{ request('search') }}"
-                        placeholder="{{ __('Order code, client, WhatsApp, title...') }}"
-                        class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-mono">
+                        placeholder="{{ __('Order, client...') }}"
+                        class="w-full text-xs py-1.5 px-2.5 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-mono">
                 </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-gray-700 mb-1">{{ __('Service Category') }}</label>
+                <!-- 2. Service Category (Expanded & Large) -->
+                <div class="flex-1 min-w-[130px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('Category') }}
+                    </label>
                     <select name="category"
-                        class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                        class="w-full text-xs py-1.5 pl-2.5 pr-7 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">{{ __('All Categories') }}</option>
                         @foreach ($serviceCategories as $cat)
-                            <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>
-                                {{ __($cat) }}</option>
+                            <option value="{{ $cat }}" @selected(request('category') == $cat)>
+                                {{ __($cat) }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
 
-                <!-- নতুন সাবস্ক্রিপশন সিস্টেম ফিল্টার -->
-                <div>
-                    <label
-                        class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Subscription System') }}</label>
+                <!-- 3. Order Source (Expanded & Large) -->
+                <div class="flex-1 min-w-[120px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('Source') }}
+                    </label>
+                    <select name="order_source"
+                        class="w-full text-xs py-1.5 pl-2.5 pr-7 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                        <option value="">{{ __('All Sources') }}</option>
+                        @foreach (['PS Ads', 'PSC Ads', 'Repeat', 'Referral', 'Linkedin', 'Google', 'Facebook', 'YouTube', 'Office Contact', 'Local', 'Others'] as $source)
+                            <option value="{{ $source }}" @selected(request('order_source') === $source)>
+                                {{ __($source) }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <!-- 4. Subscription System (Expanded & Large) -->
+                <div class="flex-1 min-w-[135px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('Subscription') }}
+                    </label>
                     <select name="subscription_system"
-                        class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-semibold">
-                        <option value="">{{ __('All Subscription Systems') }}</option>
+                        class="w-full text-xs py-1.5 pl-2.5 pr-7 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-medium">
+                        <option value="">{{ __('All Systems') }}</option>
                         @foreach (['One-Time Payment', 'Monthly Subscription', 'Yearly Subscription'] as $subOpt)
-                            <option value="{{ $subOpt }}"
-                                {{ request('subscription_system') === $subOpt ? 'selected' : '' }}>
-                                {{ __($subOpt) }}</option>
+                            <option value="{{ $subOpt }}" @selected(request('subscription_system') === $subOpt)>
+                                {{ __($subOpt) }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
 
-
-                <div>
-                    <label class="block text-xs font-medium text-gray-700 mb-1">{{ __('Order Status') }}</label>
-                    @php
-                        $availableStatuses = match ($currentType) {
-                            'ads' => ['Pending', 'Pused', 'Active', 'Closed'],
-                            'web_software' => [
-                                'Pending',
-
-                                'Planning/ SRS',
-
-                                'On Hold',
-                                'In Development',
-
-                                'Testing/ QA',
-                                'Customization',
-                                'Client Review',
-                                'Modification',
-
-                                'Delivered',
-                                'Active',
-                                'Deactivated',
-                                'Cancel',
-                                'Support',
-                            ],
-                            'creative' => [
-                                'Pending',
-                                'Working',
-                                'Re-working',
-                                'Pused',
-                                'Complete',
-                                'Delivery',
-                                'Delay',
-                                'Closed',
-                            ],
-                            default => [
-                                'Pending',
-                                'Planning/ SRS',
-                                'In Development',
-                                'Testing/ QA',
-                                'Customization',
-                                'Client Review',
-                                'Modification',
-                                'Working',
-                                'Re-working',
-                                'Pused',
-                                'Complete',
-                                'Delivery',
-                                'Active',
-                                'Deactivated',
-                                'Cancel',
-                                'Delay',
-                                'Closed',
-                                'Support',
-                            ],
-                        };
-                    @endphp
+                <!-- 5. Order Status (Expanded & Large) -->
+                <div class="flex-1 min-w-[120px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('Status') }}
+                    </label>
                     <select name="status"
-                        class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                        class="w-full text-xs py-1.5 pl-2.5 pr-7 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">{{ __('All Statuses') }}</option>
                         @foreach ($availableStatuses as $st)
-                            <option value="{{ $st }}" {{ request('status') == $st ? 'selected' : '' }}>
-                                {{ __($st) }}</option>
+                            <option value="{{ $st }}" @selected(request('status') == $st)>
+                                {{ __($st) }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <!-- 6. From Date (Expanded & Large) -->
+                <div class="flex-1 min-w-[130px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('From Date') }}
+                    </label>
+                    <input type="date" name="from_date" value="{{ request('from_date') }}"
+                        class="w-full text-xs py-1.5 px-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-mono">
+                </div>
+
+                <!-- 7. To Date (Expanded & Large) -->
+                <div class="flex-1 min-w-[130px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('To Date') }}
+                    </label>
+                    <input type="date" name="to_date" value="{{ request('to_date') }}"
+                        class="w-full text-xs py-1.5 px-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-mono">
+                </div>
+
+                <!-- 8. Filter & Reset Buttons -->
+                <div class="flex items-center gap-1.5 shrink-0">
                     <button type="submit"
-                        class="flex-1 py-2 px-4 bg-gray-900 text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition">
+                        class="py-1.5 px-3.5 bg-gray-900 text-white rounded-lg text-xs font-semibold hover:bg-gray-800 transition whitespace-nowrap">
                         {{ __('Filter') }}
                     </button>
 
                     <a href="{{ route('orders.index', ['type' => $currentType]) }}"
-                        class="py-2 px-3 bg-gray-100 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-200 transition">
+                        class="py-1.5 px-3 bg-gray-100 text-gray-600 rounded-lg text-xs font-medium hover:bg-gray-200 transition whitespace-nowrap">
                         {{ __('Reset') }}
                     </a>
-
                 </div>
             </form>
         </div>
@@ -499,21 +494,29 @@
                                         </span>
                                     </td>
 
-                                    <td class="py-3.5 px-4">
+                                  <td class="py-3.5 px-4">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
-                                        <div class="flex items-center gap-1 mt-0.5">
-                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                            <!-- Service Category Badge -->
+                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
+
+                                            <!-- Order Source Badge (NEW) -->
+                                            @if (!empty($order->order_source))
+                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                    🏷️ {{ $order->order_source }}
+                                                </span>
+                                            @endif
+
+                                            <!-- Order Type Badge -->
                                             @if ($order->order_type && $order->order_type !== 'standard')
-                                                <span
-                                                    class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
                                                     {{ $order->order_type }}
                                                 </span>
                                             @endif
                                         </div>
                                     </td>
-
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
                                     <td class="py-3.5 px-4 whitespace-nowrap">
                                         @if ($order->customer)
@@ -577,12 +580,30 @@
                                         @endif
                                     </td>
 
-                                    <td class="py-3 px-3">
-                                        <div class="font-semibold text-gray-900 whitespace-nowrap">
-                                            {{ $order->service_category }}</div>
-                                        <div class="text-2xs text-gray-500 truncate max-w-[160px]">
-                                            {{ $order->title }}</div>
+                                  <td class="py-3.5 px-4">
+                                        <div class="font-semibold text-gray-800">{{ $order->title }}</div>
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                            <!-- Service Category Badge -->
+                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
+                                                {{ __($order->service_category) }}
+                                            </span>
+
+                                            <!-- Order Source Badge (NEW) -->
+                                            @if (!empty($order->order_source))
+                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                    🏷️ {{ $order->order_source }}
+                                                </span>
+                                            @endif
+
+                                            <!-- Order Type Badge -->
+                                            @if ($order->order_type && $order->order_type !== 'standard')
+                                                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                    {{ $order->order_type }}
+                                                </span>
+                                            @endif
+                                        </div>
                                     </td>
+
                                     <td class="py-3 px-3 whitespace-nowrap">
                                         <span
                                             class="px-2 py-0.5 rounded-full text-2xs font-bold {{ $badgeColor($scriptSt) }}">
@@ -756,13 +777,27 @@
                                         </span>
                                     </td>
 
-                                    <!-- 3. Order Name & Category -->
-                                    <td class="py-3.5 px-4">
+                                  <td class="py-3.5 px-4">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
-                                        <div class="flex items-center gap-1 mt-0.5">
-                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                            <!-- Service Category Badge -->
+                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
+
+                                            <!-- Order Source Badge (NEW) -->
+                                            @if (!empty($order->order_source))
+                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                    🏷️ {{ $order->order_source }}
+                                                </span>
+                                            @endif
+
+                                            <!-- Order Type Badge -->
+                                            @if ($order->order_type && $order->order_type !== 'standard')
+                                                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                    {{ $order->order_type }}
+                                                </span>
+                                            @endif
                                         </div>
                                     </td>
 
@@ -990,6 +1025,14 @@
                                             <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
+
+                                               <!-- Order Source Badge (NEW) -->
+                                            @if (!empty($order->order_source))
+                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                    🏷️ {{ $order->order_source }}
+                                                </span>
+                                            @endif
+                                            
                                             @if ($order->order_type && $order->order_type !== 'standard')
                                                 <span
                                                     class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
@@ -1211,6 +1254,13 @@
                                             <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
+                                               <!-- Order Source Badge (NEW) -->
+                                            @if (!empty($order->order_source))
+                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                    🏷️ {{ $order->order_source }}
+                                                </span>
+                                            @endif
+
                                             @if ($order->order_type && $order->order_type !== 'standard')
                                                 <span
                                                     class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">

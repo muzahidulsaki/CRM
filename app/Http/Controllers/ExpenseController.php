@@ -18,18 +18,15 @@ class ExpenseController extends Controller
         $this->financeService = $financeService;
     }
 
-    /**
-     * Display a listing of expenses.
-     */
-    public function index(Request $request): View
+   public function index(Request $request): View
     {
         $query = Expense::with('paidBy');
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('expense_no', 'like', "%{$search}%")
-                  ->orWhere('title', 'like', "%{$search}%")
-                  ->orWhere('paid_to', 'like', "%{$search}%");
+                    ->orWhere('title', 'like', "%{$search}%")
+                    ->orWhere('paid_to', 'like', "%{$search}%");
             });
         }
 
@@ -39,6 +36,27 @@ class ExpenseController extends Controller
 
         if ($status = $request->input('status')) {
             $query->where('status', $status);
+        }
+
+        $startDate = $request->input('start_date');
+        $endDate = $request->input('end_date');
+        $selectedMonth = $request->input('month'); // নির্দিষ্ট মাস ফিল্টার
+
+        if ($request->has('reset')) {
+            // সব দেখাবে
+        } elseif ($selectedMonth) {
+            // যদি কোনো নির্দিষ্ট মাস সিলেক্ট করা হয় (যেমন: 2026-11)
+            $query->whereYear('expense_date', substr($selectedMonth, 0, 4))
+                  ->whereMonth('expense_date', substr($selectedMonth, 5, 2));
+        } elseif ($startDate && $endDate) {
+            $query->whereBetween('expense_date', [$startDate, $endDate]);
+        } elseif ($startDate) {
+            $query->whereDate('expense_date', '>=', $startDate);
+        } elseif ($endDate) {
+            $query->whereDate('expense_date', '<=', $endDate);
+        } else {
+            // ডিফল্টভাবে বর্তমান মাসের ডেটা দেখাবে
+            $query->whereBetween('expense_date', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()]);
         }
 
         $expenses = $query->orderBy('expense_date', 'desc')->paginate(15)->withQueryString();
@@ -58,9 +76,6 @@ class ExpenseController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new expense.
-     */
     public function create(): View
     {
         $users = User::orderBy('name')->get();
@@ -72,9 +87,6 @@ class ExpenseController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created expense in storage.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -85,7 +97,7 @@ class ExpenseController extends Controller
             'payment_method' => 'required|in:' . implode(',', Expense::METHODS),
             'paid_to' => 'nullable|string|max:255',
             'is_recurring' => 'nullable|boolean',
-            'recurring_frequency' => 'nullable|in:Monthly,Quarterly,Yearly',
+            'recurring_frequency' => 'nullable|in:Monthly,Initial,Yearly',
             'due_date' => 'nullable|date',
             'status' => 'required|in:Paid,Pending,Overdue',
             'notes' => 'nullable|string',
@@ -101,9 +113,6 @@ class ExpenseController extends Controller
             ->with('success', "Expense #{$expense->expense_no} logged successfully.");
     }
 
-    /**
-     * Show the specified expense details.
-     */
     public function show(Expense $expense): View
     {
         $expense->load('paidBy');
@@ -113,9 +122,6 @@ class ExpenseController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for editing the expense.
-     */
     public function edit(Expense $expense): View
     {
         $users = User::orderBy('name')->get();
@@ -128,9 +134,6 @@ class ExpenseController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified expense in storage.
-     */
     public function update(Request $request, Expense $expense): RedirectResponse
     {
         $validated = $request->validate([
@@ -141,8 +144,11 @@ class ExpenseController extends Controller
             'payment_method' => 'required|in:' . implode(',', Expense::METHODS),
             'paid_to' => 'nullable|string|max:255',
             'status' => 'required|in:Paid,Pending,Overdue',
+            'recurring_frequency' => 'nullable|in:Monthly,Initial,Yearly',
             'notes' => 'nullable|string',
         ]);
+
+        $validated['is_recurring'] = !empty($validated['recurring_frequency']);
 
         $expense->update($validated);
 
@@ -150,9 +156,6 @@ class ExpenseController extends Controller
             ->with('success', "Expense #{$expense->expense_no} updated successfully.");
     }
 
-    /**
-     * Remove the specified expense from storage.
-     */
     public function destroy(Expense $expense): RedirectResponse
     {
         $no = $expense->expense_no;

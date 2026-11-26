@@ -56,6 +56,20 @@ class OrderController extends Controller
             $baseQuery->where('service_category', $category);
         }
 
+        // 📅 Order Date Range Filter (From Date & To Date)
+        if ($fromDate = $request->input('from_date')) {
+            $baseQuery->whereDate('order_date', '>=', $fromDate);
+        }
+
+        if ($toDate = $request->input('to_date')) {
+            $baseQuery->whereDate('order_date', '<=', $toDate);
+        }
+
+        // 🎯 Order Source Filter
+        if ($orderSource = $request->input('order_source')) {
+            $baseQuery->where('order_source', $orderSource);
+        }
+
         $currentType = $request->input('type', 'all');
         if ($currentType !== 'all') {
             $baseQuery->where('order_type', $currentType);
@@ -1233,14 +1247,11 @@ class OrderController extends Controller
         return response()->json(['success' => false, 'message' => 'Lead not found.'], 404);
     }
 
-    /**
-     * Sync an Order's Video Edit data with the video_editor_ledgers table.
-     */
     private function syncVideoEditorLedger(Order $order): void
     {
         $meta = $order->meta ?? [];
 
-        if ($order->order_type !== 'creative' || $order->service_category !== 'Video Edit') {
+        if ($order->order_type !== 'creative' || !in_array($order->service_category, ['Video Edit', 'Video Editing'])) {
             \App\Models\VideoEditorLedger::where('order_id', $order->id)->delete();
             return;
         }
@@ -1258,7 +1269,12 @@ class OrderController extends Controller
             return;
         }
 
-        $ratePerSec    = floatval($editor->rate);
+        $existingLedger = \App\Models\VideoEditorLedger::where('order_id', $order->id)->first();
+
+        // 💡 মূল সমাধান: যদি আগের লেজার এন্ট্রি থাকে, তবে তার পুরোনো রেটটিই ধরে রাখবে।
+        // নতুন অর্ডার হলে এডিটরের বর্তমান রেট ফিক্স হয়ে যাবে।
+        $ratePerSec = $existingLedger ? floatval($existingLedger->per_second_rate) : floatval($editor->rate);
+
         $isReceivable  = in_array($order->status, ['Delivery', 'Delivered', 'Delay', 'Closed']);
         $pendingSec    = $isReceivable ? 0 : $videoSeconds;
         $receivableSec = $isReceivable ? $videoSeconds : 0;
@@ -1266,7 +1282,7 @@ class OrderController extends Controller
         $pendingAmt    = round($pendingSec * $ratePerSec, 2);
         $receivableAmt = round($receivableSec * $ratePerSec, 2);
 
-        // ওই অর্ডার বাদে এডিটরের বর্তমান মোট আনপেইড বকেয়া (Prev Balance)
+        // ওই অর্ডার বাদে এডিটরের বর্তমান মোট আনপেইড বকেয়া (Prev Balance)
         $prevBalance = max(0, round(
             floatval(\App\Models\VideoEditorLedger::where('video_editor_id', $editor->id)
                 ->where('order_id', '!=', $order->id)
@@ -1275,7 +1291,6 @@ class OrderController extends Controller
             2
         ));
 
-        $existingLedger = \App\Models\VideoEditorLedger::where('order_id', $order->id)->first();
         $existingPaid   = $existingLedger ? floatval($existingLedger->pay_amount) : 0.00;
         $ledgerDate     = $order->order_date ? \Carbon\Carbon::parse($order->order_date)->toDateString() : now()->toDateString();
         $monthYear      = \Carbon\Carbon::parse($ledgerDate)->format('Y-m');
@@ -1283,7 +1298,6 @@ class OrderController extends Controller
         $totalBalance = round($prevBalance + $receivableAmt, 2);
         $netBalance   = max(0, round($totalBalance - $existingPaid, 2));
 
-        // আগে থেকেই ফুল পেইড থাকলে Paid স্ট্যাটাস ধরে রাখা
         $ledgerStatus = ($existingPaid > 0 && $receivableAmt > 0 && $existingPaid >= $receivableAmt)
             ? 'Paid'
             : $order->status;
@@ -1297,7 +1311,7 @@ class OrderController extends Controller
                 'video_editor_id'   => $editor->id,
                 'month_year'        => $monthYear,
                 'ledger_date'       => $ledgerDate,
-                'per_second_rate'   => $ratePerSec,
+                'per_second_rate'   => $ratePerSec, // স্ট্যাটিক রেট লক করা হলো
                 'order_status'      => $ledgerStatus,
                 'start_date'        => $order->start_date,
                 'complete_date'     => $order->expected_delivery_date,
