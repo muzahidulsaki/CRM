@@ -5,6 +5,10 @@ use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VideoEditorController;
 use App\Http\Controllers\VideoEditorLedgerController;
+use App\Http\Controllers\OtherIncomeController;
+use App\Http\Controllers\OurAdController;
+
+
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -161,6 +165,10 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     // ==========================================
     // Invoices
     Route::resource('invoices', \App\Http\Controllers\InvoiceController::class);
+
+    Route::resource('other-incomes', OtherIncomeController::class);
+
+    Route::resource('our-ads', OurAdController::class);
 
     // Client Collections & Money Receipts
     Route::resource('client-payments', \App\Http\Controllers\ClientPaymentController::class)->except(['edit', 'update']);

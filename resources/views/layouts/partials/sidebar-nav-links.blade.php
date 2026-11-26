@@ -138,6 +138,17 @@
                     </a>
                 </li>
                 <li>
+    <a href="{{ route('our-ads.index') }}"
+        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('our-ads.*') ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+        <svg class="h-4 w-4 shrink-0 {{ request()->routeIs('our-ads.*') ? 'text-white' : 'text-slate-400 group-hover:text-indigo-400' }}" fill="none"
+            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" />
+        </svg>
+        <span>{{ __('Our Ads Report') }}</span>
+    </a>
+</li>
+                <li>
                     <a href="{{ route('projects.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('projects.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -337,6 +348,22 @@
                         <span>{{ __('Total Expenses') }}</span>
                     </a>
                 </li>
+                <!-- Others Income Menu -->
+                
+
+                <li>
+                    <a href="{{ route('other-incomes.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('other-incomes.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
+                        <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('other-incomes.*') ? '!text-[#00E396]' : 'text-slate-400 group-hover:text-[#00E396]' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                         <span>{{ __('Others Income') }}</span>
+                    </a>
+                </li>
+
+
                 @if (Auth::user()->isAdmin() || Auth::user()->hasRole(['project_manager', 'sales_manager']))
                     <li>
                         <a href="{{ route('finance.index') }}"

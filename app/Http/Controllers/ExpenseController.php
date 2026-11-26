@@ -18,7 +18,7 @@ class ExpenseController extends Controller
         $this->financeService = $financeService;
     }
 
-   public function index(Request $request): View
+    public function index(Request $request): View
     {
         $query = Expense::with('paidBy');
 
@@ -47,7 +47,7 @@ class ExpenseController extends Controller
         } elseif ($selectedMonth) {
             // যদি কোনো নির্দিষ্ট মাস সিলেক্ট করা হয় (যেমন: 2026-11)
             $query->whereYear('expense_date', substr($selectedMonth, 0, 4))
-                  ->whereMonth('expense_date', substr($selectedMonth, 5, 2));
+                ->whereMonth('expense_date', substr($selectedMonth, 5, 2));
         } elseif ($startDate && $endDate) {
             $query->whereBetween('expense_date', [$startDate, $endDate]);
         } elseif ($startDate) {
