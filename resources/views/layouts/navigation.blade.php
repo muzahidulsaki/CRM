@@ -43,7 +43,7 @@
             </div>
 
             <!-- Mobile Drawer Content -->
-            <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-900 px-5 pb-4 custom-scrollbar ring-1 ring-white/10">
+            <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-900 px-5 pb-4 custom-scrollbar ring-1 ring-white/10 sidebar-scroll-container">
                 <!-- Brand Header -->
                 <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800">
                     <div class="flex items-center gap-3">
@@ -81,7 +81,7 @@
 
 <!-- Desktop Fixed Sidebar -->
 <aside class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
-    <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-900 border-r border-slate-800 px-5 pb-4 custom-scrollbar">
+    <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-900 border-r border-slate-800 px-5 pb-4 custom-scrollbar sidebar-scroll-container">
         <!-- Brand Header -->
         <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 group">
@@ -99,8 +99,6 @@
             </div>
         </div>
 
-
-
         <!-- Navigation Links -->
         @include('layouts.partials.sidebar-nav-links')
 
@@ -108,3 +106,66 @@
         @include('layouts.partials.sidebar-user-pill')
     </div>
 </aside>
+
+<!-- Sidebar Scroll Position Persistence & Auto-Scroll to Active Menu Item -->
+<script>
+    (function () {
+        function restoreSidebarScroll() {
+            const containers = document.querySelectorAll('.sidebar-scroll-container');
+            containers.forEach(container => {
+                const savedPos = sessionStorage.getItem('sidebar_scroll_pos');
+                const activeLink = container.querySelector('[aria-current="page"], .active-nav-link, .bg-indigo-600, .bg-blue-600, .bg-yellow-500');
+
+                if (savedPos !== null) {
+                    container.scrollTop = parseInt(savedPos, 10);
+                } else if (activeLink) {
+                    activeLink.scrollIntoView({ block: 'center', inline: 'nearest' });
+                }
+
+                // If active link is outside visible area even with saved pos, make sure it is visible
+                if (activeLink && savedPos === null) {
+                    const cRect = container.getBoundingClientRect();
+                    const aRect = activeLink.getBoundingClientRect();
+                    if (aRect.top < cRect.top || aRect.bottom > cRect.bottom) {
+                        activeLink.scrollIntoView({ block: 'center', inline: 'nearest' });
+                    }
+                }
+
+                // Save scroll position on scroll
+                container.addEventListener('scroll', function () {
+                    sessionStorage.setItem('sidebar_scroll_pos', container.scrollTop);
+                }, { passive: true });
+            });
+        }
+
+        // Run immediately when DOM is ready and after layout/Alpine rendering
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () {
+                restoreSidebarScroll();
+                setTimeout(restoreSidebarScroll, 80);
+            });
+        } else {
+            restoreSidebarScroll();
+            setTimeout(restoreSidebarScroll, 80);
+        }
+
+        // Save position when any link in sidebar is clicked
+        document.addEventListener('click', function (e) {
+            const link = e.target.closest('.sidebar-scroll-container a');
+            if (link) {
+                const container = link.closest('.sidebar-scroll-container');
+                if (container) {
+                    sessionStorage.setItem('sidebar_scroll_pos', container.scrollTop);
+                }
+            }
+        });
+
+        // Save position right before page navigates away
+        window.addEventListener('beforeunload', function () {
+            const container = document.querySelector('aside .sidebar-scroll-container');
+            if (container) {
+                sessionStorage.setItem('sidebar_scroll_pos', container.scrollTop);
+            }
+        });
+    })();
+</script>
