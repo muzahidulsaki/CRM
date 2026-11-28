@@ -292,8 +292,8 @@
                 @endif
 
                 <!-- 1. Search (Fixed Small Width) -->
-                <div class="w-100 shrink-0">
-                    <label class="block text-[101px] font-semibold text-gray-700 mb-1 truncate">
+                <div class="w-56 shrink-0">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
                         {{ __('Search') }}
                     </label>
                     <input type="text" name="search" value="{{ request('search') }}"

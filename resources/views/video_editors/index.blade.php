@@ -140,7 +140,7 @@
                                         <strong class="text-gray-700">Computer Config:</strong> {{ $editor->computer_configuration ?? 'N/A' }}
                                     </div>
                                     <div class="text-[10px] text-emerald-600 font-semibold pt-0.5">
-                                        IP Facility: {{ $editor->ip_facility ?? 'N/A' }}
+                                        IPS Facility: {{ $editor->ip_facility ?? 'N/A' }}
                                     </div>
                                 </td>
 

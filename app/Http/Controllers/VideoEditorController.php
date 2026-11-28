@@ -74,6 +74,14 @@ class VideoEditorController extends Controller
             'status' => 'required|string|in:active,inactive',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'nid_file' => 'nullable|file|mimes:jpeg,png,jpg,webp|max:4096',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_branch' => 'nullable|string|max:100',
+            'account_holder' => 'nullable|string|max:255',
+            'account_number' => 'nullable|string|max:100',
+            'routing_number' => 'nullable|string|max:50',
+            'bkash_no' => 'nullable|string|max:50',
+            'nagad_no' => 'nullable|string|max:50',
+            'rocket_no' => 'nullable|string|max:50',
         ]);
 
         $data = $request->except(['photo', 'nid_file']);
@@ -127,6 +135,14 @@ class VideoEditorController extends Controller
             'status' => 'required|string|in:active,inactive',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'nid_file' => 'nullable|file|mimes:jpeg,png,jpg,webp|max:4096',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_branch' => 'nullable|string|max:100',
+            'account_holder' => 'nullable|string|max:255',
+            'account_number' => 'nullable|string|max:100',
+            'routing_number' => 'nullable|string|max:50',
+            'bkash_no' => 'nullable|string|max:50',
+            'nagad_no' => 'nullable|string|max:50',
+            'rocket_no' => 'nullable|string|max:50',
         ]);
 
         $data = $request->except(['photo', 'nid_file']);

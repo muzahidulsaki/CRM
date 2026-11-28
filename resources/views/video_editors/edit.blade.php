@@ -166,7 +166,7 @@
 
                     <div>
                         <label
-                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('IP Facility') }}</label>
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('IPS Facility') }}</label>
                         <input type="text" name="ip_facility"
                             value="{{ old('ip_facility', $videoEditor->ip_facility) }}"
                             class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
@@ -301,6 +301,86 @@
                                 </a>
                             </div>
                         @endif
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: BANK DETAILS & MOBILE BANKING -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center gap-2 border-b pb-3">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">💳</span>
+                    <h3 class="text-base font-bold text-gray-900">{{ __('Bank Details & Mobile Banking') }}</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Bank Name') }}</label>
+                        <input type="text" name="bank_name"
+                            value="{{ old('bank_name', $videoEditor->bank_name ?? '') }}"
+                            placeholder="e.g. City Bank / EBL"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Branch Name') }}</label>
+                        <input type="text" name="bank_branch"
+                            value="{{ old('bank_branch', $videoEditor->bank_branch ?? '') }}"
+                            placeholder="e.g. Gulshan Branch"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Account Holder Name') }}</label>
+                        <input type="text" name="account_holder"
+                            value="{{ old('account_holder', $videoEditor->account_holder ?? '') }}"
+                            placeholder="Name as per bank account"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Bank Account Number') }}</label>
+                        <input type="text" name="account_number"
+                            value="{{ old('account_number', $videoEditor->account_number ?? '') }}"
+                            placeholder="Account Number / IBAN"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Routing Number (Optional)') }}</label>
+                        <input type="text" name="routing_number"
+                            value="{{ old('routing_number', $videoEditor->routing_number ?? '') }}"
+                            placeholder="Routing Number"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📱
+                            {{ __('bKash Number') }}</label>
+                        <input type="text" name="bkash_no"
+                            value="{{ old('bkash_no', $videoEditor->bkash_no ?? '') }}" placeholder="017XXXXXXXX"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📱
+                            {{ __('Nagad Number') }}</label>
+                        <input type="text" name="nagad_no"
+                            value="{{ old('nagad_no', $videoEditor->nagad_no ?? '') }}" placeholder="017XXXXXXXX"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">📱
+                            {{ __('Rocket Number') }}</label>
+                        <input type="text" name="rocket_no"
+                            value="{{ old('rocket_no', $videoEditor->rocket_no ?? '') }}" placeholder="017XXXXXXXX"
+                            class="w-full text-sm rounded-lg border-gray-300 focus:ring-indigo-500 font-mono">
                     </div>
                 </div>
             </div>

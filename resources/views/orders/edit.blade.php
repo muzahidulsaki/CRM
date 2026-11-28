@@ -599,30 +599,52 @@
                         </div>
 
                         @if ($hasReceipts)
-                            <div class="space-y-2">
+                            <div class="space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <span
-                                        class="text-2xs font-bold text-gray-600 uppercase">{{ __('Recorded Payment Receipts') }}
-                                        ({{ $order->clientPayments->count() }})</span>
+                                    <span class="text-2xs font-bold text-gray-600 uppercase">
+                                        {{ __('Recorded Payment Receipts') }}
+                                        ({{ $order->clientPayments->count() }})
+                                    </span>
                                     <a href="{{ route('orders.show', $order) }}"
                                         class="text-xs font-semibold text-indigo-700 hover:underline">
                                         + {{ __('Record / Manage Payments on Order Page') }} &rarr;
                                     </a>
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                                    @foreach ($order->clientPayments as $pay)
-                                        <div
-                                            class="p-2.5 bg-white rounded-xl border border-indigo-100 flex items-center justify-between text-xs">
-                                            <div>
-                                                <div class="font-bold text-gray-800 font-mono">
-                                                    {{ $pay->payment_date?->format('d M Y') ?? '-' }}</div>
-                                                <div class="text-[11px] text-gray-500">{{ $pay->payment_method }}
-                                                </div>
-                                            </div>
-                                            <div class="font-mono font-bold text-emerald-700">BDT
-                                                {{ number_format($pay->amount) }}</div>
-                                        </div>
-                                    @endforeach
+
+                                <!-- Professional Table Design -->
+                                <div class="bg-white rounded-xl border border-indigo-100 shadow-xs overflow-hidden">
+                                    <table class="min-w-full divide-y divide-indigo-50 text-left text-xs">
+                                        <thead
+                                            class="bg-indigo-50/60 text-indigo-900 font-bold uppercase tracking-wider">
+                                            <tr>
+                                                <th class="px-4 py-2.5">#</th>
+                                                <th class="px-4 py-2.5">{{ __('Payment Date') }}</th>
+                                                <th class="px-4 py-2.5">{{ __('Payment Method / Source') }}</th>
+                                                <th class="px-4 py-2.5 text-right">{{ __('Amount') }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-indigo-50 font-medium text-gray-700">
+                                            @foreach ($order->clientPayments as $index => $pay)
+                                                <tr class="hover:bg-indigo-50/30 transition">
+                                                    <td class="px-4 py-2.5 font-mono text-gray-400">
+                                                        {{ $index + 1 }}</td>
+                                                    <td class="px-4 py-2.5 font-mono font-bold text-gray-800">
+                                                        {{ $pay->payment_date?->format('d M Y') ?? '-' }}
+                                                    </td>
+                                                    <td class="px-4 py-2.5">
+                                                        <span
+                                                            class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded font-semibold text-[11px]">
+                                                            {{ $pay->payment_method }}
+                                                        </span>
+                                                    </td>
+                                                    <td
+                                                        class="px-4 py-2.5 text-right font-mono font-bold text-emerald-700">
+                                                        BDT {{ number_format($pay->amount, 2) }}
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         @endif
@@ -953,6 +975,57 @@
                             </div>
                         </div>
 
+                        @if ($hasReceipts)
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xs font-bold text-gray-600 uppercase">
+                                        {{ __('Recorded Payment Receipts') }}
+                                        ({{ $order->clientPayments->count() }})
+                                    </span>
+                                    <a href="{{ route('orders.show', $order) }}"
+                                        class="text-xs font-semibold text-indigo-700 hover:underline">
+                                        + {{ __('Record / Manage Payments on Order Page') }} &rarr;
+                                    </a>
+                                </div>
+
+                                <!-- Professional Table Design -->
+                                <div class="bg-white rounded-xl border border-indigo-100 shadow-xs overflow-hidden">
+                                    <table class="min-w-full divide-y divide-indigo-50 text-left text-xs">
+                                        <thead
+                                            class="bg-indigo-50/60 text-indigo-900 font-bold uppercase tracking-wider">
+                                            <tr>
+                                                <th class="px-4 py-2.5">#</th>
+                                                <th class="px-4 py-2.5">{{ __('Payment Date') }}</th>
+                                                <th class="px-4 py-2.5">{{ __('Payment Method / Source') }}</th>
+                                                <th class="px-4 py-2.5 text-right">{{ __('Amount') }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-indigo-50 font-medium text-gray-700">
+                                            @foreach ($order->clientPayments as $index => $pay)
+                                                <tr class="hover:bg-indigo-50/30 transition">
+                                                    <td class="px-4 py-2.5 font-mono text-gray-400">
+                                                        {{ $index + 1 }}</td>
+                                                    <td class="px-4 py-2.5 font-mono font-bold text-gray-800">
+                                                        {{ $pay->payment_date?->format('d M Y') ?? '-' }}
+                                                    </td>
+                                                    <td class="px-4 py-2.5">
+                                                        <span
+                                                            class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded font-semibold text-[11px]">
+                                                            {{ $pay->payment_method }}
+                                                        </span>
+                                                    </td>
+                                                    <td
+                                                        class="px-4 py-2.5 text-right font-mono font-bold text-emerald-700">
+                                                        BDT {{ number_format($pay->amount, 2) }}
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        @endif
+
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-blue-200 text-xs gap-3 mt-3">
                             <div class="flex flex-wrap items-center gap-4">
@@ -977,7 +1050,8 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Domain / Live URL') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Domain / Live URL') }}</label>
                                 <input type="text" name="meta[domain]"
                                     value="{{ old('meta.domain', $meta['domain'] ?? '') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="https://clientdomain.com"
@@ -985,7 +1059,8 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
                                 <input type="text" name="meta[webmail_link]"
                                     value="{{ old('meta.webmail_link', $meta['webmail_link'] ?? '') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="https://webmail.domain.com"
@@ -993,7 +1068,8 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
                                 <input type="email" name="meta[webmail_address]"
                                     value="{{ old('meta.webmail_address', $meta['webmail_address'] ?? '') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="info@domain.com"
@@ -1001,7 +1077,8 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
                                 <input type="text" name="meta[webmail_password]"
                                     value="{{ old('meta.webmail_password', $meta['webmail_password'] ?? '') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="Webmail password"
@@ -1009,7 +1086,8 @@
                             </div>
 
                             <div class="sm:col-span-2">
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
                                 <input type="email" name="meta[webmail_recovery_mail]"
                                     value="{{ old('meta.webmail_recovery_mail', $meta['webmail_recovery_mail'] ?? '') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="recovery@gmail.com"
@@ -1025,34 +1103,63 @@
                         </h4>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official Admin Link') }}</label>
-                                <input type="text" name="meta[official_admin_link]" value="{{ old('meta.official_admin_link', $meta['official_admin_link'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="https://crm.../admin" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official Admin Link') }}</label>
+                                <input type="text" name="meta[official_admin_link]"
+                                    value="{{ old('meta.official_admin_link', $meta['official_admin_link'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="https://crm.../admin"
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official User ID') }}</label>
-                                <input type="text" name="meta[official_user_id]" value="{{ old('meta.official_user_id', $meta['official_user_id'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="admin_user" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official User ID') }}</label>
+                                <input type="text" name="meta[official_user_id]"
+                                    value="{{ old('meta.official_user_id', $meta['official_user_id'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="admin_user"
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official Password') }}</label>
-                                <input type="text" name="meta[official_password]" value="{{ old('meta.official_password', $meta['official_password'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="Secret password" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Official Password') }}</label>
+                                <input type="text" name="meta[official_password]"
+                                    value="{{ old('meta.official_password', $meta['official_password'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="Secret password"
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Admin Link') }}</label>
-                                <input type="text" name="meta[client_admin_link]" value="{{ old('meta.client_admin_link', $meta['client_admin_link'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="https://client.../wp-admin" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Admin Link') }}</label>
+                                <input type="text" name="meta[client_admin_link]"
+                                    value="{{ old('meta.client_admin_link', $meta['client_admin_link'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="https://client.../wp-admin"
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client User ID') }}</label>
-                                <input type="text" name="meta[client_user_id]" value="{{ old('meta.client_user_id', $meta['client_user_id'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="client_admin" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client User ID') }}</label>
+                                <input type="text" name="meta[client_user_id]"
+                                    value="{{ old('meta.client_user_id', $meta['client_user_id'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="client_admin"
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Password') }}</label>
-                                <input type="text" name="meta[client_password]" value="{{ old('meta.client_password', $meta['client_password'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="Client secret password" class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Password') }}</label>
+                                <input type="text" name="meta[client_password]"
+                                    value="{{ old('meta.client_password', $meta['client_password'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="Client secret password"
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
 
                             <div class="sm:col-span-3">
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Others User ID & Password') }}</label>
-                                <input type="text" name="meta[client_other_credentials]" value="{{ old('meta.client_other_credentials', $meta['client_other_credentials'] ?? '') }}" :disabled="orderType !== 'web_software'" placeholder="cPanel, DB, Hosting or extra staff credentials..." class="w-full text-xs font-mono rounded-lg border-gray-300">
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Client Others User ID & Password') }}</label>
+                                <input type="text" name="meta[client_other_credentials]"
+                                    value="{{ old('meta.client_other_credentials', $meta['client_other_credentials'] ?? '') }}"
+                                    :disabled="orderType !== 'web_software'"
+                                    placeholder="cPanel, DB, Hosting or extra staff credentials..."
+                                    class="w-full text-xs font-mono rounded-lg border-gray-300">
                             </div>
                         </div>
                     </div>
@@ -1069,7 +1176,8 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Date') }}
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Date') }}
                             <span class="text-rose-500">*</span></label>
                         <input type="date" name="order_date" required
                             value="{{ old('order_date', $order->order_date?->format('Y-m-d')) }}"
@@ -1085,7 +1193,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }}
+                        <label
+                            class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Order Status') }}
                             <span class="text-rose-500">*</span></label>
 
                         <select name="status" required

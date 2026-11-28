@@ -36,6 +36,15 @@ class VideoEditor extends Model
         'photo_path',
         'nid_path',
         'status',
+        // নতুন ব্যাংক ও মোবাইল ব্যাংকিং ফিল্ডসমূহ
+        'bank_name',
+        'bank_branch',
+        'account_holder',
+        'account_number',
+        'routing_number',
+        'bkash_no',
+        'nagad_no',
+        'rocket_no',
     ];
 
 
