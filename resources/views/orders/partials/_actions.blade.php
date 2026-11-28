@@ -52,7 +52,7 @@
 
             <div class="my-1 border-t border-gray-100"></div>
 
-            <form method="POST" action="{{ route('orders.destroy', $order) }}"
+            {{-- <form method="POST" action="{{ route('orders.destroy', $order) }}"
                 onsubmit="return confirm('{{ __('Are you sure you want to delete this order?') }}');">
                 @csrf
                 @method('DELETE')
@@ -64,7 +64,7 @@
                     </svg>
                     <span>{{ __('Delete') }}</span>
                 </button>
-            </form>
+            </form> --}}
         </div>
     </div>
 </td>

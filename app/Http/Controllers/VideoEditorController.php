@@ -147,7 +147,7 @@ class VideoEditorController extends Controller
 
         $data = $request->except(['photo', 'nid_file']);
 
-        // Update Photo
+        // Update Photo (যদি নতুন ছবি দেওয়া হয়)
         if ($request->hasFile('photo')) {
             if ($videoEditor->photo_path) {
                 Storage::disk('public')->delete($videoEditor->photo_path);
@@ -155,7 +155,7 @@ class VideoEditorController extends Controller
             $data['photo_path'] = $request->file('photo')->store('video_editors/photos', 'public');
         }
 
-        // Update NID File
+        // Update NID File (যদি নতুন ফাইল দেওয়া হয়)
         if ($request->hasFile('nid_file')) {
             if ($videoEditor->nid_path) {
                 Storage::disk('public')->delete($videoEditor->nid_path);
@@ -180,5 +180,11 @@ class VideoEditorController extends Controller
 
         $videoEditor->delete();
         return redirect()->route('video-editors.index')->with('success', 'Video Editor deleted successfully.');
+    }
+
+    // এডিটরের প্রফেশনাল সিভি/প্রোফাইল বিস্তারিত দেখার জন্য
+    public function show(VideoEditor $videoEditor)
+    {
+        return view('video_editors.show', compact('videoEditor'));
     }
 }

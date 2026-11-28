@@ -125,19 +125,26 @@
 
                                 <!-- 2. Full Contact & Location -->
                                 <td class="px-5 py-4 text-gray-600 space-y-1">
-                                    <div><strong class="text-gray-800">Mobile:</strong> {{ $editor->mobile ?? 'N/A' }}</div>
-                                    <div><strong class="text-gray-800">WhatsApp:</strong> {{ $editor->whatsapp ?? 'N/A' }}</div>
-                                    <div><strong class="text-gray-800">Email:</strong> {{ $editor->email ?? 'N/A' }}</div>
+                                    <div><strong class="text-gray-800">Mobile:</strong> {{ $editor->mobile ?? 'N/A' }}
+                                    </div>
+                                    <div><strong class="text-gray-800">WhatsApp:</strong>
+                                        {{ $editor->whatsapp ?? 'N/A' }}</div>
+                                    <div><strong class="text-gray-800">Email:</strong> {{ $editor->email ?? 'N/A' }}
+                                    </div>
                                     <div class="text-[11px] text-gray-500 pt-0.5">
-                                        📍 <strong>Location:</strong> {{ $editor->district ?? 'N/A' }}, {{ $editor->upazila ?? '' }}
+                                        📍 <strong>Location:</strong> {{ $editor->district ?? 'N/A' }},
+                                        {{ $editor->upazila ?? '' }}
                                     </div>
                                 </td>
 
                                 <!-- 3. Experience & Computer Specs -->
                                 <td class="px-5 py-4 text-gray-600 space-y-1">
-                                    <div><strong class="text-gray-800">Experience:</strong> {{ $editor->experience ?? 'N/A' }}</div>
-                                    <div class="text-[11px] text-gray-500" title="{{ $editor->computer_configuration }}">
-                                        <strong class="text-gray-700">Computer Config:</strong> {{ $editor->computer_configuration ?? 'N/A' }}
+                                    <div><strong class="text-gray-800">Experience:</strong>
+                                        {{ $editor->experience ?? 'N/A' }}</div>
+                                    <div class="text-[11px] text-gray-500"
+                                        title="{{ $editor->computer_configuration }}">
+                                        <strong class="text-gray-700">Computer Config:</strong>
+                                        {{ $editor->computer_configuration ?? 'N/A' }}
                                     </div>
                                     <div class="text-[10px] text-emerald-600 font-semibold pt-0.5">
                                         IPS Facility: {{ $editor->ip_facility ?? 'N/A' }}
@@ -148,13 +155,16 @@
                                 <td class="px-5 py-4 text-gray-600 space-y-1.5">
                                     <div class="flex flex-col gap-1">
                                         <div class="text-[11px] font-semibold text-gray-800">
-                                            Response Rating: <span class="text-amber-600 font-bold">{{ $editor->response_rating ?? 'N/A' }}</span>
+                                            Response Rating: <span
+                                                class="text-amber-600 font-bold">{{ $editor->response_rating ?? 'N/A' }}</span>
                                         </div>
                                         <div class="text-[11px] font-semibold text-gray-800">
-                                            Quality Rating: <span class="text-amber-600 font-bold">{{ $editor->quality_rating ?? 'N/A' }}</span>
+                                            Quality Rating: <span
+                                                class="text-amber-600 font-bold">{{ $editor->quality_rating ?? 'N/A' }}</span>
                                         </div>
                                     </div>
-                                    <div class="text-[11px] font-mono text-gray-500" title="{{ $editor->usable_software }}">
+                                    <div class="text-[11px] font-mono text-gray-500"
+                                        title="{{ $editor->usable_software }}">
                                         <strong class="text-gray-700">Usable Software:</strong>
                                         {{ $editor->usable_software ?? 'N/A' }}
                                     </div>
@@ -186,14 +196,23 @@
                                 </td>
 
                                 <!-- 7. Actions -->
+                                <!-- 7. Actions -->
                                 <td class="px-5 py-4 whitespace-nowrap text-right font-medium">
                                     <div class="flex items-center justify-end gap-2">
+                                        <!-- View CV Button -->
+                                        <a href="{{ route('video-editors.show', $editor->id) }}"
+                                            class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg font-semibold transition flex items-center gap-1"
+                                            title="View Professional CV">
+                                            <span>📄</span> {{ __('CV') }}
+                                        </a>
+
                                         <a href="{{ route('video-editors.edit', $editor->id) }}"
                                             class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-semibold transition">
                                             {{ __('Edit') }}
                                         </a>
-                                        <form action="{{ route('video-editors.destroy', $editor->id) }}" method="POST"
-                                            class="inline-block"
+
+                                        <form action="{{ route('video-editors.destroy', $editor->id) }}"
+                                            method="POST" class="inline-block"
                                             onsubmit="return confirm('Are you sure you want to delete this editor?');">
                                             @csrf
                                             @method('DELETE')

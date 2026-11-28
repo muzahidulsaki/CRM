@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="font-bold text-2xl text-gray-800 leading-tight">
                     {{ $videoEditor->name }} - {{ __('Ledger History') }}
@@ -14,7 +14,7 @@
             <div class="flex items-center gap-2 print:hidden">
                 <button type="button" onclick="printEditorLedger()"
                     class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl text-xs transition shadow-sm">
-                    🖨️ Print Ledger
+                    🖨️ Print Ledger & Payout Statement
                 </button>
                 <a href="{{ route('video-editors.ledgers.index') }}"
                     class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-xs transition">
@@ -24,7 +24,7 @@
         </div>
     </x-slot>
 
-    <div class="w-full space-y-6 py-6">
+    <div class="w-full space-y-6 ">
         @if (session('success'))
             <div
                 class="p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 rounded-r-lg shadow-sm text-sm font-medium">
@@ -38,6 +38,136 @@
                 {{ session('error') }}
             </div>
         @endif
+
+        <!-- Bank & Mobile Banking Info Summary Card (Standardized, Copyable & Professional) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print:hidden" x-data="{
+            copyText(text, event) {
+                if (!text || text === 'Not Added' || text === 'N/A') return;
+                navigator.clipboard.writeText(text);
+                const btn = event.currentTarget;
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<span class=\'text-emerald-600 font-bold text-[10px]\'>✓ Copied!</span>';
+                setTimeout(() => { btn.innerHTML = originalHtml; }, 1500);
+            }
+        }">
+            <!-- Bank Details Card -->
+            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-3 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-600"></div>
+                <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
+                        <span
+                            class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs">🏦</span>
+                        {{ __('Bank Account Details') }}
+                    </h4>
+                    <a href="{{ route('video-editors.edit', $videoEditor) }}"
+                        class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold transition">
+                        {{ __('Edit Info') }} &rarr;
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <span class="block text-[10px] font-bold text-gray-400 uppercase">{{ __('Bank Name') }}</span>
+                        <strong
+                            class="font-semibold text-gray-900">{{ $videoEditor->bank_name ?? __('Not Added') }}</strong>
+                    </div>
+                    <div>
+                        <span
+                            class="block text-[10px] font-bold text-gray-400 uppercase">{{ __('Branch Name') }}</span>
+                        <strong class="font-semibold text-gray-900">{{ $videoEditor->bank_branch ?? 'N/A' }}</strong>
+                    </div>
+                    <div>
+                        <span
+                            class="block text-[10px] font-bold text-gray-400 uppercase">{{ __('Account Holder') }}</span>
+                        <strong
+                            class="font-semibold text-gray-900">{{ $videoEditor->account_holder ?? 'N/A' }}</strong>
+                    </div>
+                    <div>
+                        <span
+                            class="block text-[10px] font-bold text-gray-400 uppercase">{{ __('Account Number') }}</span>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <strong
+                                class="font-mono font-bold text-indigo-700 select-all">{{ $videoEditor->account_number ?? 'N/A' }}</strong>
+                            @if (!empty($videoEditor->account_number))
+                                <button type="button" @click="copyText('{{ $videoEditor->account_number }}', $event)"
+                                    class="text-gray-400 hover:text-indigo-600 transition" title="Copy Account Number">
+                                    📋
+                                </button>
+                            @endif
+                        </div>
+                    </div>
+                    @if ($videoEditor->routing_number)
+                        <div class="col-span-2 pt-1 border-t border-gray-100">
+                            <span
+                                class="block text-[10px] font-bold text-gray-400 uppercase">{{ __('Routing Number') }}</span>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <strong
+                                    class="font-mono text-gray-800 select-all">{{ $videoEditor->routing_number }}</strong>
+                                <button type="button" @click="copyText('{{ $videoEditor->routing_number }}', $event)"
+                                    class="text-gray-400 hover:text-indigo-600 transition" title="Copy Routing Number">
+                                    📋
+                                </button>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+
+            <!-- Mobile Banking & Location Card -->
+            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm space-y-3 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-600"></div>
+                <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
+                        <span
+                            class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">📱</span>
+                        {{ __('Mobile Banking & Location') }}
+                    </h4>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-xs">
+                    <div>
+                        <span class="block text-[10px] font-bold text-gray-400 uppercase">bKash</span>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <strong
+                                class="font-mono font-bold text-emerald-700 select-all text-[11px]">{{ $videoEditor->bkash_no ?? __('Not Added') }}</strong>
+                            @if (!empty($videoEditor->bkash_no))
+                                <button type="button" @click="copyText('{{ $videoEditor->bkash_no }}', $event)"
+                                    class="text-gray-400 hover:text-emerald-600 transition"
+                                    title="Copy bKash">📋</button>
+                            @endif
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold text-gray-400 uppercase">Nagad</span>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <strong
+                                class="font-mono font-bold text-emerald-700 select-all text-[11px]">{{ $videoEditor->nagad_no ?? __('Not Added') }}</strong>
+                            @if (!empty($videoEditor->nagad_no))
+                                <button type="button" @click="copyText('{{ $videoEditor->nagad_no }}', $event)"
+                                    class="text-gray-400 hover:text-emerald-600 transition"
+                                    title="Copy Nagad">📋</button>
+                            @endif
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold text-gray-400 uppercase">Rocket</span>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <strong
+                                class="font-mono font-bold text-emerald-700 select-all text-[11px]">{{ $videoEditor->rocket_no ?? __('Not Added') }}</strong>
+                            @if (!empty($videoEditor->rocket_no))
+                                <button type="button" @click="copyText('{{ $videoEditor->rocket_no }}', $event)"
+                                    class="text-gray-400 hover:text-emerald-600 transition"
+                                    title="Copy Rocket">📋</button>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-span-3 pt-2 border-t border-gray-100 mt-1">
+                        <span
+                            class="block text-[10px] font-bold text-gray-400 uppercase">{{ __('Address / Location') }}</span>
+                        <span
+                            class="font-medium text-gray-800">{{ $videoEditor->district ?? 'N/A' }}{{ $videoEditor->upazila ? ', ' . $videoEditor->upazila : '' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Date & Month Filter Toolbar -->
         <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm print:hidden">
@@ -207,7 +337,8 @@
                                 </td>
                                 <td class="p-3 font-mono text-emerald-900">BDT
                                     {{ number_format($sumReceivableAmt, 2) }}</td>
-                                <td class="p-3 font-mono text-gray-700">BDT {{ number_format($latestPrevBal, 2) }}</td>
+                                <td class="p-3 font-mono text-gray-700">BDT {{ number_format($latestPrevBal, 2) }}
+                                </td>
                                 <td class="p-3 font-mono text-gray-900">BDT {{ number_format($sumTotalBal, 2) }}</td>
                                 <td class="p-3 font-mono text-emerald-700">BDT {{ number_format($sumPaid, 2) }}</td>
                                 <td class="p-3 font-mono text-rose-600 text-sm">BDT {{ number_format($sumNetDue, 2) }}
@@ -242,55 +373,56 @@
                 class="w-full h-auto object-contain">
         </div>
 
-        <!-- Video Editor Info & Ledger Meta Box -->
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;"
-            class="border border-gray-300 rounded-lg p-4 mb-5 text-xs">
+        <!-- Video Editor Info, Bank Details & Ledger Meta Box (3 Columns in Print) -->
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;"
+            class="border border-gray-300 rounded-lg p-3.5 mb-4 text-[11px]">
 
-            <!-- Left: Video Editor Details -->
-            <div class="space-y-2 border-r border-gray-200 pr-4">
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Editor Name :</span>
-                    <span class="col-span-2 font-semibold"> {{ $videoEditor->name }}</span>
+            <!-- Col 1: Editor Details -->
+            <div class="space-y-1.5 border-r border-gray-200 pr-3">
+                <div class="font-bold text-gray-800 uppercase border-b border-gray-200 pb-1 mb-1">Editor Profile</div>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">Name :</span><span
+                        class="col-span-2 font-semibold">{{ $videoEditor->name }}</span></div>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">ID :</span><span
+                        class="col-span-2 font-mono">VED-{{ str_pad($videoEditor->id, 4, '0', STR_PAD_LEFT) }}</span>
                 </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Editor ID :</span>
-                    <span class="col-span-2 font-mono">
-                        VED-{{ str_pad($videoEditor->id, 4, '0', STR_PAD_LEFT) }}</span>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">Phone :</span><span
+                        class="col-span-2 font-mono">{{ $videoEditor->whatsapp ?? ($videoEditor->mobile ?? 'N/A') }}</span>
                 </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Phone / WhatsApp :</span>
-                    <span class="col-span-2 font-mono">
-                        {{ $videoEditor->whatsapp ?? ($videoEditor->mobile ?? 'N/A') }}</span>
-                </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Per Second Rate :</span>
-                    <span class="col-span-2 font-mono font-bold text-indigo-700">
-                        ৳{{ number_format($videoEditor->rate, 2) }}/s</span>
-                </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Status :</span>
-                    <span class="col-span-2 font-semibold uppercase text-emerald-700">
-                        {{ $videoEditor->status ?? 'Active' }}</span>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">Rate :</span><span
+                        class="col-span-2 font-mono font-bold text-indigo-700">৳{{ number_format($videoEditor->rate, 2) }}/s</span>
                 </div>
             </div>
 
-            <!-- Right: Ledger Period & Meta -->
-            <div class="space-y-1 pl-2">
-                <div
-                    class="text-sm font-black uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1 mb-2">
-                    EDITOR LEDGER STATEMENT :
+            <!-- Col 2: Bank & Mobile Banking -->
+            <div class="space-y-1 border-r border-gray-200 pr-3 pl-1">
+                <div class="font-bold text-gray-800 uppercase border-b border-gray-200 pb-1 mb-1">Payout Details</div>
+                <div class="font-semibold text-indigo-900">Bank: {{ $videoEditor->bank_name ?? 'N/A' }}</div>
+                <div class="text-[10px]">Branch: {{ $videoEditor->bank_branch ?? 'N/A' }}</div>
+                <div class="font-mono text-[10px]">Acc: {{ $videoEditor->account_number ?? 'N/A' }}</div>
+                <div class="text-[10px] text-gray-600">Holder:
+                    {{ $videoEditor->account_holder ?? $videoEditor->name }}</div>
+                <div class="pt-0.5 text-[10px] font-mono text-emerald-900 font-semibold">
+                    @if ($videoEditor->bkash_no)
+                        bKash: {{ $videoEditor->bkash_no }}
+                    @endif
+                    @if ($videoEditor->nagad_no)
+                        | Nagad: {{ $videoEditor->nagad_no }}
+                    @endif
+                    @if ($videoEditor->rocket_no)
+                        | Rocket: {{ $videoEditor->rocket_no }}
+                    @endif
                 </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Print Date :</span>
-                    <span> {{ now()->format('d F Y') }}</span>
-                </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Generated By :</span>
-                    <span class="col-span-2 font-semibold"> {{ auth()->user()->name ?? 'Admin User' }}</span>
-                </div>
-                <div class="grid grid-cols-3">
-                    <span class="font-bold text-gray-700">Ledger Period :</span>
-                    <span class="col-span-2">
+            </div>
+
+            <!-- Col 3: Statement Meta -->
+            <div class="space-y-1.5 pl-1">
+                <div class="font-bold text-gray-800 uppercase border-b border-gray-200 pb-1 mb-1">Statement Meta</div>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">Print
+                        :</span><span>{{ now()->format('d M Y') }}</span></div>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">By :</span><span
+                        class="col-span-2 font-semibold">{{ auth()->user()->name ?? 'Admin' }}</span></div>
+                <div class="grid grid-cols-3"><span class="font-bold text-gray-700">Period :</span><span
+                        class="col-span-2 font-mono text-[10px]">
                         @if (!empty($month))
                             {{ \Carbon\Carbon::parse($month . '-01')->format('F Y') }}
                         @elseif(!empty($startDate))
@@ -298,14 +430,13 @@
                         @else
                             All Time History
                         @endif
-                    </span>
-                </div>
+                    </span></div>
             </div>
         </div>
 
         <!-- 4 Summary Highlight Boxes -->
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem;"
-            class="mb-5 text-center">
+            class="mb-4 text-center">
             <div class="border border-gray-400 rounded p-2.5 bg-gray-50">
                 <div class="text-[10px] font-bold uppercase text-gray-600">TOTAL SECONDS</div>
                 <div class="text-sm font-black font-mono text-gray-900 mt-1">{{ number_format($totalReceivableSec) }}s
@@ -331,33 +462,33 @@
         </div>
 
         <!-- Detailed Ledger Transactions Table -->
-        <table class="w-full border-collapse border border-gray-400 text-[11px] mb-6">
+        <table class="w-full border-collapse border border-gray-400 text-[11px] mb-5">
             <thead class="font-bold border-b border-gray-400 text-center"
                 style="background-color: #BAC8D4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
                 <tr>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">S/N</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Order Status</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Date</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Project / Order Name</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Sec</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Rate</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Receivable</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Prev Bal</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Total Bal</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Paid</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Net Due</th>
-                    <th class="border text-center border-gray-400 py-2.5 px-2"
+                    <th class="border text-center border-gray-400 py-2 px-1.5"
                         style="background-color: #BAC8D4 !important; color: #000 !important;">Payment Details / Notes
                     </th>
                 </tr>
@@ -365,30 +496,32 @@
             <tbody>
                 @forelse ($ledgers as $index => $ledger)
                     <tr>
-                        <td class="border border-gray-400 py-1.5 px-2 text-center">{{ $index + 1 }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-center font-semibold">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-center">{{ $index + 1 }}</td>
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-center font-semibold">
                             {{ $ledger->order_status ?? 'N/A' }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-center">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-center">
                             {{ $ledger->ledger_date ? \Carbon\Carbon::parse($ledger->ledger_date)->format('d-m-Y') : '-' }}
                         </td>
-                        <td class="border border-gray-400 py-1.5 px-2 font-semibold">
+                        <td class="border border-gray-400 py-1.5 px-1.5 font-semibold">
                             {{ $ledger->project_name ?? ($ledger->order->title ?? 'N/A') }}
                         </td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-center font-mono">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-center font-mono">
                             {{ $ledger->receivable_second }}s</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-right font-mono">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-right font-mono">
                             {{ number_format($ledger->per_second_rate, 2) }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-right font-mono text-emerald-700 font-bold">
+                        <td
+                            class="border border-gray-400 py-1.5 px-1.5 text-right font-mono text-emerald-700 font-bold">
                             {{ number_format($ledger->receivable_amount, 2) }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-right font-mono">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-right font-mono">
                             {{ number_format($ledger->calc_prev_balance, 2) }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-right font-mono font-bold">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-right font-mono font-bold">
                             {{ number_format($ledger->calc_total_balance, 2) }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-right font-mono text-indigo-700 font-bold">
+                        <td
+                            class="border border-gray-400 py-1.5 px-1.5 text-right font-mono text-indigo-700 font-bold">
                             {{ number_format($ledger->pay_amount, 2) }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2 text-right font-mono text-rose-600 font-bold">
+                        <td class="border border-gray-400 py-1.5 px-1.5 text-right font-mono text-rose-600 font-bold">
                             {{ number_format($ledger->calc_net_balance, 2) }}</td>
-                        <td class="border border-gray-400 py-1.5 px-2">
+                        <td class="border border-gray-400 py-1.5 px-1.5">
                             @if ($ledger->payment_method)
                                 <span class="font-semibold text-emerald-800">Paid via
                                     {{ $ledger->payment_method }}</span><br>
@@ -423,7 +556,7 @@
 
             <!-- Financial Summary Boxes -->
             <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem;"
-                class="border border-gray-300 rounded-lg p-4 mb-6 text-xs bg-white">
+                class="border border-gray-300 rounded-lg p-3.5 mb-5 text-xs bg-white">
                 <div class="space-y-1.5 border-r border-gray-200 pr-6">
                     <div class="font-bold uppercase text-gray-800 border-b border-gray-300 pb-1 mb-2">Summary Overview
                     </div>
@@ -464,13 +597,13 @@
         </div>
 
         <!-- Notes & Signature Footer -->
-        <div class="text-xs text-gray-700 mb-8">
+        <div class="text-xs text-gray-700 mb-6">
             <span class="font-bold">Notes:</span> This is a computer-generated video editor ledger statement from
             Projukti Sheba CRM.
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem;"
-            class="pt-2 text-xs text-gray-800 mb-6">
+            class="pt-2 text-xs text-gray-800 mb-5">
             <div>
                 <div class="font-bold">Prepared By</div>
                 <div class="mt-1">{{ auth()->user()->name ?? 'Admin User' }}</div>
@@ -486,7 +619,7 @@
         </div>
 
         <!-- FOOTER BANNER IMAGE -->
-        <div class="mt-4">
+        <div class="mt-3">
             <img src="{{ asset('images/invoice_footer.jpeg') }}" alt="Projukti Sheba Footer"
                 class="w-full h-auto object-contain">
         </div>

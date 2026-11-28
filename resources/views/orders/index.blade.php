@@ -1032,7 +1032,7 @@
                                                     🏷️ {{ $order->order_source }}
                                                 </span>
                                             @endif
-                                            
+
                                             @if ($order->order_type && $order->order_type !== 'standard')
                                                 <span
                                                     class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
@@ -1222,7 +1222,7 @@
 
                                                 <div class="my-1 border-t border-gray-100"></div>
 
-                                                <form method="POST" action="{{ route('orders.destroy', $order) }}"
+                                                {{-- <form method="POST" action="{{ route('orders.destroy', $order) }}"
                                                     onsubmit="return confirm('{{ __('Are you sure you want to delete this order?') }}');">
                                                     @csrf
                                                     @method('DELETE')
@@ -1236,7 +1236,7 @@
                                                         </svg>
                                                         <span>{{ __('Delete') }}</span>
                                                     </button>
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </div>
                                     </td>

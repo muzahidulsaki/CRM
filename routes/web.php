@@ -121,16 +121,24 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     // Employees (Team Management & Financial Ledger)
     Route::resource('employees', \App\Http\Controllers\EmployeeController::class);
 
+    // Video Editors Management & Ledgers
+    Route::get('/video-editors/ledgers', [VideoEditorLedgerController::class, 'index'])->name('video-editors.ledgers.index');
 
-    // Video Editors Management (Single Routes)
     Route::get('/video-editors', [VideoEditorController::class, 'index'])->name('video-editors.index');
     Route::get('/video-editors/create', [VideoEditorController::class, 'create'])->name('video-editors.create');
     Route::post('/video-editors', [VideoEditorController::class, 'store'])->name('video-editors.store');
+
+    // Dynamic parameter route must be BELOW static routes like 'ledgers' and 'create'
+    Route::get('/video-editors/{videoEditor}', [VideoEditorController::class, 'show'])->name('video-editors.show');
+
     Route::get('/video-editors/{videoEditor}/edit', [VideoEditorController::class, 'edit'])->name('video-editors.edit');
     Route::put('/video-editors/{videoEditor}', [VideoEditorController::class, 'update'])->name('video-editors.update');
     Route::delete('/video-editors/{videoEditor}', [VideoEditorController::class, 'destroy'])->name('video-editors.destroy');
 
+    
 
+    Route::get('video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])->name('video-editors.ledgers.show');
+    Route::post('video-editors/{videoEditor}/ledger-payment', [VideoEditorLedgerController::class, 'storePayment'])->name('video-editors.ledgers.payment');
 
     Route::get('video-editors/ledgers', [VideoEditorLedgerController::class, 'index'])->name('video-editors.ledgers.index');
     Route::get('video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])->name('video-editors.ledgers.show');
