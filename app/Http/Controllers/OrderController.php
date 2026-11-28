@@ -859,11 +859,10 @@ class OrderController extends Controller
 
 
 
-    public function show(Request $request, Order $order): View
+public function show(Request $request, Order $order): View
     {
         $order->load(['customer', 'quotation', 'lead', 'salesPerson', 'projectManager', 'project.tasks', 'clientPayments.receivedBy']);
 
-        // শোর পেজের জন্য মেট্রিক্স ও কারেন্ট টাইপ ডিফাইন করা
         $metrics = [
             'total' => Order::count(),
             'creative_count' => Order::where('order_type', 'creative')->count(),
@@ -873,11 +872,11 @@ class OrderController extends Controller
 
         $currentType = $order->order_type ?? 'all';
 
-        // আগের ফিল্টার করা পেজের URL ক্যাচ করা
+        // ইউজারের পাঠানো return_to রিকোয়েস্ট ক্যাচ করা, না থাকলে আগের পেজ বা ডিফল্ট ইনডেক্স
         $returnTo = $request->input('return_to');
         if (empty($returnTo)) {
             $prev = url()->previous();
-            if ($prev && str_contains($prev, '/orders') && !str_contains($prev, '/show')) {
+            if ($prev && str_contains($prev, '/orders') && !str_contains($prev, '/show') && !str_contains($prev, '/edit')) {
                 $returnTo = $prev;
             }
         }

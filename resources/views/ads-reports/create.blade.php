@@ -124,20 +124,20 @@
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Order Date</label>
-                        <input type="date" name="order_date" value="{{ old('order_date', date('Y-m-d')) }}" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl outline-none">
-                    </div>
+                   <div>
+    <label class="block font-bold text-slate-700 mb-1">Order Date</label>
+    <input type="date" name="order_date" value="{{ old('order_date', date('Y-m-d')) }}" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl outline-none">
+</div>
 
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Starting Date</label>
-                        <input type="date" name="starting_date" x-model="startDate" @change="calculateMetrics()" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl outline-none">
-                    </div>
+<div>
+    <label class="block font-bold text-slate-700 mb-1">Starting Date</label>
+    <input type="date" name="starting_date" x-model="startDate" @change="calculateMetrics()" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl outline-none">
+</div>
 
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">End Date</label>
-                        <input type="date" name="end_date" x-model="endDate" @change="calculateMetrics()" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl outline-none">
-                    </div>
+<div>
+    <label class="block font-bold text-slate-700 mb-1">End Date</label>
+    <input type="date" name="end_date" x-model="endDate" @change="calculateMetrics()" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl outline-none">
+</div>
 
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Total Days (Calculated)</label>

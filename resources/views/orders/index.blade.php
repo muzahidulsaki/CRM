@@ -494,24 +494,27 @@
                                         </span>
                                     </td>
 
-                                  <td class="py-3.5 px-4">
+                                    <td class="py-3.5 px-4">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
                                         <div class="flex flex-wrap items-center gap-1.5 mt-1">
                                             <!-- Service Category Badge -->
-                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
+                                            <span
+                                                class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
 
                                             <!-- Order Source Badge (NEW) -->
                                             @if (!empty($order->order_source))
-                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                <span
+                                                    class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
                                                     🏷️ {{ $order->order_source }}
                                                 </span>
                                             @endif
 
                                             <!-- Order Type Badge -->
                                             @if ($order->order_type && $order->order_type !== 'standard')
-                                                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                <span
+                                                    class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
                                                     {{ $order->order_type }}
                                                 </span>
                                             @endif
@@ -580,24 +583,27 @@
                                         @endif
                                     </td>
 
-                                  <td class="py-3.5 px-4">
+                                    <td class="py-3.5 px-4">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
                                         <div class="flex flex-wrap items-center gap-1.5 mt-1">
                                             <!-- Service Category Badge -->
-                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
+                                            <span
+                                                class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
 
                                             <!-- Order Source Badge (NEW) -->
                                             @if (!empty($order->order_source))
-                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                <span
+                                                    class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
                                                     🏷️ {{ $order->order_source }}
                                                 </span>
                                             @endif
 
                                             <!-- Order Type Badge -->
                                             @if ($order->order_type && $order->order_type !== 'standard')
-                                                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                <span
+                                                    class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
                                                     {{ $order->order_type }}
                                                 </span>
                                             @endif
@@ -777,24 +783,27 @@
                                         </span>
                                     </td>
 
-                                  <td class="py-3.5 px-4">
+                                    <td class="py-3.5 px-4">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
                                         <div class="flex flex-wrap items-center gap-1.5 mt-1">
                                             <!-- Service Category Badge -->
-                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
+                                            <span
+                                                class="px-2 py-0.5 bg-gray-100 text-gray-700 text-2xs font-semibold rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
 
                                             <!-- Order Source Badge (NEW) -->
                                             @if (!empty($order->order_source))
-                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                <span
+                                                    class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
                                                     🏷️ {{ $order->order_source }}
                                                 </span>
                                             @endif
 
                                             <!-- Order Type Badge -->
                                             @if ($order->order_type && $order->order_type !== 'standard')
-                                                <span class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
+                                                <span
+                                                    class="px-1.5 py-0.2 rounded text-[10px] font-bold uppercase {{ $order->order_type === 'creative' ? 'bg-indigo-100 text-indigo-800' : ($order->order_type === 'ads' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800') }}">
                                                     {{ $order->order_type }}
                                                 </span>
                                             @endif
@@ -1026,9 +1035,10 @@
                                                 {{ __($order->service_category) }}
                                             </span>
 
-                                               <!-- Order Source Badge (NEW) -->
+                                            <!-- Order Source Badge (NEW) -->
                                             @if (!empty($order->order_source))
-                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                <span
+                                                    class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
                                                     🏷️ {{ $order->order_source }}
                                                 </span>
                                             @endif
@@ -1183,7 +1193,7 @@
                                                 class="absolute left-0 z-50 mt-1 w-44 origin-top-left rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-slate-900/10 focus:outline-none text-left"
                                                 style="display: none;">
 
-                                                <a href="{{ route('orders.show', $order) }}"
+                                                <a href="{{ route('orders.show', ['order' => $order, 'return_to' => request()->fullUrl()]) }}"
                                                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition">
                                                     <svg class="w-4 h-4 text-indigo-500" fill="none"
                                                         stroke="currentColor" viewBox="0 0 24 24">
@@ -1254,9 +1264,10 @@
                                             <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
-                                               <!-- Order Source Badge (NEW) -->
+                                            <!-- Order Source Badge (NEW) -->
                                             @if (!empty($order->order_source))
-                                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
+                                                <span
+                                                    class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-2xs font-bold rounded-md">
                                                     🏷️ {{ $order->order_source }}
                                                 </span>
                                             @endif
