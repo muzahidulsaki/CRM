@@ -716,21 +716,27 @@
                             </button>
                         </div>
 
-                        <!-- Live Calculation Bar -->
+                      <!-- Live Calculation Bar with Initial Next Due Date -->
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-indigo-200 text-xs gap-3 mt-3">
-                            <div class="flex items-center gap-4">
+                            <div class="flex flex-wrap items-center gap-4">
                                 <span class="text-gray-600">{{ __('Initial Total:') }} <strong
                                         class="text-indigo-900 font-mono font-bold"
                                         x-text="'BDT ' + (parseFloat(creativeTotal) || 0).toLocaleString()"></strong></span>
                                 <span class="text-gray-600">{{ __('Total Paid:') }} <strong
                                         class="text-emerald-700 font-mono font-bold"
                                         x-text="'BDT ' + creativeTotalPaid().toLocaleString()"></strong></span>
-                            </div>
-                            <div>
                                 <span class="text-gray-600">{{ __('Calculated Due:') }} <strong
                                         class="text-rose-600 font-mono font-bold text-sm"
                                         x-text="'BDT ' + creativeDue().toLocaleString()"></strong></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label
+                                    class="text-2xs font-semibold text-gray-700 uppercase whitespace-nowrap">{{ __('Initial Next Due Pay Date') }}:</label>
+                                <input type="date" name="meta[initial_next_due_date]"
+                                    value="{{ old('meta.initial_next_due_date', $meta['initial_next_due_date'] ?? '') }}"
+                                    :disabled="orderType !== 'creative'"
+                                    class="text-xs rounded-lg border-gray-300 focus:ring-indigo-500 py-1 px-2 font-mono">
                             </div>
                         </div>
                     </div>
@@ -1130,10 +1136,10 @@
                             </button>
                         </div>
 
-                        <!-- Live Calculation Bar & Next Due Date -->
+                       <!-- Live Calculation Bar & Next Due Date -->
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-blue-200 text-xs gap-3 mt-3">
-                            <div class="flex items-center gap-4">
+                            <div class="flex flex-wrap items-center gap-4">
                                 <span class="text-gray-600">{{ __('Initial Total:') }} <strong
                                         class="text-blue-950 font-mono font-bold"
                                         x-text="'BDT ' + (parseFloat(softTotal) || 0).toLocaleString()"></strong></span>
@@ -1148,7 +1154,7 @@
                                 <label
                                     class="text-2xs font-semibold text-gray-700 uppercase whitespace-nowrap">{{ __('Initial Next Due Pay Date') }}:</label>
                                 <input type="date" name="meta[initial_next_due_date]"
-                                    value="{{ old('meta.initial_next_due_date') }}"
+                                    value="{{ old('meta.initial_next_due_date', $meta['initial_next_due_date'] ?? '') }}"
                                     :disabled="orderType !== 'web_software'"
                                     class="text-xs rounded-lg border-gray-300 focus:ring-blue-500 py-1 px-2 font-mono">
                             </div>
