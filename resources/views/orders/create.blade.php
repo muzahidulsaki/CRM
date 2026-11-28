@@ -61,7 +61,7 @@
                 <input type="hidden" name="quotation_id" value="{{ $preselectedQuotation->id }}">
             @endif
 
-            <!-- SECTION 1: SEARCH & SELECT CLIENT VIA WHATSAPP (Live Searching Dropdown) -->
+            {{-- <!-- SECTION 1: SEARCH & SELECT CLIENT VIA WHATSAPP (Live Searching Dropdown) -->
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
                 <div class="flex items-center justify-between border-b pb-3">
                     <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
@@ -186,6 +186,148 @@
                                         <span x-text="cust.whatsapp ? cust.whatsapp : (cust.phone || '-')"></span>
                                     </div>
                                     <div class="text-[10px] text-gray-400 font-mono"
+                                        x-text="cust.phone ? ('📞 ' + cust.phone) : ''"></div>
+                                </div>
+                            </div>
+                        </template>
+                        <div x-show="isSearching && filteredCustomers.length === 0"
+                            class="p-4 text-center text-xs text-emerald-600 font-medium">
+                            {{ __('Searching database...') }}
+                        </div>
+                        <div x-show="!isSearching && filteredCustomers.length === 0"
+                            class="p-4 text-center text-xs text-gray-400">
+                            {{ __('No matching client found for this WhatsApp number, code, or name.') }}
+                        </div>
+                    </div>
+                </div>
+            </div> --}}
+
+            <!-- SECTION 1: SEARCH & SELECT CLIENT VIA WHATSAPP (Live Searching Dropdown) -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                <div class="flex items-center justify-between border-b pb-3">
+                    <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                        <span
+                            class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">1</span>
+                        {{ __('Client Selection') }}
+                        <span
+                            class="text-xs font-normal text-gray-500">({{ __('Search directly by WhatsApp number, Phone, or Name') }})</span>
+                    </h3>
+                    <span class="text-xs text-rose-500 font-semibold">* {{ __('Required') }}</span>
+                </div>
+
+                <!-- Hidden Customer ID input submitted with form -->
+                <input type="hidden" name="customer_id" :value="selectedCustomer ? selectedCustomer.id : ''" required>
+
+                <!-- Selected Customer Preview Card -->
+                <template x-if="selectedCustomer">
+                    <div
+                        class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                                <span x-text="(selectedCustomer.name || '?').charAt(0).toUpperCase()"></span>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-bold text-emerald-950 text-sm" x-text="selectedCustomer.name"></h4>
+                                    <span
+                                        class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-200/60 text-emerald-900"
+                                        x-text="selectedCustomer.customer_code || selectedCustomer.lead_code"></span>
+                                    <template x-if="selectedCustomer.badge">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold"
+                                            :class="selectedCustomer.type === 'lead' ? 'bg-amber-100 text-amber-800' :
+                                                'bg-emerald-100 text-emerald-800'"
+                                            x-text="selectedCustomer.badge"></span>
+                                    </template>
+                                </div>
+                                <div class="text-xs text-emerald-800 flex flex-wrap items-center gap-3 mt-1">
+                                    <template x-if="selectedCustomer.company_name">
+                                        <span x-text="selectedCustomer.company_name + ' &bull;'"></span>
+                                    </template>
+                                    <template x-if="selectedCustomer.phone">
+                                        <span class="font-mono font-semibold"
+                                            x-text="'📞 ' + selectedCustomer.phone"></span>
+                                    </template>
+                                    <template x-if="selectedCustomer.whatsapp">
+                                        <span
+                                            class="inline-flex items-center gap-1 font-mono font-bold text-emerald-700">
+                                            <span>💬 WhatsApp:</span>
+                                            <span x-text="selectedCustomer.whatsapp"></span>
+                                        </span>
+                                    </template>
+
+                                    <!-- CLIENT TEMPERATURE BADGE & SELECTOR -->
+                                    <template x-if="selectedCustomer.lead_id">
+                                        <div
+                                            class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-amber-300 shadow-2xs">
+                                            <span class="font-bold text-gray-700 text-[11px]">🌡️ Temperature:</span>
+                                            <select x-model="selectedCustomer.lead_temperature"
+                                                @change="updateLeadTemp(selectedCustomer)"
+                                                class="text-xs font-bold py-0.5 px-2 rounded border-gray-300 text-amber-800 bg-amber-50 focus:ring-amber-500 focus:border-amber-500">
+                                                <option value="Win Will Pay">Win Will Pay</option>
+                                                <option value="Win Hot">Win Hot</option>
+                                                <option value="Win">Win</option>
+                                                <option value="Will Pay">Will Pay</option>
+                                                <option value="Hot">Hot</option>
+                                                <option value="Warm">Warm</option>
+                                                <option value="Cold">Cold</option>
+                                            </select>
+                                            <span x-show="tempUpdating"
+                                                class="text-[10px] text-indigo-600 font-semibold">Updating...</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" @click="clearCustomer()"
+                            class="px-3.5 py-1.5 bg-white border border-gray-200 hover:bg-rose-50 hover:border-rose-300 text-rose-600 rounded-lg text-xs font-semibold transition shrink-0">
+                            {{ __('Change Client') }}
+                        </button>
+                    </div>
+                </template>
+
+                <!-- Interactive Live Search Dropdown -->
+                <div x-show="!selectedCustomer" class="relative" @click.outside="isOpen = false">
+                    <div class="relative">
+                        <input type="text" x-model="searchQuery" @focus="isOpen = true"
+                            @input="isOpen = true; onSearchInput()"
+                            placeholder="{{ __('Type Client WhatsApp Number, Phone, Lead ID/Token, or Name to search...') }}"
+                            class="w-full text-sm pl-10 pr-24 py-2.5 rounded-xl border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 shadow-2xs font-mono">
+                        <svg class="w-5 h-5 text-emerald-600 absolute left-3 top-3" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <span x-show="isSearching" x-cloak
+                            class="absolute right-3 top-3 text-xs font-semibold text-emerald-600">
+                            {{ __('Searching...') }}
+                        </span>
+                    </div>
+
+                    <!-- Dropdown Results -->
+                    <div x-show="isOpen" x-cloak
+                        class="absolute z-30 mt-1 w-full bg-white rounded-xl shadow-xl border border-gray-200 max-h-72 overflow-y-auto divide-y divide-gray-100">
+                        <template x-for="cust in filteredCustomers" :key="cust.id">
+                            <div @click="selectCustomer(cust)"
+                                class="p-3 hover:bg-emerald-50/70 cursor-pointer transition flex items-center justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-gray-900 text-sm" x-text="cust.name"></span>
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold"
+                                            :class="cust.type === 'lead' ? 'bg-amber-100 text-amber-800' :
+                                                'bg-emerald-100 text-emerald-800'"
+                                            x-text="cust.badge"></span>
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-0.5"
+                                        x-text="cust.company_name ? cust.company_name : 'Individual Client'"></div>
+                                </div>
+                                <div class="text-right">
+                                    <div
+                                        class="text-xs font-mono font-bold text-emerald-700 flex items-center gap-1 justify-end">
+                                        <span>💬</span>
+                                        <span x-text="cust.whatsapp ? cust.whatsapp : (cust.phone || '-')"></span>
+                                    </div>
+                                    <div class="text-[10px] text-gray-400 font-mono mt-0.5"
                                         x-text="cust.phone ? ('📞 ' + cust.phone) : ''"></div>
                                 </div>
                             </div>
@@ -844,8 +986,7 @@
                             <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Next Renew Payment Date') }}</label>
                             <input type="date" name="meta[next_renew_date]"
-                                value="{{ old('meta.next_renew_date') }}"
-                                :disabled="orderType !== 'web_software'"
+                                value="{{ old('meta.next_renew_date') }}" :disabled="orderType !== 'web_software'"
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500 font-mono">
                         </div>
 
@@ -1022,37 +1163,43 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Domain / Live URL') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Domain / Live URL') }}</label>
                                 <input type="text" name="meta[domain]" value="{{ old('meta.domain') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="https://clientdomain.com"
                                     class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
-                                <input type="text" name="meta[webmail_link]" value="{{ old('meta.webmail_link') }}"
-                                    :disabled="orderType !== 'web_software'" placeholder="https://webmail.domain.com"
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Webmail Link') }}</label>
+                                <input type="text" name="meta[webmail_link]"
+                                    value="{{ old('meta.webmail_link') }}" :disabled="orderType !== 'web_software'"
+                                    placeholder="https://webmail.domain.com"
                                     class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Mail Address') }}</label>
                                 <input type="email" name="meta[webmail_address]"
-                                    value="{{ old('meta.webmail_address') }}" :disabled="orderType !== 'web_software'"
-                                    placeholder="info@domain.com"
+                                    value="{{ old('meta.webmail_address') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="info@domain.com"
                                     class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Password') }}</label>
                                 <input type="text" name="meta[webmail_password]"
-                                    value="{{ old('meta.webmail_password') }}" :disabled="orderType !== 'web_software'"
-                                    placeholder="Webmail password"
+                                    value="{{ old('meta.webmail_password') }}"
+                                    :disabled="orderType !== 'web_software'" placeholder="Webmail password"
                                     class="w-full text-sm font-mono rounded-lg border-gray-300 focus:ring-blue-500">
                             </div>
 
                             <div class="sm:col-span-2">
-                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
+                                <label
+                                    class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Recovery Mail') }}</label>
                                 <input type="email" name="meta[webmail_recovery_mail]"
                                     value="{{ old('meta.webmail_recovery_mail') }}"
                                     :disabled="orderType !== 'web_software'" placeholder="recovery@gmail.com"

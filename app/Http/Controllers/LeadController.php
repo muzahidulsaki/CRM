@@ -22,7 +22,6 @@ class LeadController extends Controller
     public function index(Request $request): View
     {
 
-
         $query = Lead::with(['assignedUser', 'creator', 'customer']);
 
         // Search query
@@ -30,14 +29,14 @@ class LeadController extends Controller
             $normalizedSearch = PhoneHelper::normalize($search);
             $query->where(function ($q) use ($search, $normalizedSearch) {
                 $q->where('lead_code', 'like', "%{$search}%")
-                  ->orWhere('name', 'like', "%{$search}%")
-                  ->orWhere('company_name', 'like', "%{$search}%")
-                  ->orWhere('phone', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('name', 'like', "%{$search}%")
+                    ->orWhere('company_name', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
 
                 if ($normalizedSearch) {
                     $q->orWhere('normalized_phone', 'like', "%{$normalizedSearch}%")
-                      ->orWhere('normalized_whatsapp', 'like', "%{$normalizedSearch}%");
+                        ->orWhere('normalized_whatsapp', 'like', "%{$normalizedSearch}%");
                 }
             });
         }
@@ -48,24 +47,24 @@ class LeadController extends Controller
         }
 
 
-     // Service Category Filter Handler (Matched with Leads, Customers & Orders)
+        // Service Category Filter Handler (Matched with Leads, Customers & Orders)
         if ($serviceCategory = $request->input('service') ?? $request->input('category')) {
             $query->where(function ($q) use ($serviceCategory) {
                 // ১. লিডের নিজের interested_service বা interested_products এ ম্যাচ করলে
                 $q->where('interested_service', 'like', "%{$serviceCategory}%")
-                  ->orWhere('interested_products', 'like', "%{$serviceCategory}%")
-                  // ২. অথবা লিডের সাথে যুক্ত কাস্টমার বা তার অর্ডারের service_category তে ম্যাচ করলে
-                  ->orWhereHas('customer.orders', function ($oq) use ($serviceCategory) {
-                      $oq->where('service_category', 'like', "%{$serviceCategory}%");
-                  })
-                  // ৩. অথবা ফোনের মাধ্যমে কাস্টমার বা অর্ডারের ক্যাটাগরি ম্যাচ করলে
-                  ->orWhereIn('phone', function ($sub) use ($serviceCategory) {
-                      $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) use ($serviceCategory) {
-                          $sub2->select('customer_id')->from('orders')
-                               ->where('service_category', 'like', "%{$serviceCategory}%")
-                               ->whereNull('deleted_at');
-                      });
-                  });
+                    ->orWhere('interested_products', 'like', "%{$serviceCategory}%")
+                    // ২. অথবা লিডের সাথে যুক্ত কাস্টমার বা তার অর্ডারের service_category তে ম্যাচ করলে
+                    ->orWhereHas('customer.orders', function ($oq) use ($serviceCategory) {
+                        $oq->where('service_category', 'like', "%{$serviceCategory}%");
+                    })
+                    // ৩. অথবা ফোনের মাধ্যমে কাস্টমার বা অর্ডারের ক্যাটাগরি ম্যাচ করলে
+                    ->orWhereIn('phone', function ($sub) use ($serviceCategory) {
+                        $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) use ($serviceCategory) {
+                            $sub2->select('customer_id')->from('orders')
+                                ->where('service_category', 'like', "%{$serviceCategory}%")
+                                ->whereNull('deleted_at');
+                        });
+                    });
             });
         }
 
@@ -104,15 +103,15 @@ class LeadController extends Controller
 
         if ($isOverdueFollowup) {
             $query->whereNotNull(DB::raw('COALESCE(followup_next_date, next_followup_date)'))
-                  ->whereDate(DB::raw('COALESCE(followup_next_date, next_followup_date)'), '<', $today)
-                  ->whereNotIn('lead_status', ['Won', 'Lost']);
+                ->whereDate(DB::raw('COALESCE(followup_next_date, next_followup_date)'), '<', $today)
+                ->whereNotIn('lead_status', ['Won', 'Lost']);
         } elseif ($isTodayFollowup) {
             $query->whereNotNull(DB::raw('COALESCE(followup_next_date, next_followup_date)'))
-                  ->whereDate(DB::raw('COALESCE(followup_next_date, next_followup_date)'), $today)
-                  ->whereNotIn('lead_status', ['Won', 'Lost']);
+                ->whereDate(DB::raw('COALESCE(followup_next_date, next_followup_date)'), $today)
+                ->whereNotIn('lead_status', ['Won', 'Lost']);
         } elseif ($isUpcomingFollowup) {
             $query->whereNotNull(DB::raw('COALESCE(followup_next_date, next_followup_date)'))
-                  ->whereDate(DB::raw('COALESCE(followup_next_date, next_followup_date)'), '>', $today);
+                ->whereDate(DB::raw('COALESCE(followup_next_date, next_followup_date)'), '>', $today);
         }
 
         // Today Meeting Date Filter
@@ -131,70 +130,70 @@ class LeadController extends Controller
             if ($existingOrder === 'has_orders') {
                 $query->where(function ($q) {
                     $q->whereHas('customer.orders')
-                      ->orWhereIn('id', function ($sub) {
-                          $sub->select('lead_id')->from('orders')->whereNotNull('lead_id')->whereNull('deleted_at');
-                      })
-                      ->orWhereIn('phone', function ($sub) {
-                          $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) {
-                              $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
-                          });
-                      })
-                      ->orWhereIn('normalized_phone', function ($sub) {
-                          $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) {
-                              $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
-                          });
-                      });
+                        ->orWhereIn('id', function ($sub) {
+                            $sub->select('lead_id')->from('orders')->whereNotNull('lead_id')->whereNull('deleted_at');
+                        })
+                        ->orWhereIn('phone', function ($sub) {
+                            $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) {
+                                $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
+                            });
+                        })
+                        ->orWhereIn('normalized_phone', function ($sub) {
+                            $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) {
+                                $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
+                            });
+                        });
                 });
             } elseif ($existingOrder === 'no_orders') {
                 $query->whereDoesntHave('customer.orders')
-                      ->whereNotIn('id', function ($sub) {
-                          $sub->select('lead_id')->from('orders')->whereNotNull('lead_id')->whereNull('deleted_at');
-                      })
-                      ->whereNotIn('phone', function ($sub) {
-                          $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) {
-                              $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
-                          });
-                      })
-                      ->whereNotIn('normalized_phone', function ($sub) {
-                          $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) {
-                              $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
-                          });
-                      });
+                    ->whereNotIn('id', function ($sub) {
+                        $sub->select('lead_id')->from('orders')->whereNotNull('lead_id')->whereNull('deleted_at');
+                    })
+                    ->whereNotIn('phone', function ($sub) {
+                        $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) {
+                            $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
+                        });
+                    })
+                    ->whereNotIn('normalized_phone', function ($sub) {
+                        $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) {
+                            $sub2->select('customer_id')->from('orders')->whereNull('deleted_at');
+                        });
+                    });
             } else {
                 $query->where(function ($q) use ($existingOrder) {
                     $q->whereHas('customer.orders', function ($oq) use ($existingOrder) {
                         $oq->where('service_category', $existingOrder)
-                           ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                            ->orWhere('service_category', 'like', "%{$existingOrder}%");
                     })
-                    ->orWhereIn('id', function ($sub) use ($existingOrder) {
-                        $sub->select('lead_id')->from('orders')
-                            ->whereNotNull('lead_id')
-                            ->where(function ($catQ) use ($existingOrder) {
-                                $catQ->where('service_category', $existingOrder)
-                                     ->orWhere('service_category', 'like', "%{$existingOrder}%");
-                            })
-                            ->whereNull('deleted_at');
-                    })
-                    ->orWhereIn('phone', function ($sub) use ($existingOrder) {
-                        $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) use ($existingOrder) {
-                            $sub2->select('customer_id')->from('orders')
-                                 ->where(function ($catQ) use ($existingOrder) {
-                                     $catQ->where('service_category', $existingOrder)
-                                          ->orWhere('service_category', 'like', "%{$existingOrder}%");
-                                 })
-                                 ->whereNull('deleted_at');
+                        ->orWhereIn('id', function ($sub) use ($existingOrder) {
+                            $sub->select('lead_id')->from('orders')
+                                ->whereNotNull('lead_id')
+                                ->where(function ($catQ) use ($existingOrder) {
+                                    $catQ->where('service_category', $existingOrder)
+                                        ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                                })
+                                ->whereNull('deleted_at');
+                        })
+                        ->orWhereIn('phone', function ($sub) use ($existingOrder) {
+                            $sub->select('phone')->from('customers')->whereIn('id', function ($sub2) use ($existingOrder) {
+                                $sub2->select('customer_id')->from('orders')
+                                    ->where(function ($catQ) use ($existingOrder) {
+                                        $catQ->where('service_category', $existingOrder)
+                                            ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                                    })
+                                    ->whereNull('deleted_at');
+                            });
+                        })
+                        ->orWhereIn('normalized_phone', function ($sub) use ($existingOrder) {
+                            $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) use ($existingOrder) {
+                                $sub2->select('customer_id')->from('orders')
+                                    ->where(function ($catQ) use ($existingOrder) {
+                                        $catQ->where('service_category', $existingOrder)
+                                            ->orWhere('service_category', 'like', "%{$existingOrder}%");
+                                    })
+                                    ->whereNull('deleted_at');
+                            });
                         });
-                    })
-                    ->orWhereIn('normalized_phone', function ($sub) use ($existingOrder) {
-                        $sub->select('normalized_phone')->from('customers')->whereIn('id', function ($sub2) use ($existingOrder) {
-                            $sub2->select('customer_id')->from('orders')
-                                 ->where(function ($catQ) use ($existingOrder) {
-                                     $catQ->where('service_category', $existingOrder)
-                                          ->orWhere('service_category', 'like', "%{$existingOrder}%");
-                                 })
-                                 ->whereNull('deleted_at');
-                        });
-                    });
                 });
             }
         }
@@ -213,13 +212,14 @@ class LeadController extends Controller
 
         // Metrics for summary badges (Directly mapped to lead_temperature values)
         $today = now()->format('Y-m-d');
-        $metrics = [
+       $metrics = [
             'total' => Lead::count(),
             'new' => Lead::where('lead_status', 'New')->count(),
             'interested' => Lead::where('lead_status', 'Interested')->count(),
             'proposal' => Lead::where('lead_status', 'Proposal Sent')->count(),
-            'win' => Lead::where('lead_temperature', 'win')->count(),
-            'win_hot' => Lead::where('lead_temperature', 'win Hot')->count(),
+            'win' => Lead::where('lead_temperature', 'Win')->count(),
+            'win_hot' => Lead::where('lead_temperature', 'Win Hot')->count(),
+            'win_will_pay' => Lead::where('lead_temperature', 'Win Will Pay')->count(), // নতুন যুক্ত করা হলো
             'lost' => Lead::where('lead_status', 'Lost')->count(),
             'will_pay' => Lead::where('lead_temperature', 'Will Pay')->count(),
             'hot' => Lead::where('lead_temperature', 'Hot')->count(),
@@ -302,7 +302,7 @@ class LeadController extends Controller
             'phone' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:255'],
             'lead_source' => ['required', 'string', 'max:255'],
-            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold,Win,Win Hot'],
+            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold,Win,Win Hot,Win Will Pay'],
             'lead_status' => ['required', 'in:New,Contacted,Interested,Meeting/Demo,Proposal Sent,Negotiation,Won,Lost'],
             'budget' => ['nullable', 'numeric', 'min:0'],
             'discussed_amount' => ['nullable', 'numeric', 'min:0'],
@@ -470,7 +470,7 @@ class LeadController extends Controller
             'phone' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:255'],
             'lead_source' => ['required', 'string', 'max:255'],
-            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold,Win,Win Hot'],
+            'lead_temperature' => ['required', 'in:Will Pay,Hot,Warm,Cold,Win,Win Hot,Win Will Pay'],
             'lead_status' => ['required', 'in:New,Contacted,Interested,Meeting/Demo,Proposal Sent,Negotiation,Won,Lost'],
             'budget' => ['nullable', 'numeric', 'min:0'],
             'discussed_amount' => ['nullable', 'numeric', 'min:0'],

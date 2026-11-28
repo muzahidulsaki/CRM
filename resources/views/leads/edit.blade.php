@@ -91,34 +91,44 @@
                         </label>
                         <select name="lead_temperature" required
                             class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" disabled
+                                {{ old('lead_temperature', $lead->lead_temperature) ? '' : 'selected' }}>
+                                {{ __('Select Temperature') }}</option>
+
+                            <option value="Win Will Pay"
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win Will Pay' ? 'selected' : '' }}>
+                                🏆 Win Will Pay
+                            </option>
+
+                            <option value="Win Hot"
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win Hot' ? 'selected' : '' }}>
+                                🌟 Win Hot
+                            </option>
+
+                            <option value="Win"
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win' ? 'selected' : '' }}>
+                                🏆 Win
+                            </option>
 
                             <option value="Will Pay"
                                 {{ old('lead_temperature', $lead->lead_temperature) === 'Will Pay' ? 'selected' : '' }}>
-                                💰 Will Pay</option>
+                                💰 Will Pay
+                            </option>
+                            <option value="Hot"
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Hot' ? 'selected' : '' }}>
+                                ⚡ Hot
+                            </option>
 
                             <option value="Warm"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Warm' ? 'selected' : '' }}>🔥
-                                Warm</option>
-
-                            <option value="Hot"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Hot' ? 'selected' : '' }}>⚡
-                                Hot</option>
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Warm' ? 'selected' : '' }}>
+                                🔥 Warm
+                            </option>
 
                             <option value="Cold"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Cold' ? 'selected' : '' }}>❄️
-                                Cold</option>
-
-                            <!-- নতুন যুক্ত করা Won অপশন -->
-                            <option value="Win"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win' ? 'selected' : '' }}>
-                                🏆 Win</option>
-
-                            <!-- নতুন যুক্ত করা Won Hot অপশন -->
-                            <option value="Win Hot"
-                                {{ old('lead_temperature', $lead->lead_temperature) === 'Win Hot' ? 'selected' : '' }}>
-                                🌟 Win Hot</option>
+                                {{ old('lead_temperature', $lead->lead_temperature) === 'Cold' ? 'selected' : '' }}>
+                                ❄️ Cold
+                            </option>
                         </select>
-
                         @error('lead_temperature')
                             <span class="text-rose-600 text-xs">{{ $message }}</span>
                         @enderror

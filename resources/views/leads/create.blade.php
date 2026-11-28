@@ -142,30 +142,42 @@
                         @enderror
                     </div>
 
-                    <!-- Temperature -->
+                     <!-- Temperature -->
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
                             {{ __('Client Temperature') }} <span class="text-rose-500">*</span>
                         </label>
                         <select name="lead_temperature" required
                             class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="" disabled {{ old('lead_temperature') ? '' : 'selected' }}>
+                                {{ __('Select Temperature') }}</option>
+
+                            <option value="Win Will Pay"
+                                {{ old('lead_temperature') === 'Win Will Pay' ? 'selected' : '' }}>
+                                🏆 Win Will Pay
+                            </option>
+
+                            <option value="Win Hot" {{ old('lead_temperature') === 'Win Hot' ? 'selected' : '' }}>
+                                🌟 Win Hot
+                            </option>
+
+                            <option value="Win" {{ old('lead_temperature') === 'Win' ? 'selected' : '' }}>
+                                🏆 Win
+                            </option>
+
                             <option value="Will Pay" {{ old('lead_temperature') === 'Will Pay' ? 'selected' : '' }}>
                                 💰 Will Pay
-                            </option>
-                            <option value="Warm" {{ old('lead_temperature', 'Warm') === 'Warm' ? 'selected' : '' }}>
-                                🔥 Warm
                             </option>
                             <option value="Hot" {{ old('lead_temperature') === 'Hot' ? 'selected' : '' }}>
                                 ⚡ Hot
                             </option>
+
+                            <option value="Warm" {{ old('lead_temperature') === 'Warm' ? 'selected' : '' }}>
+                                🔥 Warm
+                            </option>
+
                             <option value="Cold" {{ old('lead_temperature') === 'Cold' ? 'selected' : '' }}>
                                 ❄️ Cold
-                            </option>
-                            <option value="Win" {{ old('lead_temperature') === 'Win' ? 'selected' : '' }}>
-                                🏆 Win
-                            </option>
-                            <option value="Win Hot" {{ old('lead_temperature') === 'Win Hot' ? 'selected' : '' }}>
-                                🌟 Win Hot
                             </option>
                         </select>
                         @error('lead_temperature')

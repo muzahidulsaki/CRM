@@ -163,12 +163,13 @@
                                             <select x-model="selectedCustomer.lead_temperature"
                                                 @change="updateLeadTemp(selectedCustomer)"
                                                 class="text-xs font-bold py-0.5 px-2 rounded border-gray-300 text-amber-800 bg-amber-50 focus:ring-amber-500 focus:border-amber-500">
-                                                <option value="Will Pay">Will Pay</option>
-                                                <option value="Hot">Hot</option>
-                                                <option value="Warm">Warm</option>
-                                                <option value="Cold">Cold</option>
-                                                <option value="Win">Win</option>
-                                                <option value="Win Hot">Win Hot</option>
+                                                <option value="Win Will Pay">🏆 Win Will Pay</option>
+                                                <option value="Win Hot">🌟 Win Hot</option>
+                                                <option value="Win">🏆 Win</option>
+                                                <option value="Will Pay">💰 Will Pay</option>
+                                                <option value="Hot">⚡ Hot</option>
+                                                <option value="Warm">🔥 Warm</option>
+                                                <option value="Cold">❄️ Cold</option>
                                             </select>
                                             <span x-show="tempUpdating"
                                                 class="text-[10px] text-indigo-600 font-semibold">Updating...</span>
