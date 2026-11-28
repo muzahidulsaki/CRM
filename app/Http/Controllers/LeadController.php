@@ -212,7 +212,7 @@ class LeadController extends Controller
 
         // Metrics for summary badges (Directly mapped to lead_temperature values)
         $today = now()->format('Y-m-d');
-       $metrics = [
+        $metrics = [
             'total' => Lead::count(),
             'new' => Lead::where('lead_status', 'New')->count(),
             'interested' => Lead::where('lead_status', 'Interested')->count(),
@@ -483,13 +483,16 @@ class LeadController extends Controller
         $oldAssigned = $lead->assigned_to;
 
         $updateData = $request->all();
+
+        // ১. Interested products/service খালি করলে ডাটাবেজে যেন null বা ফাঁকা হয়ে যায়
+        $updateData['interested_products'] = $request->filled('interested_products') ? $request->input('interested_products') : null;
+        $updateData['interested_service'] = $request->filled('interested_products') ? $request->input('interested_products') : null;
+
         if (empty($updateData['name'])) {
             $updateData['name'] = $request->filled('company_name') ? $request->input('company_name') : '-';
         }
-        if (!empty($updateData['interested_products']) && empty($updateData['interested_service'])) {
-            $updateData['interested_service'] = $updateData['interested_products'];
-        }
 
+        // ২. ডেট ফিল্ডগুলোর সঠিক ফরম্যাট হ্যান্ডেলিং
         if ($request->has('followup_next_date')) {
             $nextDate = $request->input('followup_next_date');
             $updateData['followup_next_date'] = !empty($nextDate) ? $nextDate : null;
@@ -535,14 +538,11 @@ class LeadController extends Controller
             ->with('success', "Lead {$lead->lead_code} updated successfully.");
     }
 
-    /**
-     * Quick status update (e.g. from pipeline or detail dropdown).
-     */
     public function updateStatus(Request $request, Lead $lead): JsonResponse|RedirectResponse
     {
         $request->validate([
             'lead_status' => ['nullable', 'in:New,Contacted,Interested,Meeting/Demo,Proposal Sent,Negotiation,Won,Lost'],
-            'lead_temperature' => ['nullable', 'in:Will Pay,Hot,Warm,Cold,Won,Won Hot'],
+            'lead_temperature' => ['nullable', 'in:Will Pay,Hot,Warm,Cold,Win,Win Hot,Win Will Pay'],
             'lost_reason' => ['nullable', 'string'],
         ]);
 
@@ -585,7 +585,6 @@ class LeadController extends Controller
 
         return back()->with('success', 'Status updated successfully.');
     }
-
     /**
      * Convert Lead to Customer explicitly.
      */
