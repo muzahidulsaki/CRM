@@ -88,11 +88,59 @@
     document.addEventListener("DOMContentLoaded", function() {
         flatpickr('input[type="date"]', {
             altInput: true,
-            altFormat: "d/m/Y",      // ইউজারকে দেখাবে: 28/11/2026 (dd/mm/yyyy)
-            dateFormat: "Y-m-d",     // ব্যাকএন্ড/লারাভেলে সেভ হবে: 2026-11-28
+            altFormat: "d/m/Y", // ইউজারকে দেখাবে: 28/11/2026 (dd/mm/yyyy)
+            dateFormat: "Y-m-d", // ব্যাকএন্ড/লারাভেলে সেভ হবে: 2026-11-28
             allowInput: true
         });
     });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // সাধারণ ডেট ইনপুটগুলোর জন্য
+        flatpickr('input[type="date"]', {
+            altInput: true,
+            altFormat: "d/m/Y",
+            dateFormat: "Y-m-d",
+            allowInput: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                instance.element.dispatchEvent(new Event('input', {
+                    bubbles: true
+                }));
+                instance.element.dispatchEvent(new Event('change', {
+                    bubbles: true
+                }));
+            }
+        });
+
+        // ডেট ও টাইম (datetime-local) ইনপুটগুলোর জন্য
+        flatpickr('input[type="datetime-local"]', {
+            altInput: true,
+            altFormat: "d/m/Y h:i K", // ইউজার দেখবে: 28/11/2026 03:30 PM
+            dateFormat: "Y-m-d\TH:i", // ব্যাকএন্ডে যাবে: 2026-11-28T15:30
+            enableTime: true,
+            allowInput: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                instance.element.dispatchEvent(new Event('input', {
+                    bubbles: true
+                }));
+                instance.element.dispatchEvent(new Event('change', {
+                    bubbles: true
+                }));
+            }
+        });
+    });
+
+    document.querySelectorAll('input[type="date"]:not([x-init])').forEach(el => {
+    if (!el._flatpickr) {
+        flatpickr(el, {
+            altInput: true,
+            altFormat: "d/m/Y",
+            dateFormat: "Y-m-d",
+            allowInput: true
+        });
+    }
+});
 </script>
 
 </html>

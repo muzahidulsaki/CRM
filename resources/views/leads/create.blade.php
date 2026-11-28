@@ -142,7 +142,7 @@
                         @enderror
                     </div>
 
-                     <!-- Temperature -->
+                    <!-- Temperature -->
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">
                             {{ __('Client Temperature') }} <span class="text-rose-500">*</span>
@@ -549,7 +549,7 @@
                         <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">⏰
                             {{ __('Next Meeting Date & Time') }}</label>
                         <input type="datetime-local" name="next_meeting_datetime"
-                            value="{{ old('next_meeting_datetime') }}"
+                            value="{{ old('next_meeting_datetime', isset($lead) && $lead->next_meeting_datetime ? \Carbon\Carbon::parse($lead->next_meeting_datetime)->format('Y-m-d\TH:i') : '') }}"
                             class="w-full text-sm border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                     </div>
                 </div>

@@ -54,10 +54,11 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
             <form action="{{ route('daily-reports.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-3">
-                    <div>
-                        <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Date</label>
-                        <input type="date" name="date" value="{{ request('date', $selectedDate) }}" class="text-xs px-3 py-1.5 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
+                   <div>
+    <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Date</label>
+    <input type="date" name="date" value="{{ request('date', $selectedDate) }}"
+        class="text-xs px-3 py-1.5 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+</div>
 
                     @if($isAdminOrManager)
                     <div>

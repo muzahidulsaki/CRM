@@ -925,6 +925,15 @@
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
                         </div>
 
+                         <div>
+                            <label
+                                class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Starting Date') }}</label>
+                            <input type="date" name="meta[starting_date]"
+                                value="{{ old('meta.starting_date', $meta['starting_date'] ?? '') }}"
+                                :disabled="orderType !== 'web_software'"
+                                class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
+                        </div>
+
                         <div>
                             <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Complete Date') }}</label>

@@ -521,7 +521,8 @@
                                         </div>
                                     </td>
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"
+                                        style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -811,7 +812,8 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"
+                                        style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -1053,7 +1055,8 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"
+                                        style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">
@@ -1282,7 +1285,8 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap"
+                                        style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
                                                 class="font-medium text-gray-900 hover:text-indigo-600 block">

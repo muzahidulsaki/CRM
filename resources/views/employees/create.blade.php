@@ -100,11 +100,11 @@
                     </div>
 
                     <!-- Joining Date -->
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Joining Date') }}</label>
-                        <input type="date" name="joining_date" value="{{ old('joining_date', date('Y-m-d')) }}"
-                            class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
-                    </div>
+                   <div>
+    <label class="block text-sm font-semibold text-gray-700 mb-1">{{ __('Joining Date') }}</label>
+    <input type="date" name="joining_date" value="{{ old('joining_date', date('Y-m-d')) }}"
+        class="w-full text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+</div>
 
                     <!-- Emergency Contact -->
                     <div>
