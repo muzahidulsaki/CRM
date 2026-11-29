@@ -450,20 +450,45 @@
                     <!-- 🎨 CREATIVE ORDERS TABLE -->
                     <table class="min-w-full divide-y divide-gray-200 text-left text-xs">
                         <thead class="bg-indigo-50/70 text-indigo-900 font-bold uppercase tracking-wider">
-                            <tr>
+                            <tr class="text-center">
                                 <th class="py-3 px-3 whitespace-nowrap text-center w-12">{{ __('Actions') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Code') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Status') }}</th>
-                                <th class="py-3.5 px-4 whitespace-nowrap">{{ __('Order Name & Category') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Client & Contact Info') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Service & Details') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Script Status') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Voice Status') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Service Provider') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Starting Date') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Complete Date') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Why Not Delivery') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap">
+                                    {{ __('Order ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Code</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Order ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Status</div>
+                                </th>
+                                <th class="py-3.5 px-4 whitespace-nowrap text-center">{{ __('Order Name ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Category</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Client & ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Contact Info</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Service') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Details</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Script') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Status</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Voice') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Status</div>
+                                </th>
+                                <th class="py-3.5 px-4">{{ __('Price & ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Payment (BDT)</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Service') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Provider</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Starting') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Date</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Complete') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Date</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Why Not ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Delivery</div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -479,7 +504,7 @@
                                         default => 'bg-gray-100 text-gray-700',
                                     };
                                 @endphp
-                                <tr class="hover:bg-indigo-50/20 transition">
+                                <tr class="hover:bg-indigo-50/20 transition text-center">
                                     @include('orders.partials._actions', ['order' => $order])
                                     <td class="py-3 px-3 whitespace-nowrap">
                                         <a href="{{ route('orders.show', $order) }}"
@@ -525,14 +550,16 @@
                                         style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
-                                                class="font-medium text-gray-900 hover:text-indigo-600 block">
-                                                {{ $order->customer->name ?: $order->customer->company_name }}
+                                                class="font-medium text-gray-900 hover:text-indigo-600 block"
+                                                title="{{ $order->customer->name ?: $order->customer->company_name }}">
+                                                {{ Str::limit($order->customer->name ?: $order->customer->company_name, 10, '...') }}
                                             </a>
 
                                             @if (!empty($order->customer->whatsapp))
                                                 <div x-data="{ copied: false }"
                                                     class="relative inline-block mt-0.5 block">
-                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group"
+                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group "
+                                                        style="display: flex; justify-content: center; align-items: center"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->whatsapp }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy WhatsApp">
                                                         <span>💬</span>
@@ -551,7 +578,8 @@
                                                     class="relative inline-block mt-0.5 block">
                                                     <div class="text-2xs font-mono text-gray-700 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->phone }}'); copied = true; setTimeout(() => copied = false, 2000)"
-                                                        title="Click to copy Phone">
+                                                        title="Click to copy Phone"
+                                                        style="display: flex; justify-content: center; align-items: center">
                                                         <span>📞</span>
                                                         <span
                                                             class="group-hover:underline font-semibold">{{ $order->customer->phone }}</span>
@@ -565,7 +593,8 @@
 
                                             @if (!empty($order->customer->email))
                                                 <div x-data="{ copied: false }"
-                                                    class="relative inline-block mt-0.5 block">
+                                                    class="relative inline-block mt-0.5 block"
+                                                    style="display: flex; justify-content: center; align-items: center">
                                                     <div class="text-2xs font-mono text-indigo-600 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->email }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy Email">
@@ -715,27 +744,60 @@
                     <!-- 💻 SOFTWARE & WEBSITE ORDERS TABLE -->
                     <table class="min-w-full divide-y divide-gray-200 text-left text-xs">
                         <thead class="bg-blue-50/70 text-blue-900 font-bold uppercase tracking-wider">
-                            <tr>
+                            <tr class="text-center">
                                 <th class="py-3 px-3 whitespace-nowrap text-center w-12">{{ __('Actions') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Code') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Status') }}</th>
-                                <th class="py-3.5 px-4 whitespace-nowrap">{{ __('Order Name & Category') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Client & Contact Info') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Domain') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Initial Next Due Pay Date') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription System') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Subscription / Renew Fee') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Monthly Due') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Yearly Due') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Upcoming Renew Date') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Next Renew Payment Date') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap text-indigo-700 bg-indigo-50/50">
-                                    {{ __('Developer Assign') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap text-purple-700 bg-purple-50/50">
-                                    {{ __('Customization Assign') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Renew Status') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Service Category') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Order') }}
+
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Code</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Order') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Status</div>
+                                </th>
+                                <th class="py-3.5 px-4 whitespace-nowrap text-center">{{ __('Order Name ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Category</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Client & ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Contact Info</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Domain') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Initial Next ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Due Pay Date</div>
+                                </th>
+                                <th class="py-3.5 px-4">{{ __('Price &') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Payment (BDT)</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Subscription ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">System</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Subscription') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">/ Renew Fee</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Monthly ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Due</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Yearly ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Due</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Upcoming ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Renew Date</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Next Renew') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Payment Date</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center text-indigo-700 bg-indigo-50/50">
+                                    {{ __('Developer ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Assign</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center text-purple-700 bg-purple-50/50">
+                                    {{ __('Customization ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Assign</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Renew') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Status</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Service') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Category</div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -769,7 +831,7 @@
                                     @include('orders.partials._actions', ['order' => $order])
 
                                     <!-- 1. Order Code -->
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         <a href="{{ route('orders.show', $order) }}"
                                             class="font-bold font-mono text-blue-700 hover:underline">
                                             {{ $order->order_code }}
@@ -777,7 +839,7 @@
                                     </td>
 
                                     <!-- 2. Order Status -->
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         <span
                                             class="px-2 py-0.5 rounded-full text-2xs font-bold {{ in_array($order->status, ['Delivered', 'Active', 'Delivery Ready']) ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800' }}">
                                             {{ $order->status }}
@@ -816,14 +878,16 @@
                                         style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
-                                                class="font-medium text-gray-900 hover:text-indigo-600 block">
-                                                {{ $order->customer->name ?: $order->customer->company_name }}
+                                                class="font-medium text-gray-900 hover:text-indigo-600 block text-center"
+                                                title="{{ $order->customer->name ?: $order->customer->company_name }}">
+                                                {{ Str::limit($order->customer->name ?: $order->customer->company_name, 10, '...') }}
                                             </a>
 
                                             @if (!empty($order->customer->whatsapp))
                                                 <div x-data="{ copied: false }"
                                                     class="relative inline-block mt-0.5 block">
-                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group"
+                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group "
+                                                        style="display: flex; justify-content: center; align-items: center"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->whatsapp }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy WhatsApp">
                                                         <span>💬</span>
@@ -842,7 +906,8 @@
                                                     class="relative inline-block mt-0.5 block">
                                                     <div class="text-2xs font-mono text-gray-700 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->phone }}'); copied = true; setTimeout(() => copied = false, 2000)"
-                                                        title="Click to copy Phone">
+                                                        title="Click to copy Phone"
+                                                        style="display: flex; justify-content: center; align-items: center">
                                                         <span>📞</span>
                                                         <span
                                                             class="group-hover:underline font-semibold">{{ $order->customer->phone }}</span>
@@ -856,7 +921,8 @@
 
                                             @if (!empty($order->customer->email))
                                                 <div x-data="{ copied: false }"
-                                                    class="relative inline-block mt-0.5 block">
+                                                    class="relative inline-block mt-0.5 block"
+                                                    style="display: flex; justify-content: center; align-items: center">
                                                     <div class="text-2xs font-mono text-indigo-600 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->email }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy Email">
@@ -876,7 +942,7 @@
                                     </td>
 
                                     <!-- 5. Domain -->
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         @if (!empty($meta['domain']))
                                             <a href="{{ str_starts_with($meta['domain'], 'http') ? $meta['domain'] : 'https://' . $meta['domain'] }}"
                                                 target="_blank"
@@ -889,12 +955,12 @@
                                     </td>
 
                                     <!-- 6. Initial Next Due Pay Date -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono text-gray-700">
                                         {{ $meta['initial_next_due_date'] ?? '-' }}
                                     </td>
 
 
-                                    <td class="py-3.5 px-4 whitespace-nowrap font-mono">
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center font-mono">
                                         <div class="font-bold text-gray-900">{{ __('BDT') }}
                                             {{ number_format($order->total_amount) }}</div>
 
@@ -928,49 +994,52 @@
                                     </td>
 
                                     <!-- 9. Subscription System -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-semibold text-gray-900">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-semibold text-gray-900">
                                         {{ $subLabel }}
                                     </td>
 
                                     <!-- 10. Subscription / Renew Fee -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-blue-700">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-blue-700">
                                         {{ !empty($meta['subscription_fee']) ? number_format(floatval($meta['subscription_fee'])) : '-' }}
                                     </td>
 
                                     <!-- 11. Monthly Due -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-semibold text-amber-700">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-amber-700">
                                         {{ number_format(floatval($meta['monthly_due'] ?? 0)) }}
                                     </td>
 
                                     <!-- 12. Yearly Due -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-semibold text-purple-700">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-purple-700">
                                         {{ number_format(floatval($meta['yearly_due'] ?? 0)) }}
                                     </td>
 
                                     <!-- 13. Next Renew Payment Date -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono text-gray-700">
                                         {{ $meta['upcoming_renew_date'] ?? '-' }}
                                     </td>
 
                                     <!-- 13. Next Renew Payment Date -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono text-gray-700">
                                         {{ $meta['next_renew_date'] ?? '-' }}
                                     </td>
 
                                     <!-- 14. Developer Assign -->
                                     <td
-                                        class="py-3 px-3 whitespace-nowrap font-semibold text-indigo-900 bg-indigo-50/10">
+                                        class="py-3 px-3 whitespace-nowrap text-center font-semibold text-indigo-900 bg-indigo-50/10">
                                         {{ $developerName }}
                                     </td>
 
                                     <!-- 15. Customization Assign -->
                                     <td
-                                        class="py-3 px-3 whitespace-nowrap font-semibold text-purple-900 bg-purple-50/10">
+                                        class="py-3 px-3 whitespace-nowrap text-center font-semibold text-purple-900 bg-purple-50/10">
                                         {{ $customizationName }}
                                     </td>
 
                                     <!-- 16. Renew Status -->
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         <span
                                             class="px-2 py-0.5 rounded-full text-2xs font-bold {{ $renewBadge }}">
                                             {{ $renewSt }}
@@ -978,7 +1047,7 @@
                                     </td>
 
                                     <!-- 17. Service Category -->
-                                    <td class="py-3 px-3 whitespace-nowrap font-semibold text-gray-800">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-semibold text-gray-800">
                                         {{ $order->service_category ?? '-' }}
                                     </td>
                                 </tr>
@@ -994,20 +1063,42 @@
                     <!-- 📈 ADS CAMPAIGN ORDERS TABLE -->
                     <table class="min-w-full divide-y divide-gray-200 text-left text-xs">
                         <thead class="bg-amber-50/70 text-amber-900 font-bold uppercase tracking-wider">
-                            <tr>
+                            <tr class="text-center">
                                 <th class="py-3 px-3 whitespace-nowrap text-center w-12">{{ __('Actions') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Code') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Order Status') }}</th>
-                                <th class="py-3.5 px-4 whitespace-nowrap">{{ __('Order Name & Category') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Client & Contact Info') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Lifecycle') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Dollar Due ($)') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Total $ Cost') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Total Days') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Total BDT') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Total Dollar ($ Budget)') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('Starting Date') }}</th>
-                                <th class="py-3 px-3 whitespace-nowrap">{{ __('End Date') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Order') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Code</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Order') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Status</div>
+                                </th>
+                                <th class="py-3.5 px-4 whitespace-nowrap text-center">{{ __('Order Name') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Category</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Client & ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Contact Info</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Lifecycle') }}</th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Dollar ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Due ($)</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Total ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">$ Cost</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Total ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Days</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Total ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">BDT</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Total Dollar ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">($ Budget)</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('Starting') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Date</div>
+                                </th>
+                                <th class="py-3 px-3 whitespace-nowrap text-center">{{ __('End ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Date</div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -1017,13 +1108,13 @@
                                 @endphp
                                 <tr class="hover:bg-amber-50/20 transition">
                                     @include('orders.partials._actions', ['order' => $order])
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         <a href="{{ route('orders.show', $order) }}"
                                             class="font-bold font-mono text-amber-700 hover:underline">
                                             {{ $order->order_code }}
                                         </a>
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         <span
                                             class="px-2 py-0.5 rounded-full text-2xs font-bold {{ $order->status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                                             {{ $order->status }}
@@ -1055,18 +1146,20 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap"
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center"
                                         style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
-                                                class="font-medium text-gray-900 hover:text-indigo-600 block">
-                                                {{ $order->customer->name ?: $order->customer->company_name }}
+                                                class="font-medium text-gray-900 hover:text-indigo-600 block text-center"
+                                                title="{{ $order->customer->name ?: $order->customer->company_name }}">
+                                                {{ Str::limit($order->customer->name ?: $order->customer->company_name, 10, '...') }}
                                             </a>
 
                                             @if (!empty($order->customer->whatsapp))
                                                 <div x-data="{ copied: false }"
                                                     class="relative inline-block mt-0.5 block">
-                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group"
+                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group "
+                                                        style="display: flex; justify-content: center; align-items: center"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->whatsapp }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy WhatsApp">
                                                         <span>💬</span>
@@ -1085,7 +1178,8 @@
                                                     class="relative inline-block mt-0.5 block">
                                                     <div class="text-2xs font-mono text-gray-700 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->phone }}'); copied = true; setTimeout(() => copied = false, 2000)"
-                                                        title="Click to copy Phone">
+                                                        title="Click to copy Phone"
+                                                        style="display: flex; justify-content: center; align-items: center">
                                                         <span>📞</span>
                                                         <span
                                                             class="group-hover:underline font-semibold">{{ $order->customer->phone }}</span>
@@ -1099,7 +1193,8 @@
 
                                             @if (!empty($order->customer->email))
                                                 <div x-data="{ copied: false }"
-                                                    class="relative inline-block mt-0.5 block">
+                                                    class="relative inline-block mt-0.5 block"
+                                                    style="display: flex; justify-content: center; align-items: center">
                                                     <div class="text-2xs font-mono text-indigo-600 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->email }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy Email">
@@ -1118,32 +1213,32 @@
                                         @endif
                                     </td>
 
-                                    <td class="py-3 px-3 whitespace-nowrap">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center">
                                         <span
                                             class="px-2 py-0.5 rounded-full text-2xs font-bold {{ ($meta['time_to_run'] ?? '') === 'Daily Budget' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800' }}">
                                             {{ $meta['time_to_run'] ?? 'NA' }}
                                         </span>
                                     </td>
 
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-rose-600">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-rose-600">
                                         ${{ number_format(floatval($meta['dollar_due'] ?? 0), 2) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-semibold text-gray-800">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-gray-800">
                                         ${{ number_format(floatval($meta['total_dollar_cost'] ?? 0), 2) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-semibold text-gray-900">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-gray-900">
                                         {{ !empty($meta['total_days']) ? $meta['total_days'] . ' days' : '-' }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-gray-900">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-gray-900">
                                         {{ number_format($order->total_amount) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono font-bold text-amber-800">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-amber-800">
                                         ${{ number_format(floatval($meta['total_dollar'] ?? ($order->total_amount > 0 ? $order->total_amount / 150 : 0)), 2) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono text-gray-700">
                                         {{ $meta['starting_date'] ?? ($order->start_date?->format('Y-m-d') ?? '-') }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap font-mono text-gray-700">
+                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono text-gray-700">
                                         {{ $meta['end_date'] ?? ($order->expected_delivery_date?->format('Y-m-d') ?? '-') }}
                                     </td>
                                 </tr>
@@ -1161,12 +1256,22 @@
                         <thead class="bg-gray-50 text-gray-500 font-semibold uppercase">
                             <tr>
                                 <th class="py-3.5 px-4 whitespace-nowrap text-center w-12">{{ __('Actions') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Order Code') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Order Name & Category') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Client & Contact Info') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Price & Payment (BDT)') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Project Workspace') }}</th>
-                                <th class="py-3.5 px-4">{{ __('Status') }}</th>
+                                <th class="py-3.5 px-4">{{ __('Order ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Code</div>
+                                </th>
+                                <th class="py-3.5 px-4 text-center">{{ __('Order Name ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">& Category</div>
+                                </th>
+                                <th class="py-3.5 text-center px-4">{{ __('Client & ') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Contact Info</div>
+                                </th>
+                                <th class="py-3.5 text-center px-4">{{ __('Price &') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Payment (BDT)</div>
+                                </th>
+                                <th class="py-3.5 text-center px-4">{{ __('Project') }}
+                                    <div class="text-[10px] text-gray-500 font-semibold uppercase">Workspace</div>
+                                </th>
+                                <th class="py-3.5 text-center px-4">{{ __('Status') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -1253,7 +1358,7 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center">
                                         <a href="{{ route('orders.show', $order) }}"
                                             class="font-bold text-indigo-600 hover:text-indigo-800">
                                             {{ $order->order_code }}
@@ -1261,9 +1366,9 @@
                                         <div class="text-2xs text-gray-400">
                                             {{ $order->order_date ? $order->order_date->format('d M, Y') : '' }}</div>
                                     </td>
-                                    <td class="py-3.5 px-4">
+                                    <td class="py-3.5 px-4 text-center">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
-                                        <div class="flex items-center gap-1 mt-0.5">
+                                        <div class="flex items-center gap-1 mt-0.5" style="display: flex; justify-content: center; align-items: center;">
                                             <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
@@ -1285,18 +1390,20 @@
                                     </td>
 
                                     <!-- Customer & Click-to-Copy Contact Info Column -->
-                                    <td class="py-3.5 px-4 whitespace-nowrap"
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center"
                                         style="display: flex; flex-direction: column; gap: 10">
                                         @if ($order->customer)
                                             <a href="{{ route('customers.show', $order->customer) }}"
-                                                class="font-medium text-gray-900 hover:text-indigo-600 block">
-                                                {{ $order->customer->name ?: $order->customer->company_name }}
+                                                class="font-medium text-gray-900 hover:text-indigo-600 block text-center"
+                                                title="{{ $order->customer->name ?: $order->customer->company_name }}">
+                                                {{ Str::limit($order->customer->name ?: $order->customer->company_name, 10, '...') }}
                                             </a>
 
                                             @if (!empty($order->customer->whatsapp))
                                                 <div x-data="{ copied: false }"
                                                     class="relative inline-block mt-0.5 block">
-                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group"
+                                                    <div class="text-2xs font-mono text-emerald-700 flex items-center gap-1 cursor-pointer group "
+                                                        style="display: flex; justify-content: center; align-items: center"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->whatsapp }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy WhatsApp">
                                                         <span>💬</span>
@@ -1315,7 +1422,8 @@
                                                     class="relative inline-block mt-0.5 block">
                                                     <div class="text-2xs font-mono text-gray-700 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->phone }}'); copied = true; setTimeout(() => copied = false, 2000)"
-                                                        title="Click to copy Phone">
+                                                        title="Click to copy Phone"
+                                                        style="display: flex; justify-content: center; align-items: center">
                                                         <span>📞</span>
                                                         <span
                                                             class="group-hover:underline font-semibold">{{ $order->customer->phone }}</span>
@@ -1329,7 +1437,8 @@
 
                                             @if (!empty($order->customer->email))
                                                 <div x-data="{ copied: false }"
-                                                    class="relative inline-block mt-0.5 block">
+                                                    class="relative inline-block mt-0.5 block"
+                                                    style="display: flex; justify-content: center; align-items: center">
                                                     <div class="text-2xs font-mono text-indigo-600 flex items-center gap-1 cursor-pointer group"
                                                         @click="navigator.clipboard.writeText('{{ $order->customer->email }}'); copied = true; setTimeout(() => copied = false, 2000)"
                                                         title="Click to copy Email">
@@ -1348,7 +1457,7 @@
                                         @endif
                                     </td>
 
-                                    <td class="py-3.5 px-4 whitespace-nowrap font-mono">
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center font-mono">
                                         <div class="font-bold text-gray-900">{{ __('BDT') }}
                                             {{ number_format($order->total_amount) }}</div>
 
@@ -1381,7 +1490,7 @@
                                         @endif
                                     </td>
 
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center" style="display: flex; justify-content: center; align-items: center;">
                                         @if ($order->project)
                                             <a href="{{ route('projects.show', $order->project) }}"
                                                 class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">
@@ -1410,7 +1519,7 @@
                                             </form>
                                         @endif
                                     </td>
-                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center">
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ $order->status === 'Delivered' || $order->status === 'Completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-800' }}">
                                             {{ __($order->status) }}
