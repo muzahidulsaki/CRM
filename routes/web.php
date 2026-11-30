@@ -7,7 +7,7 @@ use App\Http\Controllers\VideoEditorController;
 use App\Http\Controllers\VideoEditorLedgerController;
 use App\Http\Controllers\OtherIncomeController;
 use App\Http\Controllers\OurAdController;
-
+use App\Http\Controllers\NetProfitController;
 
 
 Route::get('/', function () {
@@ -135,7 +135,7 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::put('/video-editors/{videoEditor}', [VideoEditorController::class, 'update'])->name('video-editors.update');
     Route::delete('/video-editors/{videoEditor}', [VideoEditorController::class, 'destroy'])->name('video-editors.destroy');
 
-    
+
 
     Route::get('video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])->name('video-editors.ledgers.show');
     Route::post('video-editors/{videoEditor}/ledger-payment', [VideoEditorLedgerController::class, 'storePayment'])->name('video-editors.ledgers.payment');
@@ -148,6 +148,8 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     // Employee Daily Reports (Accountability & Progress Tracking)
     Route::post('/daily-reports/{dailyReport}/feedback', [\App\Http\Controllers\EmployeeDailyReportController::class, 'feedback'])->name('daily-reports.feedback');
     Route::resource('daily-reports', \App\Http\Controllers\EmployeeDailyReportController::class)->parameters(['daily-reports' => 'dailyReport']);
+
+    Route::get('/net-profit-report', [NetProfitController::class, 'index'])->name('net-profit.index');
 
     // Worklogs
     Route::resource('worklogs', \App\Http\Controllers\WorklogController::class)->only(['index', 'store', 'destroy']);

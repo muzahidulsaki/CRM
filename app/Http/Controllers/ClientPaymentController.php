@@ -26,7 +26,8 @@ class ClientPaymentController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = ClientPayment::with(['customer', 'invoice', 'order', 'receivedBy']);
+        // 🔍 customer.lead ইগার লোড করা হলো যাতে current_country ও business_country পাওয়া যায়
+        $query = ClientPayment::with(['customer.lead', 'invoice', 'order.lead', 'receivedBy']);
 
         if ($search = $request->input('search')) {
             $normalizedSearch = PhoneHelper::normalize($search);
@@ -47,6 +48,18 @@ class ClientPaymentController extends Controller
             $query->where('payment_method', $method);
         }
 
+        if ($fromDate = $request->input('from_date')) {
+            $query->whereDate('payment_date', '>=', $fromDate);
+        }
+        if ($toDate = $request->input('to_date')) {
+            $query->whereDate('payment_date', '<=', $toDate);
+        }
+
+        if (!$request->filled('from_date') && !$request->filled('to_date') && $month = $request->input('month')) {
+            $query->whereMonth('payment_date', date('m', strtotime($month)))
+                  ->whereYear('payment_date', date('Y', strtotime($month)));
+        }
+
         $payments = $query->orderBy('id', 'desc')->paginate(15)->withQueryString();
 
         $metrics = [
@@ -54,6 +67,7 @@ class ClientPaymentController extends Controller
             'payments_count' => ClientPayment::count(),
             'today_collected' => ClientPayment::where('payment_date', now()->toDateString())->sum('amount'),
             'month_collected' => ClientPayment::whereBetween('payment_date', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])->sum('amount'),
+            'year_collected' => ClientPayment::whereYear('payment_date', now()->year)->sum('amount'),
         ];
 
         return view('client-payments.index', [
@@ -128,7 +142,7 @@ class ClientPaymentController extends Controller
      */
     public function show(ClientPayment $clientPayment): View
     {
-        $clientPayment->load(['customer', 'invoice', 'order', 'receivedBy']);
+        $clientPayment->load(['customer.lead', 'invoice', 'order.lead', 'receivedBy']);
 
         return view('client-payments.show', [
             'payment' => $clientPayment,

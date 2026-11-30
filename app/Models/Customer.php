@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Customer extends Model
@@ -58,6 +59,12 @@ class Customer extends Model
     public function leads(): HasMany
     {
         return $this->hasMany(Lead::class);
+    }
+
+    // 💡 একক লিড বা কারেন্ট লিড ফেচ করার জন্য এই রিলেশনশিপটি যুক্ত করা হলো
+    public function lead(): HasOne
+    {
+        return $this->hasOne(Lead::class, 'customer_id');
     }
 
     public function followUps(): HasMany

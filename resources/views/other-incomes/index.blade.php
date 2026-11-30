@@ -19,12 +19,7 @@
     <div class="py-8">
         <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-            @if (session('success'))
-                <div class="p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 rounded-r-lg shadow-sm text-sm font-medium">
-                    {{ session('success') }}
-                </div>
-            @endif
-
+    
             <!-- KPI Metric Cards -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
