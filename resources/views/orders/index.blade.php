@@ -155,14 +155,14 @@
             <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
                 class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'initial' ? 'border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/30' : 'border-rose-200 bg-rose-50/20' }}">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-bold text-rose-800 uppercase tracking-tight truncate">💳
+                    <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">💳
                         {{ __('Initial') }}</span>
                     <span
-                        class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-mono">Due</span>
+                        class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-indigo-700 font-mono">Due</span>
                 </div>
-                <div class="text-[10px] font-mono font-bold text-rose-600 truncate">Due:
+                <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
                     {{ number_format($metrics['initial_due']) }}</div>
-                <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Coll:
                     {{ number_format($metrics['initial_collected']) }}</div>
             </a>
 
@@ -171,14 +171,14 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'monthly'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'monthly' ? 'border-amber-500 ring-2 ring-amber-500/20 bg-amber-50/30' : 'border-amber-200 bg-amber-50/20' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-amber-800 uppercase tracking-tight truncate">🗓️
+                        <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">🗓️
                             {{ __('Monthly') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">Due</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-indigo-700 font-mono">Due</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-amber-600 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
                         {{ number_format($metrics['monthly_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Coll:
                         {{ number_format($metrics['monthly_collected']) }}</div>
                 </a>
 
@@ -186,14 +186,14 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'yearly'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'yearly' ? 'border-purple-500 ring-2 ring-purple-500/20 bg-purple-50/30' : 'border-purple-200 bg-purple-50/20' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-purple-800 uppercase tracking-tight truncate">📅
+                        <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">📅
                             {{ __('Yearly') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-purple-100 text-purple-800 font-mono">Due</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-purple-100 text-indigo-700 font-mono">Due</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-purple-600 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
                         {{ number_format($metrics['yearly_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Coll:
                         {{ number_format($metrics['yearly_collected']) }}</div>
                 </a>
             @endif
@@ -203,12 +203,12 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'today_initial'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'today_initial' ? 'border-rose-600 ring-2 ring-rose-500/20 bg-rose-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-rose-700 uppercase tracking-tight truncate">⚡
+                        <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-tight truncate">⚡
                             {{ __('Today Initial Pay') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-700 font-mono">{{ $webCardSummaries['today_initial']['count'] }}</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-emerald-600 font-mono">{{ $webCardSummaries['today_initial']['count'] }}</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-rose-600 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Due:
                         {{ number_format($webCardSummaries['today_initial']['total_due']) }}</div>
                     <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
                         {{ number_format($webCardSummaries['today_initial']['total_collected']) }}</div>
@@ -218,29 +218,44 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'today_renew'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'today_renew' ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">🔔
+                        <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-tight truncate">🔔
                             {{ __('Today Renew Pay') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-indigo-100 text-indigo-700 font-mono">{{ $webCardSummaries['today_renew']['count'] }}</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-indigo-100 text-emerald-600 font-mono">{{ $webCardSummaries['today_renew']['count'] }}</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-indigo-600 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Due:
                         {{ number_format($webCardSummaries['today_renew']['total_due']) }}</div>
                     <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
                         {{ number_format($webCardSummaries['today_renew']['total_collected']) }}</div>
+                </a>
+
+                <!-- 8. Today Upcoming Renew -->
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'today_upcoming_renew'])) }}"
+                    class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'today_upcoming_renew' ? 'border-teal-600 ring-2 ring-teal-500/20 bg-teal-50/40' : 'border-gray-200' }}">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-tight truncate">🟢
+                            {{ __('Today Upcoming Renew') }}</span>
+                        <span
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-teal-100 text-emerald-600 font-mono">{{ $webCardSummaries['today_upcoming_renew']['count'] }}</span>
+                    </div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Due:
+                        {{ number_format($webCardSummaries['today_upcoming_renew']['total_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                        {{ number_format($webCardSummaries['today_upcoming_renew']['total_collected']) }}</div>
                 </a>
 
                 <!-- 6. Prev. Initial Pay -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'prev_initial'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'prev_initial' ? 'border-rose-600 ring-2 ring-rose-500/20 bg-rose-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-rose-800 uppercase tracking-tight truncate">⌛
+                        <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">⌛
                             {{ __('Prev. Initial Pay') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-rose-800 font-mono">{{ $webCardSummaries['prev_initial']['count'] }}</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-rose-100 text-indigo-700 font-mono">{{ $webCardSummaries['prev_initial']['count'] }}</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-rose-700 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
                         {{ number_format($webCardSummaries['prev_initial']['total_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Coll:
                         {{ number_format($webCardSummaries['prev_initial']['total_collected']) }}</div>
                 </a>
 
@@ -248,44 +263,31 @@
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'prev_renew'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'prev_renew' ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-amber-700 uppercase tracking-tight truncate">⚠️
+                        <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">⚠️
                             {{ __('Prev. Renew Pay') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">{{ $webCardSummaries['prev_renew']['count'] }}</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-indigo-700 font-mono">{{ $webCardSummaries['prev_renew']['count'] }}</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-amber-700 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
                         {{ number_format($webCardSummaries['prev_renew']['total_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Coll:
                         {{ number_format($webCardSummaries['prev_renew']['total_collected']) }}</div>
                 </a>
 
-                <!-- 8. Today Upcoming Renew -->
-                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'today_upcoming_renew'])) }}"
-                    class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'today_upcoming_renew' ? 'border-teal-600 ring-2 ring-teal-500/20 bg-teal-50/40' : 'border-gray-200' }}">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-teal-700 uppercase tracking-tight truncate">🟢
-                            {{ __('Today Upcoming Renew') }}</span>
-                        <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-teal-100 text-teal-700 font-mono">{{ $webCardSummaries['today_upcoming_renew']['count'] }}</span>
-                    </div>
-                    <div class="text-[10px] font-mono font-bold text-teal-600 truncate">Due:
-                        {{ number_format($webCardSummaries['today_upcoming_renew']['total_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
-                        {{ number_format($webCardSummaries['today_upcoming_renew']['total_collected']) }}</div>
-                </a>
+
 
                 <!-- 9. Prev Upcoming Renew -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'prev_upcoming_renew'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'prev_upcoming_renew' ? 'border-orange-600 ring-2 ring-orange-500/20 bg-orange-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-orange-700 uppercase tracking-tight truncate">⏳
+                        <span class="text-[10px] font-bold text-indigo-700 uppercase tracking-tight truncate">⏳
                             {{ __('Prev Upcoming Renew') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-orange-100 text-orange-800 font-mono">{{ $webCardSummaries['prev_upcoming_renew']['count'] }}</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-orange-100 text-indigo-700 font-mono">{{ $webCardSummaries['prev_upcoming_renew']['count'] }}</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-orange-700 truncate">Due:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
                         {{ number_format($webCardSummaries['prev_upcoming_renew']['total_due']) }}</div>
-                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Coll:
                         {{ number_format($webCardSummaries['prev_upcoming_renew']['total_collected']) }}</div>
                 </a>
             @endif

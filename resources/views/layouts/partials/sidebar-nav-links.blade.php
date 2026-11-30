@@ -52,16 +52,19 @@
                     <a href="{{ route('leads.index') }}"
                         class="group flex items-center justify-between rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
                         <div class="flex items-center gap-x-3">
-                            <svg style="{{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? 'text-slate-900' : '!text-yellow-400' }}" fill="none"
-                                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <svg style="{{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? '' : 'color: #facc15 !important;' }}"
+                                class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? 'text-slate-900' : '!text-yellow-400' }}"
+                                fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
                             </svg>
-                            <span style="{{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Lead Management') }}</span>
+                            <span
+                                style="{{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? '' : 'color: #facc15;' }}"
+                                class="font-bold {{ request()->routeIs('leads.index') || request()->routeIs('leads.create') || request()->routeIs('leads.show') || request()->routeIs('leads.edit') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Lead Management') }}</span>
                         </div>
                     </a>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="{{ route('leads.pipeline') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('leads.pipeline') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -93,7 +96,7 @@
                         </svg>
                         <span>{{ __('Customer 360° Profile') }}</span>
                     </a>
-                </li>
+                </li> --}}
             </ul>
         </li>
 
@@ -116,15 +119,17 @@
                 <li>
                     <a href="{{ route('orders.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('orders.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('orders.*') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('orders.*') ? 'text-slate-900' : '!text-yellow-400' }}" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <svg style="{{ request()->routeIs('orders.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('orders.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                         </svg>
-                        <span style="{{ request()->routeIs('orders.*') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('orders.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Client Orders') }}</span>
+                        <span style="{{ request()->routeIs('orders.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('orders.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Client Orders') }}</span>
                     </a>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="{{ route('ads-reports.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('ads-reports.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -136,19 +141,21 @@
                         </svg>
                         <span>{{ __('Client Ads Reports') }}</span>
                     </a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('our-ads.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('our-ads.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('our-ads.*') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('our-ads.*') ? 'text-slate-900' : '!text-yellow-400' }}" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <svg style="{{ request()->routeIs('our-ads.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('our-ads.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" />
                         </svg>
-                        <span style="{{ request()->routeIs('our-ads.*') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('our-ads.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Our Ads Report') }}</span>
+                        <span style="{{ request()->routeIs('our-ads.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('our-ads.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Our Ads Report') }}</span>
                     </a>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="{{ route('projects.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('projects.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -158,8 +165,8 @@
                         </svg>
                         <span>{{ __('Active Projects') }}</span>
                     </a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('tasks.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('tasks.index') || request()->routeIs('tasks.show') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -180,7 +187,7 @@
                         </svg>
                         <span>{{ __('QA Kanban Board') }}</span>
                     </a>
-                </li>
+                </li> --}}
             </ul>
         </li>
 
@@ -200,7 +207,7 @@
                 x-transition:leave="transition ease-in duration-100"
                 x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1"
                 role="list" class="space-y-1">
-                <li>
+                {{-- <li>
                     <a href="{{ route('video-billings.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('video-billings.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -232,8 +239,8 @@
                         </svg>
                         <span>{{ __('Hours & Worklogs') }}</span>
                     </a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('daily-reports.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('daily-reports.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -243,18 +250,38 @@
                         </svg>
                         <span>{{ __('Employee Daily Reports') }}</span>
                     </a>
+                </li> --}}
+
+                <!-- Employee Daily Reports Menu (Highlighted Yellow) -->
+                <li>
+                    <a href="{{ route('daily-reports.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('daily-reports.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 hover:text-yellow-300 ' }}">
+
+                        <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('daily-reports.*') ? 'text-slate-900' : 'text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+
+                        <span
+                            class="font-bold {{ request()->routeIs('daily-reports.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">
+                            {{ __('Employee Reports') }}
+                        </span>
+                    </a>
                 </li>
 
                 <!-- 1. Video Editors Menu -->
                 <li>
                     <a href="{{ route('video-editors.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('video-editors.index') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('video-editors.index') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('video-editors.index') ? 'text-slate-900' : '!text-yellow-400' }}" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <svg style="{{ request()->routeIs('video-editors.index') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('video-editors.index') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
-                        <span style="{{ request()->routeIs('video-editors.index') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('video-editors.index') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Video Editors') }}</span>
+                        <span style="{{ request()->routeIs('video-editors.index') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('video-editors.index') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Video Editors') }}</span>
                     </a>
                 </li>
 
@@ -262,17 +289,19 @@
                 <li>
                     <a href="{{ route('video-editors.ledgers.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('video-editors.ledgers.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('video-editors.ledgers.*') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('video-editors.ledgers.*') ? 'text-slate-900' : '!text-yellow-400' }}" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <svg style="{{ request()->routeIs('video-editors.ledgers.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('video-editors.ledgers.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V5.257c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z" />
                         </svg>
-                        <span style="{{ request()->routeIs('video-editors.ledgers.*') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('video-editors.ledgers.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Video Editor Ledger') }}</span>
+                        <span style="{{ request()->routeIs('video-editors.ledgers.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('video-editors.ledgers.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Video Editor Ledger') }}</span>
                     </a>
                 </li>
 
 
-                @if (Auth::user()->isAdmin() || Auth::user()->hasRole('project_manager'))
+                {{-- @if (Auth::user()->isAdmin() || Auth::user()->hasRole('project_manager'))
                     <li>
                         <a href="{{ route('payouts.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('payouts.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -284,7 +313,7 @@
                             <span>{{ __('Team Payout Vouchers') }}</span>
                         </a>
                     </li>
-                @endif
+                @endif --}}
             </ul>
         </li>
 
@@ -304,7 +333,7 @@
                 x-transition:leave="transition ease-in duration-100"
                 x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1"
                 role="list" class="space-y-1">
-                <li>
+                {{-- <li>
                     <a href="{{ route('invoices.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('invoices.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -314,8 +343,8 @@
                         </svg>
                         <span>{{ __('Client Invoices') }}</span>
                     </a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('client-payments.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('client-payments.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -325,8 +354,28 @@
                         </svg>
                         <span>{{ __('Total Collection') }}</span>
                     </a>
-                </li>
+                </li> --}}
+
+                <!-- Total Collection Menu (Matching Video Editors & Daily Reports) -->
                 <li>
+                    <a href="{{ route('client-payments.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('client-payments.*') ? 'bg-yellow-500 text-slate-900 shadow-sm font-bold' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
+
+                        <svg style="{{ request()->routeIs('client-payments.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('client-payments.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V5.257c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185zM9.75 9h.008v.008H9.75V9zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 4.5h.008v.008h-.008V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+
+                        <span style="{{ request()->routeIs('client-payments.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('client-payments.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">
+                            {{ __('Total Collection') }}
+                        </span>
+                    </a>
+                </li>
+
+                {{-- <li>
                     <a href="{{ route('renewals.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('renewals.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
                         <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-indigo-400" fill="none"
@@ -336,16 +385,18 @@
                         </svg>
                         <span>{{ __('Hosting & Service Renewals') }}</span>
                     </a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('expenses.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('expenses.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('expenses.*') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('expenses.*') ? 'text-slate-900' : '!text-yellow-400' }}" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <svg style="{{ request()->routeIs('expenses.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('expenses.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6H2.25m0 0v8.25m0-8.25h16.5m0 0h1.5A2.25 2.25 0 0122.5 8.25v10.5A2.25 2.25 0 0120.25 21H3.75m16.5-16.5V3a1.5 1.5 0 00-1.5-1.5h-13.5A1.5 1.5 0 003.75 3v1.5m16.5 0h-16.5" />
                         </svg>
-                        <span style="{{ request()->routeIs('expenses.*') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('expenses.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Total Expenses') }}</span>
+                        <span style="{{ request()->routeIs('expenses.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('expenses.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Total Expenses') }}</span>
                     </a>
                 </li>
                 <!-- Others Income Menu -->
@@ -354,17 +405,19 @@
                 <li>
                     <a href="{{ route('other-incomes.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('other-incomes.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15 !important;' }}" class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                        <svg style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : '!text-yellow-400' }}"
                             fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <span style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15;' }}" class="font-bold {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Others Income') }}</span>
+                        <span style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Others Income') }}</span>
                     </a>
                 </li>
 
 
-                @if (Auth::user()->isAdmin() || Auth::user()->hasRole(['project_manager', 'sales_manager']))
+                {{-- @if (Auth::user()->isAdmin() || Auth::user()->hasRole(['project_manager', 'sales_manager']))
                     <li>
                         <a href="{{ route('finance.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('finance.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -376,7 +429,7 @@
                             <span>{{ __('Financial Dashboard (P&L)') }}</span>
                         </a>
                     </li>
-                @endif
+                @endif --}}
             </ul>
         </li>
 
