@@ -24,6 +24,370 @@ class OrderController extends Controller
      */
 
 
+    // public function index(Request $request): View
+    // {
+    //     $baseQuery = Order::with(['customer', 'salesPerson', 'projectManager', 'project']);
+
+    //     if ($search = $request->input('search')) {
+    //         $normalizedSearch = \App\Services\PhoneHelper::normalize($search);
+
+    //         $baseQuery->where(function ($q) use ($search, $normalizedSearch) {
+    //             $q->where('order_code', 'like', "%{$search}%")
+    //                 ->orWhere('title', 'like', "%{$search}%")
+    //                 ->orWhereHas('customer', function ($cq) use ($search, $normalizedSearch) {
+    //                     $cq->where('name', 'like', "%{$search}%")
+    //                         ->orWhere('company_name', 'like', "%{$search}%")
+    //                         ->orWhere('phone', 'like', "%{$search}%")
+    //                         ->orWhere('whatsapp', 'like', "%{$search}%");
+
+    //                     if ($normalizedSearch) {
+    //                         $cq->orWhere('normalized_phone', 'like', "%{$normalizedSearch}%")
+    //                             ->orWhere('normalized_whatsapp', 'like', "%{$normalizedSearch}%");
+    //                     }
+    //                 });
+    //         });
+    //     }
+
+    //     if ($status = $request->input('status')) {
+    //         $baseQuery->where('status', $status);
+    //     }
+
+    //     if ($category = $request->input('category')) {
+    //         $baseQuery->where('service_category', $category);
+    //     }
+
+    //     // 📅 Order Date Range Filter (From Date & To Date)
+    //     if ($fromDate = $request->input('from_date')) {
+    //         $baseQuery->whereDate('order_date', '>=', $fromDate);
+    //     }
+
+    //     if ($toDate = $request->input('to_date')) {
+    //         $baseQuery->whereDate('order_date', '<=', $toDate);
+    //     }
+
+    //     // 🎯 Order Source Filter
+    //     if ($orderSource = $request->input('order_source')) {
+    //         $baseQuery->where('order_source', $orderSource);
+    //     }
+
+    //     $currentType = $request->input('type', 'all');
+    //     if ($currentType !== 'all') {
+    //         $baseQuery->where('order_type', $currentType);
+    //     }
+
+
+    //     // Country Filter Handler (Strictly from leads.current_country)
+    //     if ($country = $request->input('country')) {
+    //         $baseQuery->where(function ($q) use ($country) {
+    //             // ১. অর্ডারের সাথে সরাসরি যুক্ত lead_id থেকে চেক করবে
+    //             $q->whereHas('lead', function ($lq) use ($country) {
+    //                 $lq->where('current_country', 'like', "%{$country}%");
+    //             })
+    //                 // ২. অথবা কাস্টমারের সাথে যুক্ত লিড (customer_id) থেকে চেক করবে
+    //                 ->orWhereIn('customer_id', function ($sub) use ($country) {
+    //                     $sub->select('customer_id')
+    //                         ->from('leads')
+    //                         ->whereNotNull('customer_id')
+    //                         ->where('current_country', 'like', "%{$country}%");
+    //                 });
+    //         });
+    //     }
+
+    //     // নতুন ও আগের রিনিউয়াল এবং ইনিশিয়াল ডিউ ফিল্টার হ্যান্ডেলিং
+    //     if ($dueType = $request->input('due_type')) {
+    //         $today = now()->toDateString();
+
+    //         if ($dueType === 'initial') {
+    //             $baseQuery->where('due_amount', '>', 0);
+    //         } elseif ($dueType === 'today_initial') {
+    //             $baseQuery->where('due_amount', '>', 0)
+    //                 ->where(function ($q) use ($today) {
+    //                     $q->whereDate('expected_delivery_date', $today)
+    //                         ->orWhereDate('meta->initial_next_due_date', $today);
+    //                 });
+    //         } elseif ($dueType === 'prev_initial') {
+    //             $baseQuery->where('due_amount', '>', 0)
+    //                 ->where(function ($q) use ($today) {
+    //                     $q->whereDate('expected_delivery_date', '<', $today)
+    //                         ->orWhereDate('meta->initial_next_due_date', '<', $today);
+    //                 });
+    //         } elseif ($dueType === 'today_renew') {
+    //             $baseQuery->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', $today)
+    //                     ->orWhereDate('meta->renewal_date', $today);
+    //             });
+    //         } elseif ($dueType === 'prev_renew') {
+    //             $baseQuery->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', '<', $today)
+    //                     ->orWhereDate('meta->renewal_date', '<', $today);
+    //             });
+    //         } elseif ($dueType === 'upcoming_renew') {
+    //             $baseQuery->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+    //             });
+    //         } elseif ($dueType === 'monthly') {
+    //             $baseQuery->where(function ($q) {
+    //                 $q->where('meta->monthly_due', '>', 0)
+    //                     ->orWhere(function ($sub) {
+    //                         $sub->where('meta->subscription_system', 'Monthly')
+    //                             ->where('meta->subscription_fee', '>', 0);
+    //                     });
+    //             });
+    //         } elseif ($dueType === 'yearly') {
+    //             $baseQuery->where(function ($q) {
+    //                 $q->where('meta->yearly_due', '>', 0)
+    //                     ->orWhere(function ($sub) {
+    //                         $sub->where('meta->subscription_system', 'Yearly')
+    //                             ->where('meta->subscription_fee', '>', 0);
+    //                     });
+    //             });
+    //         }
+    //     }
+
+    //     if ($subSystem = $request->input('subscription_system')) {
+    //         $baseQuery->where('meta->subscription_system', $subSystem);
+    //     }
+
+    //     // টেবিলের ডেটার জন্য আলাদা কুয়েরি ক্লোন (যেখানে প্যাগিনেশন এপ্লাই হবে)
+    //     $tableQuery = clone $baseQuery;
+
+    //     // Per Page & Pagination Handler
+    //     $perPageInput = $request->input('per_page', 15);
+    //     if (strtolower((string)$perPageInput) === 'all') {
+    //         $totalCount = (clone $tableQuery)->count();
+    //         $perPageCount = max(1, $totalCount);
+    //     } elseif (is_numeric($perPageInput) && intval($perPageInput) > 0) {
+    //         $perPageCount = min(1000, intval($perPageInput));
+    //     } else {
+    //         $perPageCount = 15;
+    //     }
+
+    //     $orders = $tableQuery->orderBy('id', 'desc')->paginate($perPageCount)->withQueryString();
+
+    //     $availableStatuses = match ($currentType) {
+    //         'ads' => ['Pending', 'Pused', 'Active', 'Closed'],
+    //         'web_software' => [
+    //             'Pending',
+    //             'Planning/ SRS',
+    //             'On Hold',
+    //             'In Development',
+    //             'Testing/ QA',
+    //             'Customization',
+    //             'Client Review',
+    //             'Modification',
+    //             'Delivered',
+    //             'Active',
+    //             'Deactivated',
+    //             'Cancel',
+    //             'Support'
+    //         ],
+    //         'creative' => [
+    //             'Pending',
+    //             'Working',
+    //             'Re-working',
+    //             'Pused',
+    //             'Complete',
+    //             'Delivery',
+    //             'Delay',
+    //             'Closed'
+    //         ],
+    //         default => [
+    //             'Pending',
+    //             'Planning/ SRS',
+    //             'On Hold',
+    //             'In Development',
+    //             'Testing/ QA',
+    //             'Customization',
+    //             'Client Review',
+    //             'Modification',
+    //             'Working',
+    //             'Re-working',
+    //             'Pused',
+    //             'Complete',
+    //             'Delivery',
+    //             'Delivered',
+    //             'Active',
+    //             'Deactivated',
+    //             'Cancel',
+    //             'Delay',
+    //             'Closed',
+    //             'Support'
+    //         ],
+    //     };
+
+    //     // স্ট্যাটাস সামারি কার্ডের জন্য ফ্রেশ ক্লোন কুয়েরি
+    //     $statusSummaries = [];
+    //     foreach ($availableStatuses as $st) {
+    //         $statQuery = (clone $baseQuery)->setEagerLoads([])->where('status', $st);
+    //         $statusSummaries[$st] = [
+    //             'count' => (clone $statQuery)->count(),
+    //             'total_amount' => (clone $statQuery)->sum('total_amount'),
+    //             'paid_amount' => (clone $statQuery)->sum('paid_amount'),
+    //             'due_amount' => (clone $statQuery)->sum('due_amount'),
+    //         ];
+    //     }
+
+    //     // প্যাগিনেশনের বাইরে থাকা ডেটা সহ সম্পূর্ণ ফিল্টারকৃত কুয়েরির ওপর ভিত্তি করে সামারি ক্যালকুলেশন
+    //     $allFilteredOrders = (clone $baseQuery)->where('status', '!=', 'Cancelled')->get();
+
+    //     $initialDue = floatval($allFilteredOrders->sum('due_amount'));
+    //     $initialCollected = floatval($allFilteredOrders->sum('paid_amount'));
+
+    //     $monthlyDue = floatval($allFilteredOrders->sum(function ($order) {
+    //         $m = $order->meta ?? [];
+    //         if (isset($m['monthly_due']) && is_numeric($m['monthly_due']) && floatval($m['monthly_due']) > 0) {
+    //             return floatval($m['monthly_due']);
+    //         }
+    //         if (($m['subscription_system'] ?? '') === 'Monthly' && !empty($m['subscription_fee'])) {
+    //             return floatval($m['subscription_fee']);
+    //         }
+    //         return 0;
+    //     }));
+
+    //     $monthlyCollected = floatval($allFilteredOrders->sum(function ($order) {
+    //         $m = $order->meta ?? [];
+    //         if ((isset($m['monthly_due']) && floatval($m['monthly_due']) > 0) || ($m['subscription_system'] ?? '') === 'Monthly') {
+    //             return floatval($order->paid_amount);
+    //         }
+    //         return 0;
+    //     }));
+
+    //     $yearlyDue = floatval($allFilteredOrders->sum(function ($order) {
+    //         $m = $order->meta ?? [];
+    //         if (isset($m['yearly_due']) && is_numeric($m['yearly_due']) && floatval($m['yearly_due']) > 0) {
+    //             return floatval($m['yearly_due']);
+    //         }
+    //         if (($m['subscription_system'] ?? '') === 'Yearly' && !empty($m['subscription_fee'])) {
+    //             return floatval($m['subscription_fee']);
+    //         }
+    //         return 0;
+    //     }));
+
+    //     $yearlyCollected = floatval($allFilteredOrders->sum(function ($order) {
+    //         $m = $order->meta ?? [];
+    //         if ((isset($m['yearly_due']) && floatval($m['yearly_due']) > 0) || ($m['subscription_system'] ?? '') === 'Yearly') {
+    //             return floatval($order->paid_amount);
+    //         }
+    //         return 0;
+    //     }));
+
+    //     $metrics = [
+    //         'total' => Order::count(),
+    //         'active' => Order::whereIn('status', ['Confirmed', 'Working', 'Under Review'])->count(),
+    //         'completed' => Order::whereIn('status', ['Completed', 'Delivered'])->count(),
+    //         'total_sales' => (clone $baseQuery)->where('status', '!=', 'Cancelled')->sum('total_amount'),
+    //         'total_due' => $initialDue,
+    //         'initial_due' => $initialDue,
+    //         'initial_collected' => $initialCollected,
+    //         'monthly_due' => $monthlyDue,
+    //         'monthly_collected' => $monthlyCollected,
+    //         'yearly_due' => $yearlyDue,
+    //         'yearly_collected' => $yearlyCollected,
+    //         'creative_count' => Order::where('order_type', 'creative')->count(),
+    //         'ads_count' => Order::where('order_type', 'ads')->count(),
+    //         'soft_count' => Order::where('order_type', 'web_software')->count(),
+    //     ];
+
+    //     // ওয়েব ও সফটওয়্যার ট্যাবের বিশেষ ডিউ কার্ডগুলোর জন্য সামারি ও কাউন্ট ক্যালকুলেশন
+    //     $today = now()->toDateString();
+    //     $webQuery = Order::with(['customer'])->where('order_type', 'web_software');
+
+    //     $webCardSummaries = [
+    //         'today_initial' => [
+    //             'count' => (clone $webQuery)->where('due_amount', '>', 0)->where(function ($q) use ($today) {
+    //                 $q->whereDate('expected_delivery_date', $today)->orWhereDate('meta->initial_next_due_date', $today);
+    //             })->count(),
+    //             'total_due' => (clone $webQuery)->where('due_amount', '>', 0)->where(function ($q) use ($today) {
+    //                 $q->whereDate('expected_delivery_date', $today)->orWhereDate('meta->initial_next_due_date', $today);
+    //             })->sum('due_amount'),
+    //             'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('expected_delivery_date', $today)->orWhereDate('meta->initial_next_due_date', $today);
+    //             })->sum('paid_amount'),
+    //         ],
+    //         'prev_initial' => [
+    //             'count' => (clone $webQuery)->where('due_amount', '>', 0)->where(function ($q) use ($today) {
+    //                 $q->whereDate('expected_delivery_date', '<', $today)->orWhereDate('meta->initial_next_due_date', '<', $today);
+    //             })->count(),
+    //             'total_due' => (clone $webQuery)->where('due_amount', '>', 0)->where(function ($q) use ($today) {
+    //                 $q->whereDate('expected_delivery_date', '<', $today)->orWhereDate('meta->initial_next_due_date', '<', $today);
+    //             })->sum('due_amount'),
+    //             'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('expected_delivery_date', '<', $today)->orWhereDate('meta->initial_next_due_date', '<', $today);
+    //             })->sum('paid_amount'),
+    //         ],
+    //         'upcoming_renew' => [
+    //             'count' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+    //             })->count(),
+    //             'total_due' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+    //             })->sum('due_amount'),
+    //             'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->upcoming_renew_date', '>=', $today);
+    //             })->sum('paid_amount'),
+    //         ],
+    //         'today_renew' => [
+    //             'count' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', $today)->orWhereDate('meta->renewal_date', $today);
+    //             })->count(),
+    //             'total_due' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', $today)->orWhereDate('meta->renewal_date', $today);
+    //             })->sum('due_amount'),
+    //             'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', $today)->orWhereDate('meta->renewal_date', $today);
+    //             })->sum('paid_amount'),
+    //         ],
+    //         'prev_renew' => [
+    //             'count' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', '<', $today)->orWhereDate('meta->renewal_date', '<', $today);
+    //             })->count(),
+    //             'total_due' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', '<', $today)->orWhereDate('meta->renewal_date', '<', $today);
+    //             })->sum('due_amount'),
+    //             'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
+    //                 $q->whereDate('meta->next_renew_date', '<', $today)->orWhereDate('meta->renewal_date', '<', $today);
+    //             })->sum('paid_amount'),
+    //         ],
+    //     ];
+
+    //     $storedCategories = Setting::get('service_categories', []);
+    //     if (is_string($storedCategories)) {
+    //         $storedCategories = json_decode($storedCategories, true) ?? [];
+    //     }
+
+    //     $serviceCategories = match ($currentType) {
+    //         'creative' => array_intersect($storedCategories, ['Video Editing', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Creative Others', 'Other', 'Video Edit']),
+    //         'ads' => array_intersect($storedCategories, ['Ads Campaign', 'Meta Ads', 'Google Ads', 'TikTok Ads', 'YouTube Ads', 'LinkedIn Ads', 'Others Ads']),
+    //         'web_software' => array_diff($storedCategories, ['Video Editing', 'Graphics Design', 'SMO & SMM', 'Voice Recording', 'Creative Others', 'Ads Campaign', 'Meta Ads', 'Google Ads', 'TikTok Ads']),
+    //         default => is_array($storedCategories) ? $storedCategories : []
+    //     };
+
+    //     if (empty($serviceCategories)) {
+    //         $serviceCategories = $storedCategories;
+    //     }
+
+    //     $subscriptionSummaries = [
+    //         'one_time' => [
+    //             'count' => (clone $baseQuery)->where('meta->subscription_system', 'One-Time Payment')->count(),
+    //             'total' => (clone $baseQuery)->where('meta->subscription_system', 'One-Time Payment')->sum('total_amount'),
+    //             'due' => (clone $baseQuery)->where('meta->subscription_system', 'One-Time Payment')->sum('due_amount'),
+    //         ],
+    //         'monthly' => [
+    //             'count' => (clone $baseQuery)->where('meta->subscription_system', 'Monthly Subscription')->count(),
+    //             'total' => (clone $baseQuery)->where('meta->subscription_system', 'Monthly Subscription')->sum('total_amount'),
+    //             'due' => (clone $baseQuery)->where('meta->subscription_system', 'Monthly Subscription')->sum('due_amount'),
+    //         ],
+    //         'yearly' => [
+    //             'count' => (clone $baseQuery)->where('meta->subscription_system', 'Yearly Subscription')->count(),
+    //             'total' => (clone $baseQuery)->where('meta->subscription_system', 'Yearly Subscription')->sum('total_amount'),
+    //             'due' => (clone $baseQuery)->where('meta->subscription_system', 'Yearly Subscription')->sum('due_amount'),
+    //         ],
+    //     ];
+
+    //     return view('orders.index', compact('orders', 'metrics', 'serviceCategories', 'availableStatuses', 'statusSummaries', 'currentType', 'subscriptionSummaries', 'webCardSummaries'));
+    // }
+
+
     public function index(Request $request): View
     {
         $baseQuery = Order::with(['customer', 'salesPerson', 'projectManager', 'project']);
@@ -75,25 +439,24 @@ class OrderController extends Controller
             $baseQuery->where('order_type', $currentType);
         }
 
-
-      // Country Filter Handler (Strictly from leads.current_country)
+        // Country Filter Handler (Strictly from leads.current_country)
         if ($country = $request->input('country')) {
             $baseQuery->where(function ($q) use ($country) {
                 // ১. অর্ডারের সাথে সরাসরি যুক্ত lead_id থেকে চেক করবে
                 $q->whereHas('lead', function ($lq) use ($country) {
                     $lq->where('current_country', 'like', "%{$country}%");
                 })
-                // ২. অথবা কাস্টমারের সাথে যুক্ত লিড (customer_id) থেকে চেক করবে
-                ->orWhereIn('customer_id', function ($sub) use ($country) {
-                    $sub->select('customer_id')
-                        ->from('leads')
-                        ->whereNotNull('customer_id')
-                        ->where('current_country', 'like', "%{$country}%");
-                });
+                    // ২. অথবা কাস্টমারের সাথে যুক্ত লিড (customer_id) থেকে চেক করবে
+                    ->orWhereIn('customer_id', function ($sub) use ($country) {
+                        $sub->select('customer_id')
+                            ->from('leads')
+                            ->whereNotNull('customer_id')
+                            ->where('current_country', 'like', "%{$country}%");
+                    });
             });
         }
 
-        // নতুন ও আগের রিনিউয়াল এবং ইনিশিয়াল ডিউ ফিল্টার হ্যান্ডেলিং
+        // রিনিউয়াল এবং ইনিশিয়াল ডিউ ফিল্টার হ্যান্ডেলিং (খালি ডেটা ফিল্টার বাদ দিয়ে)
         if ($dueType = $request->input('due_type')) {
             $today = now()->toDateString();
 
@@ -121,10 +484,14 @@ class OrderController extends Controller
                     $q->whereDate('meta->next_renew_date', '<', $today)
                         ->orWhereDate('meta->renewal_date', '<', $today);
                 });
-            } elseif ($dueType === 'upcoming_renew') {
-                $baseQuery->where(function ($q) use ($today) {
-                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
-                });
+            } elseif ($dueType === 'today_upcoming_renew') {
+                $baseQuery->whereNotNull('meta->upcoming_renew_date')
+                    ->where('meta->upcoming_renew_date', '!=', '')
+                    ->whereDate('meta->upcoming_renew_date', $today);
+            } elseif ($dueType === 'prev_upcoming_renew') {
+                $baseQuery->whereNotNull('meta->upcoming_renew_date')
+                    ->where('meta->upcoming_renew_date', '!=', '')
+                    ->whereDate('meta->upcoming_renew_date', '<', $today);
             } elseif ($dueType === 'monthly') {
                 $baseQuery->where(function ($q) {
                     $q->where('meta->monthly_due', '>', 0)
@@ -315,16 +682,15 @@ class OrderController extends Controller
                     $q->whereDate('expected_delivery_date', '<', $today)->orWhereDate('meta->initial_next_due_date', '<', $today);
                 })->sum('paid_amount'),
             ],
-            'upcoming_renew' => [
-                'count' => (clone $webQuery)->where(function ($q) use ($today) {
-                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
-                })->count(),
-                'total_due' => (clone $webQuery)->where(function ($q) use ($today) {
-                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
-                })->sum('due_amount'),
-                'total_collected' => (clone $webQuery)->where(function ($q) use ($today) {
-                    $q->whereDate('meta->upcoming_renew_date', '>=', $today);
-                })->sum('paid_amount'),
+            'today_upcoming_renew' => [
+                'count' => (clone $webQuery)->whereNotNull('meta->upcoming_renew_date')->where('meta->upcoming_renew_date', '!=', '')->whereDate('meta->upcoming_renew_date', $today)->count(),
+                'total_due' => (clone $webQuery)->whereNotNull('meta->upcoming_renew_date')->where('meta->upcoming_renew_date', '!=', '')->whereDate('meta->upcoming_renew_date', $today)->sum('due_amount'),
+                'total_collected' => (clone $webQuery)->whereNotNull('meta->upcoming_renew_date')->where('meta->upcoming_renew_date', '!=', '')->whereDate('meta->upcoming_renew_date', $today)->sum('paid_amount'),
+            ],
+            'prev_upcoming_renew' => [
+                'count' => (clone $webQuery)->whereNotNull('meta->upcoming_renew_date')->where('meta->upcoming_renew_date', '!=', '')->whereDate('meta->upcoming_renew_date', '<', $today)->count(),
+                'total_due' => (clone $webQuery)->whereNotNull('meta->upcoming_renew_date')->where('meta->upcoming_renew_date', '!=', '')->whereDate('meta->upcoming_renew_date', '<', $today)->sum('due_amount'),
+                'total_collected' => (clone $webQuery)->whereNotNull('meta->upcoming_renew_date')->where('meta->upcoming_renew_date', '!=', '')->whereDate('meta->upcoming_renew_date', '<', $today)->sum('paid_amount'),
             ],
             'today_renew' => [
                 'count' => (clone $webQuery)->where(function ($q) use ($today) {

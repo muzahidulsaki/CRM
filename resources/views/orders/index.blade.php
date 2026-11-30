@@ -148,8 +148,8 @@
             </script>
         @endif
 
-        <!-- All 8 Due & Payment Breakdown Cards in a Single Line -->
-        <div class="grid gap-2 overflow-x-auto pb-1" style="grid-template-columns: repeat(8, minmax(125px, 1fr));">
+        <!-- All 9 Due & Payment Breakdown Cards in a Single Line -->
+        <div class="grid gap-2 overflow-x-auto pb-1" style="grid-template-columns: repeat(9, minmax(115px, 1fr));">
 
             <!-- 1. Initial Due Card -->
             <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['due_type' => 'initial'])) }}"
@@ -214,7 +214,7 @@
                         {{ number_format($webCardSummaries['today_initial']['total_collected']) }}</div>
                 </a>
 
-                <!-- 6. Today Renew Pay -->
+                <!-- 5. Today Renew Pay -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'today_renew'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'today_renew' ? 'border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
@@ -229,7 +229,7 @@
                         {{ number_format($webCardSummaries['today_renew']['total_collected']) }}</div>
                 </a>
 
-                <!-- 5. Prev. Initial Pay -->
+                <!-- 6. Prev. Initial Pay -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'prev_initial'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'prev_initial' ? 'border-rose-600 ring-2 ring-rose-500/20 bg-rose-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
@@ -244,14 +244,12 @@
                         {{ number_format($webCardSummaries['prev_initial']['total_collected']) }}</div>
                 </a>
 
-
-
                 <!-- 7. Prev. Renew Pay -->
                 <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'prev_renew'])) }}"
                     class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'prev_renew' ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-[10px] font-bold text-amber-700 uppercase tracking-tight truncate">⚠️
-                            {{ __(' Prev. Renew Pay') }}</span>
+                            {{ __('Prev. Renew Pay') }}</span>
                         <span
                             class="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-mono">{{ $webCardSummaries['prev_renew']['count'] }}</span>
                     </div>
@@ -261,26 +259,38 @@
                         {{ number_format($webCardSummaries['prev_renew']['total_collected']) }}</div>
                 </a>
 
-                <!-- 8. Upcoming Renew Card -->
-                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'upcoming_renew'])) }}"
-                    class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'upcoming_renew' ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/40' : 'border-gray-200' }}">
+                <!-- 8. Today Upcoming Renew -->
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'today_upcoming_renew'])) }}"
+                    class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'today_upcoming_renew' ? 'border-teal-600 ring-2 ring-teal-500/20 bg-teal-50/40' : 'border-gray-200' }}">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-indigo-800 uppercase tracking-tight truncate">🔄
-                            {{ __('Upcoming Renew') }}</span>
+                        <span class="text-[10px] font-bold text-teal-700 uppercase tracking-tight truncate">🟢
+                            {{ __('Today Upcoming Renew') }}</span>
                         <span
-                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-indigo-100 text-indigo-800 font-mono">{{ $webCardSummaries['upcoming_renew']['count'] }}</span>
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-teal-100 text-teal-700 font-mono">{{ $webCardSummaries['today_upcoming_renew']['count'] }}</span>
                     </div>
-                    <div class="text-[10px] font-mono font-bold text-indigo-700 truncate">Due:
-                        {{ number_format($webCardSummaries['upcoming_renew']['total_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-teal-600 truncate">Due:
+                        {{ number_format($webCardSummaries['today_upcoming_renew']['total_due']) }}</div>
                     <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
-                        {{ number_format($webCardSummaries['upcoming_renew']['total_collected']) }}</div>
+                        {{ number_format($webCardSummaries['today_upcoming_renew']['total_collected']) }}</div>
+                </a>
+
+                <!-- 9. Prev Upcoming Renew -->
+                <a href="{{ route('orders.index', array_merge(request()->except('due_type', 'page'), ['type' => 'web_software', 'due_type' => 'prev_upcoming_renew'])) }}"
+                    class="bg-white p-2.5 rounded-xl border transition shadow-sm hover:shadow-md {{ request('due_type') === 'prev_upcoming_renew' ? 'border-orange-600 ring-2 ring-orange-500/20 bg-orange-50/40' : 'border-gray-200' }}">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-orange-700 uppercase tracking-tight truncate">⏳
+                            {{ __('Prev Upcoming Renew') }}</span>
+                        <span
+                            class="text-[9px] font-bold px-1 py-0.2 rounded bg-orange-100 text-orange-800 font-mono">{{ $webCardSummaries['prev_upcoming_renew']['count'] }}</span>
+                    </div>
+                    <div class="text-[10px] font-mono font-bold text-orange-700 truncate">Due:
+                        {{ number_format($webCardSummaries['prev_upcoming_renew']['total_due']) }}</div>
+                    <div class="text-[10px] font-mono font-bold text-emerald-600 truncate">Coll:
+                        {{ number_format($webCardSummaries['prev_upcoming_renew']['total_collected']) }}</div>
                 </a>
             @endif
 
         </div>
-
-
-
 
         <!-- Filters & Search (Single Line - Compact Search & Wide Inputs) -->
         <div class="bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
