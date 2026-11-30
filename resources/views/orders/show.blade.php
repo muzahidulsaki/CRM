@@ -232,213 +232,100 @@
                     @endif
                 </div>
 
-                <!-- Payment Installments & Transaction Log with Refund & Invoice Create Feature -->
-                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4"
-                    x-data="{ showPayModal: false, showRefundModal: false }">
-                    <div
-                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-4">
-                        <div>
-                            <h3 class="font-bold text-gray-900 text-base flex items-center gap-2">
-                                <span>💳</span> {{ __('Payment Installments & Transaction Log') }}
-                            </h3>
-                            <p class="text-xs text-gray-500">
-                                {{ __('Payment installment receipts & live transaction history log') }}</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <!-- NEW: Create / Print Full Ledger Invoice Button -->
-                            <button type="button" onclick="printInvoice()"
-                                class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-xs transition inline-flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                </svg>
-                                {{ __('Create Invoice') }}
-                            </button>
-
-                            <button type="button" @click="showRefundModal = !showRefundModal"
-                                class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold transition">
-                                <span x-text="showRefundModal ? '✕ Cancel Refund' : '💸 Issue Refund'"></span>
-                            </button>
-                            <button type="button" @click="showPayModal = !showPayModal"
-                                class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs transition">
-                                <span x-text="showPayModal ? '✕ Cancel' : '+ Record New Payment'"></span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Refund Form Box -->
-                    <div x-show="showRefundModal" x-cloak
-                        class="p-4 bg-rose-50/70 rounded-xl border border-rose-200 shadow-sm space-y-3">
-                        <div class="font-bold text-xs text-rose-900">💸 Issue Refund / Return Over-paid Money</div>
-                        <form method="POST" action="{{ route('orders.refund', $order) }}" class="space-y-3">
-                            @csrf
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div>
-                                    <label class="block text-2xs font-semibold text-gray-700 uppercase mb-1">Refund
-                                        Date</label>
-                                    <input type="date" name="payment_date" required value="{{ date('Y-m-d') }}"
-                                        class="w-full text-xs rounded-lg border-gray-300">
-                                </div>
-                                <div>
-                                    <label class="block text-2xs font-semibold text-gray-700 uppercase mb-1">Refund
-                                        Amount (BDT)</label>
-                                    <input type="number" step="0.01" name="amount" required placeholder="0.00"
-                                        class="w-full text-xs font-mono font-bold rounded-lg border-gray-300 text-rose-700">
-                                </div>
-                                <div>
-                                    <label class="block text-2xs font-semibold text-gray-700 uppercase mb-1">Payment
-                                        Method</label>
-                                    <select name="payment_method" required
-                                        class="w-full text-xs rounded-lg border-gray-300">
-                                        <option value="Cash">Cash</option>
-                                        <option value="Bank Transfer">Bank Transfer</option>
-                                        <option value="bKash">bKash</option>
-                                        <option value="Nagad">Nagad</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between gap-2">
-                                <input type="text" name="notes" placeholder="Refund reason (Optional)"
-                                    class="w-2/3 text-xs rounded-lg border-gray-300">
-                                <button type="submit"
-                                    class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold">Process
-                                    Refund</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Record New Payment Box -->
-                    <div x-show="showPayModal" x-cloak
-                        class="p-4 bg-indigo-50/70 rounded-xl border border-indigo-200 shadow-sm space-y-3">
-                        <div class="font-bold text-xs text-indigo-950">📥 Record New Payment Installment</div>
-                        <form method="POST" action="{{ route('orders.add-payment', $order) }}" class="space-y-3">
-                            @csrf
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div>
-                                    <label class="block text-2xs font-semibold text-gray-700 uppercase mb-1">Payment
-                                        Date</label>
-                                    <input type="date" name="payment_date" required value="{{ date('Y-m-d') }}"
-                                        class="w-full text-xs rounded-lg border-gray-300">
-                                </div>
-                                <div>
-                                    <label class="block text-2xs font-semibold text-gray-700 uppercase mb-1">Amount
-                                        (BDT)</label>
-                                    <input type="number" step="0.01" name="amount" required placeholder="0.00"
-                                        class="w-full text-xs font-mono font-bold rounded-lg border-gray-300">
-                                </div>
-                                <div>
-                                    <label class="block text-2xs font-semibold text-gray-700 uppercase mb-1">Payment
-                                        Method</label>
-                                    <select name="payment_method" required
-                                        class="w-full text-xs rounded-lg border-gray-300">
-                                        <option value="Cash">Cash</option>
-                                        <option value="Bank">Bank</option>
-                                        <option value="bKash">bKash</option>
-                                        <option value="Nagad">Nagad</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between gap-2">
-                                <input type="text" name="notes" placeholder="Notes (Optional)"
-                                    class="w-2/3 text-xs rounded-lg border-gray-300">
-                                <button type="submit"
-                                    class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold">Save
-                                    Payment</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Payment History Table & Summary Footer -->
-                    <div class="overflow-x-auto bg-white rounded-xl border border-gray-200">
-                        <table class="min-w-full divide-y divide-gray-200 text-xs">
-                            <thead class="bg-gray-50/80 text-gray-600 font-semibold uppercase">
-                                <tr>
-                                    <th class="py-2.5 px-3 text-left">#</th>
-                                    <th class="py-2.5 px-3 text-left">{{ __('Receipt No') }}</th>
-                                    <th class="py-2.5 px-3 text-left">{{ __('Date') }}</th>
-                                    <th class="py-2.5 px-3 text-left">{{ __('Amount (BDT)') }}</th>
-                                    <th class="py-2.5 px-3 text-left">{{ __('Method') }}</th>
-                                    <th class="py-2.5 px-3 text-right">{{ __('Receipt') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-100">
+                <!-- Payment History Table & Summary Footer -->
+                <div class="overflow-x-auto bg-white rounded-xl border border-gray-200">
+                    <table class="min-w-full divide-y divide-gray-200 text-xs">
+                        <thead class="bg-gray-50/80 text-gray-600 font-semibold uppercase">
+                            <tr>
+                                <th class="py-2.5 px-3 text-left">#</th>
+                                <th class="py-2.5 px-3 text-left">{{ __('Receipt No') }}</th>
+                                <th class="py-2.5 px-3 text-left">{{ __('Date') }}</th>
+                                <th class="py-2.5 px-3 text-left">{{ __('Amount (BDT)') }}</th>
+                                <th class="py-2.5 px-3 text-left">{{ __('Method') }}</th>
+                                <th class="py-2.5 px-3 text-left">{{ __('Notes') }}</th> <!-- 👈 নতুন নোটস হেডার -->
+                                <th class="py-2.5 px-3 text-right">{{ __('Receipt') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            @php
+                                $netPaidTotal = 0;
+                            @endphp
+                            @forelse($order->clientPayments as $idx => $pmt)
                                 @php
-                                    $netPaidTotal = 0;
+                                    $netPaidTotal += $pmt->amount;
                                 @endphp
-                                @forelse($order->clientPayments as $idx => $pmt)
-                                    @php
-                                        $netPaidTotal += $pmt->amount;
-                                    @endphp
-                                    <tr class="hover:bg-gray-50/50 transition">
-                                        <td class="py-2.5 px-3 font-mono text-gray-400">{{ $idx + 1 }}</td>
-                                        <td class="py-2.5 px-3 font-mono font-bold text-indigo-700">
-                                            {{ $pmt->payment_no }}</td>
-                                        <td class="py-2.5 px-3">{{ $pmt->payment_date?->format('d M, Y') }}</td>
-                                        <td
-                                            class="py-2.5 px-3 font-mono font-bold {{ $pmt->amount < 0 ? 'text-rose-600' : 'text-emerald-700' }}">
-                                            BDT {{ number_format($pmt->amount) }}
-                                        </td>
-                                        <td class="py-2.5 px-3 font-semibold">{{ $pmt->payment_method }}</td>
-                                        <td class="py-2.5 px-3 text-right">
-                                            <a href="{{ route('client-payments.show', $pmt) }}" target="_blank"
-                                                class="text-indigo-600 hover:underline font-semibold">
-                                                {{ __('Receipt ↗') }}
-                                            </a>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="py-6 text-center text-gray-400">
-                                            {{ __('No payments recorded yet.') }}
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
+                                <tr class="hover:bg-gray-50/50 transition">
+                                    <td class="py-2.5 px-3 font-mono text-gray-400">{{ $idx + 1 }}</td>
+                                    <td class="py-2.5 px-3 font-mono font-bold text-indigo-700">
+                                        {{ $pmt->payment_no }}</td>
+                                    <td class="py-2.5 px-3">{{ $pmt->payment_date?->format('d M, Y') }}</td>
+                                    <td
+                                        class="py-2.5 px-3 font-mono font-bold {{ $pmt->amount < 0 ? 'text-rose-600' : 'text-emerald-700' }}">
+                                        BDT {{ number_format($pmt->amount) }}
+                                    </td>
+                                    <td class="py-2.5 px-3 font-semibold">{{ $pmt->payment_method }}</td>
+                                    <!-- 👈 পেমেন্টের নোটস দেখানোর কলাম -->
+                                    <td class="py-2.5 px-3 text-gray-600 italic">
+                                        {{ $pmt->notes ?? '-' }}
+                                    </td>
+                                    <td class="py-2.5 px-3 text-right">
+                                        <a href="{{ route('client-payments.show', $pmt) }}" target="_blank"
+                                            class="text-indigo-600 hover:underline font-semibold">
+                                            {{ __('Receipt ↗') }}
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="py-6 text-center text-gray-400">
+                                        {{ __('No payments recorded yet.') }}
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
 
-                            <!-- Summary Footer Row -->
-                            @if ($order->clientPayments->isNotEmpty())
-                                <tfoot class="bg-gray-50 font-mono font-bold border-t-2 border-gray-200">
-                                    <tr>
-                                        <td colspan="3" class="py-3 px-3 text-right uppercase text-gray-700">
-                                            {{ __('Net Total Balance:') }}</td>
-                                        <td colspan="3" class="py-3 px-3 text-left">
-                                            @php
-                                                $contractValue = floatval($order->total_amount);
-                                                $balanceStatus = $netPaidTotal - $contractValue;
-                                            @endphp
-                                            <div class="flex items-center gap-2">
+                        <!-- Summary Footer Row -->
+                        @if ($order->clientPayments->isNotEmpty())
+                            <tfoot class="bg-gray-50 font-mono font-bold border-t-2 border-gray-200">
+                                <tr>
+                                    <td colspan="3" class="py-3 px-3 text-right uppercase text-gray-700">
+                                        {{ __('Net Total Balance:') }}</td>
+                                    <td colspan="4" class="py-3 px-3 text-left">
+                                        @php
+                                            $contractValue = floatval($order->total_amount);
+                                            $balanceStatus = $netPaidTotal - $contractValue;
+                                        @endphp
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="{{ $netPaidTotal < 0 ? 'text-rose-600' : 'text-emerald-700' }}">
+                                                BDT {{ number_format($netPaidTotal) }}
+                                            </span>
+
+                                            <!-- Plus / Minus Status Indicator -->
+                                            @if ($netPaidTotal > $contractValue)
                                                 <span
-                                                    class="{{ $netPaidTotal < 0 ? 'text-rose-600' : 'text-emerald-700' }}">
-                                                    BDT {{ number_format($netPaidTotal) }}
+                                                    class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-amber-100 text-amber-800">
+                                                    ⚡ Plus (Over-paid / Advance: BDT
+                                                    {{ number_format($netPaidTotal - $contractValue) }})
                                                 </span>
-
-                                                <!-- Plus / Minus Status Indicator -->
-                                                @if ($netPaidTotal > $contractValue)
-                                                    <span
-                                                        class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-amber-100 text-amber-800">
-                                                        ⚡ Plus (Over-paid / Advance: BDT
-                                                        {{ number_format($netPaidTotal - $contractValue) }})
-                                                    </span>
-                                                @elseif($netPaidTotal == $contractValue)
-                                                    <span
-                                                        class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-emerald-100 text-emerald-800">
-                                                        ✓ Fully Paid
-                                                    </span>
-                                                @else
-                                                    <span
-                                                        class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-rose-100 text-rose-800">
-                                                        📉 Minus (Due: BDT
-                                                        {{ number_format($contractValue - $netPaidTotal) }})
-                                                    </span>
-                                                @endif
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tfoot>
-                            @endif
-                        </table>
-                    </div>
-
+                                            @elseif($netPaidTotal == $contractValue)
+                                                <span
+                                                    class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-emerald-100 text-emerald-800">
+                                                    ✓ Fully Paid
+                                                </span>
+                                            @else
+                                                <span
+                                                    class="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-rose-100 text-rose-800">
+                                                    📉 Minus (Due: BDT
+                                                    {{ number_format($contractValue - $netPaidTotal) }})
+                                                </span>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        @endif
+                    </table>
                 </div>
 
             </div>

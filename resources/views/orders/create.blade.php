@@ -653,7 +653,7 @@
                             <label
                                 class="block text-2xs font-bold text-gray-600 uppercase">{{ __('Payment History / Installments (Date, Amount & Source)') }}</label>
 
-                            <template x-for="(pay, index) in creativePayments" :key="index">
+                            {{-- <template x-for="(pay, index) in creativePayments" :key="index">
                                 <div
                                     class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 bg-white rounded-xl border border-indigo-100 shadow-2xs">
                                     <span class="text-xs font-bold text-indigo-600 font-mono w-6 text-center"
@@ -704,6 +704,67 @@
                                         </svg>
                                     </button>
                                 </div>
+                            </template> --}}
+
+                            <template x-for="(pay, index) in creativePayments" :key="index">
+                                <div
+                                    class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 bg-white rounded-xl border border-indigo-100 shadow-2xs">
+                                    <span class="text-xs font-bold text-indigo-600 font-mono w-6 text-center"
+                                        x-text="'#' + (index + 1)"></span>
+
+                                    <!-- Payment Date -->
+                                    <div class="w-full sm:w-1/4">
+                                        <input type="date" :name="'creative_payments[' + index + '][payment_date]'"
+                                            x-model="pay.payment_date" :disabled="orderType !== 'creative'"
+                                            class="w-full text-xs rounded-lg border-gray-300 focus:ring-indigo-500">
+                                    </div>
+
+                                    <!-- Amount -->
+                                    <div class="w-full sm:w-1/4">
+                                        <div class="relative">
+                                            <span
+                                                class="absolute left-2.5 top-2 text-xs text-gray-400 font-bold">BDT</span>
+                                            <input type="number" step="0.01"
+                                                :name="'creative_payments[' + index + '][amount]'"
+                                                x-model.number="pay.amount" placeholder="0.00"
+                                                :disabled="orderType !== 'creative'"
+                                                class="w-full text-xs font-mono font-bold pl-12 rounded-lg border-gray-300 focus:ring-indigo-500">
+                                        </div>
+                                    </div>
+
+                                    <!-- Payment Source / Method -->
+                                    <div class="w-full sm:w-1/4">
+                                        <select :name="'creative_payments[' + index + '][payment_method]'"
+                                            x-model="pay.payment_method" :disabled="orderType !== 'creative'"
+                                            class="w-full text-xs rounded-lg border-gray-300 focus:ring-indigo-500 font-semibold">
+                                            <option value="Cash">💵 Cash</option>
+                                            <option value="Bank">🏦 Bank</option>
+                                            <option value="bKash">📱 bKash</option>
+                                            <option value="Nagad">📱 Nagad</option>
+                                            <option value="Rocket">📱 Rocket</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- 📝 Notes Field Added Here -->
+                                    <div class="w-full sm:w-1/4">
+                                        <input type="text" :name="'creative_payments[' + index + '][notes]'"
+                                            x-model="pay.notes" placeholder="Payment note..."
+                                            :disabled="orderType !== 'creative'"
+                                            class="w-full text-xs rounded-lg border-gray-300 focus:ring-indigo-500">
+                                    </div>
+
+                                    <!-- Remove Row Button -->
+                                    <button type="button" @click="removeCreativePayment(index)"
+                                        x-show="creativePayments.length > 1"
+                                        class="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
+                                        title="Remove">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
                             </template>
 
                             <button type="button" @click="addCreativePayment()"
@@ -716,7 +777,7 @@
                             </button>
                         </div>
 
-                      <!-- Live Calculation Bar with Initial Next Due Date -->
+                        <!-- Live Calculation Bar with Initial Next Due Date -->
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-indigo-200 text-xs gap-3 mt-3">
                             <div class="flex flex-wrap items-center gap-4">
@@ -1081,7 +1142,7 @@
                             <label
                                 class="block text-2xs font-bold text-gray-600 uppercase">{{ __('Payment History / Installments (Date, Amount & Source)') }}</label>
 
-                            <template x-for="(pay, index) in softPayments" :key="index">
+                            {{-- <template x-for="(pay, index) in softPayments" :key="index">
                                 <div
                                     class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 bg-white rounded-xl border border-blue-100 shadow-2xs">
                                     <span class="text-xs font-bold text-blue-600 font-mono w-6 text-center"
@@ -1132,6 +1193,67 @@
                                         </svg>
                                     </button>
                                 </div>
+                            </template> --}}
+
+                            <template x-for="(pay, index) in softPayments" :key="index">
+                                <div
+                                    class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 bg-white rounded-xl border border-blue-100 shadow-2xs">
+                                    <span class="text-xs font-bold text-blue-600 font-mono w-6 text-center"
+                                        x-text="'#' + (index + 1)"></span>
+
+                                    <!-- Payment Date -->
+                                    <div class="w-full sm:w-1/4">
+                                        <input type="date" :name="'soft_payments[' + index + '][payment_date]'"
+                                            x-model="pay.payment_date" :disabled="orderType !== 'web_software'"
+                                            class="w-full text-xs rounded-lg border-gray-300 focus:ring-blue-500">
+                                    </div>
+
+                                    <!-- Amount -->
+                                    <div class="w-full sm:w-1/4">
+                                        <div class="relative">
+                                            <span
+                                                class="absolute left-2.5 top-2 text-xs text-gray-400 font-bold">BDT</span>
+                                            <input type="number" step="0.01"
+                                                :name="'soft_payments[' + index + '][amount]'"
+                                                x-model.number="pay.amount" placeholder="0.00"
+                                                :disabled="orderType !== 'web_software'"
+                                                class="w-full text-xs font-mono font-bold pl-12 rounded-lg border-gray-300 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+
+                                    <!-- Payment Method -->
+                                    <div class="w-full sm:w-1/4">
+                                        <select :name="'soft_payments[' + index + '][payment_method]'"
+                                            x-model="pay.payment_method" :disabled="orderType !== 'web_software'"
+                                            class="w-full text-xs rounded-lg border-gray-300 focus:ring-blue-500 font-semibold">
+                                            <option value="bKash">📱 bKash</option>
+                                            <option value="Cash">💵 Cash</option>
+                                            <option value="Bank">🏦 Bank</option>
+                                            <option value="Nagad">📱 Nagad</option>
+                                            <option value="Rocket">📱 Rocket</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- 📝 Notes Field Added Here -->
+                                    <div class="w-full sm:w-1/4">
+                                        <input type="text" :name="'soft_payments[' + index + '][notes]'"
+                                            x-model="pay.notes" placeholder="Payment note..."
+                                            :disabled="orderType !== 'web_software'"
+                                            class="w-full text-xs rounded-lg border-gray-300 focus:ring-blue-500">
+                                    </div>
+
+                                    <!-- Remove Row Button -->
+                                    <button type="button" @click="removeSoftPayment(index)"
+                                        x-show="softPayments.length > 1"
+                                        class="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
+                                        title="Remove">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
                             </template>
 
                             <button type="button" @click="addSoftPayment()"
@@ -1144,7 +1266,7 @@
                             </button>
                         </div>
 
-                       <!-- Live Calculation Bar & Next Due Date -->
+                        <!-- Live Calculation Bar & Next Due Date -->
                         <div
                             class="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-xl border border-blue-200 text-xs gap-3 mt-3">
                             <div class="flex flex-wrap items-center gap-4">
@@ -1425,6 +1547,7 @@
         </form>
     </div>
 
+
     <!-- Alpine.js script with robust old() values & state binding -->
     <script>
         function orderForm() {
@@ -1432,7 +1555,7 @@
             const preselected = @json($preselectedCustomer);
             @php
                 $oldOrderType = old('order_type', $orderType ?? 'creative');
-                $defaultPaymentRow = [['payment_date' => date('Y-m-d'), 'amount' => '', 'payment_method' => 'Cash']];
+                $defaultPaymentRow = [['payment_date' => date('Y-m-d'), 'amount' => '', 'payment_method' => 'Cash', 'notes' => '']];
                 $oldCreativePayments = array_values(old('creative_payments', $defaultPaymentRow));
                 $oldSoftPayments = array_values(old('soft_payments', $defaultPaymentRow));
             @endphp
@@ -1469,7 +1592,8 @@
                     this.creativePayments.push({
                         payment_date: '{{ date('Y-m-d') }}',
                         amount: '',
-                        payment_method: 'Cash'
+                        payment_method: 'Cash',
+                        notes: ''
                     });
                 },
                 removeCreativePayment(index) {
@@ -1505,7 +1629,8 @@
                     this.softPayments.push({
                         payment_date: '{{ date('Y-m-d') }}',
                         amount: '',
-                        payment_method: 'Cash'
+                        payment_method: 'Cash',
+                        notes: ''
                     });
                 },
                 removeSoftPayment(index) {

@@ -621,14 +621,17 @@
                                                 <th class="px-4 py-2.5">#</th>
                                                 <th class="px-4 py-2.5">{{ __('Payment Date') }}</th>
                                                 <th class="px-4 py-2.5">{{ __('Payment Method / Source') }}</th>
+                                                <th class="px-4 py-2.5">{{ __('Notes') }}</th>
+                                                <!-- 👈 নতুন নোটস হেডার -->
                                                 <th class="px-4 py-2.5 text-right">{{ __('Amount') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody class="divide-y divide-indigo-50 font-medium text-gray-700">
-                                            @foreach ($order->clientPayments as $index => $pay)
+                                            @forelse ($order->clientPayments as $index => $pay)
                                                 <tr class="hover:bg-indigo-50/30 transition">
                                                     <td class="px-4 py-2.5 font-mono text-gray-400">
-                                                        {{ $index + 1 }}</td>
+                                                        {{ $index + 1 }}
+                                                    </td>
                                                     <td class="px-4 py-2.5 font-mono font-bold text-gray-800">
                                                         {{ $pay->payment_date?->format('d M Y') ?? '-' }}
                                                     </td>
@@ -638,12 +641,22 @@
                                                             {{ $pay->payment_method }}
                                                         </span>
                                                     </td>
+                                                    <!-- 👈 পেমেন্টের নোটস দেখানোর কলাম -->
+                                                    <td class="px-4 py-2.5 text-gray-600 italic">
+                                                        {{ $pay->notes ?? '-' }}
+                                                    </td>
                                                     <td
                                                         class="px-4 py-2.5 text-right font-mono font-bold text-emerald-700">
                                                         BDT {{ number_format($pay->amount, 2) }}
                                                     </td>
                                                 </tr>
-                                            @endforeach
+                                            @empty
+                                                <tr>
+                                                    <td colspan="5" class="px-4 py-4 text-center text-gray-400">
+                                                        {{ __('No payment records found.') }}
+                                                    </td>
+                                                </tr>
+                                            @endforelse
                                         </tbody>
                                     </table>
                                 </div>
@@ -925,7 +938,7 @@
                                 class="w-full text-sm rounded-lg border-gray-300 focus:ring-blue-500">
                         </div>
 
-                         <div>
+                        <div>
                             <label
                                 class="block text-xs font-semibold text-gray-700 uppercase mb-1">{{ __('Starting Date') }}</label>
                             <input type="date" name="meta[starting_date]"
@@ -1014,14 +1027,17 @@
                                                 <th class="px-4 py-2.5">#</th>
                                                 <th class="px-4 py-2.5">{{ __('Payment Date') }}</th>
                                                 <th class="px-4 py-2.5">{{ __('Payment Method / Source') }}</th>
+                                                <th class="px-4 py-2.5">{{ __('Notes') }}</th>
+                                                <!-- 👈 নতুন নোটস হেডার -->
                                                 <th class="px-4 py-2.5 text-right">{{ __('Amount') }}</th>
                                             </tr>
                                         </thead>
                                         <tbody class="divide-y divide-indigo-50 font-medium text-gray-700">
-                                            @foreach ($order->clientPayments as $index => $pay)
+                                            @forelse ($order->clientPayments as $index => $pay)
                                                 <tr class="hover:bg-indigo-50/30 transition">
                                                     <td class="px-4 py-2.5 font-mono text-gray-400">
-                                                        {{ $index + 1 }}</td>
+                                                        {{ $index + 1 }}
+                                                    </td>
                                                     <td class="px-4 py-2.5 font-mono font-bold text-gray-800">
                                                         {{ $pay->payment_date?->format('d M Y') ?? '-' }}
                                                     </td>
@@ -1031,12 +1047,22 @@
                                                             {{ $pay->payment_method }}
                                                         </span>
                                                     </td>
+                                                    <!-- 👈 পেমেন্টের নোটস দেখানোর কলাম -->
+                                                    <td class="px-4 py-2.5 text-gray-600 italic">
+                                                        {{ $pay->notes ?? '-' }}
+                                                    </td>
                                                     <td
                                                         class="px-4 py-2.5 text-right font-mono font-bold text-emerald-700">
                                                         BDT {{ number_format($pay->amount, 2) }}
                                                     </td>
                                                 </tr>
-                                            @endforeach
+                                            @empty
+                                                <tr>
+                                                    <td colspan="5" class="px-4 py-4 text-center text-gray-400">
+                                                        {{ __('No payment records found.') }}
+                                                    </td>
+                                                </tr>
+                                            @endforelse
                                         </tbody>
                                     </table>
                                 </div>
