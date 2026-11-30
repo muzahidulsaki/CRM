@@ -1,4 +1,53 @@
 <x-app-layout>
+
+    <!-- 🖨️ স্ট্যান্ডার্ড প্রিন্ট ও পিডিএফ CSS স্টাইল -->
+    <style>
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            .printable-ads-section, .printable-ads-section * {
+                visibility: visible !important;
+            }
+            .printable-ads-section {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            table {
+                font-size: 9px !important;
+                border-collapse: collapse !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            th, td {
+                padding: 6px 8px !important;
+                border: 1px solid #94a3b8 !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            thead th {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+            }
+            @page {
+                size: landscape;
+                margin: 8mm;
+            }
+        }
+    </style>
+
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -8,6 +57,18 @@
                 <p class="text-xs text-slate-500 mt-1">Track campaign budgets, engagement metrics, and cost efficiency ($1 = 135 BDT).</p>
             </div>
             <div class="flex items-center space-x-3">
+                <!-- 🖨️ PDF Download & Print Buttons -->
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow-sm transition"
+                    title="Download / Save as PDF">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    PDF Download
+                </button>
+
+               
+
                 <a href="{{ route('our-ads.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     Log New Ad Campaign
@@ -20,13 +81,13 @@
         <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
             @if (session('success'))
-                <div class="p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 rounded-r-lg shadow-sm text-sm font-medium">
+                <div class="p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 rounded-r-lg shadow-sm text-sm font-medium no-print">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <!-- KPI Metric Cards -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- KPI Metric Cards (Hidden on Print) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 no-print">
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
                     <div class="flex items-center justify-between text-slate-500 mb-1">
                         <span class="text-xs font-semibold">Total Ad Spend</span>
@@ -64,7 +125,7 @@
                 </div>
             </div>
 
-            <!-- Standard Single-Line Responsive Filter Toolbar -->
+            <!-- Standard Single-Line Responsive Filter Toolbar (Hidden on Print) -->
             <style>
                 .ads-filter-grid {
                     display: grid;
@@ -86,7 +147,7 @@
                 .ads-filter-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
             </style>
 
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs no-print">
                 <form action="{{ route('our-ads.index') }}" method="GET" class="ads-filter-grid">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wide mb-1">Search</label>
@@ -141,14 +202,14 @@
                 </form>
             </div>
 
-            <!-- Table Header Stats Info -->
-            <div class="flex items-center justify-between px-1 text-xs text-slate-500 font-semibold">
+            <!-- Table Header Stats Info (Hidden on Print) -->
+            <div class="flex items-center justify-between px-1 text-xs text-slate-500 font-semibold no-print">
                 <span>Total Found: <span class="text-slate-900 font-bold">{{ $ads->total() }}</span> Campaign Records</span>
                 <span>Showing {{ $ads->firstItem() ?? 0 }} - {{ $ads->lastItem() ?? 0 }} of {{ $ads->total() }}</span>
             </div>
 
-            <!-- Table View -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <!-- Table View (Printable Section) -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden printable-ads-section">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
                         <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider">
@@ -164,7 +225,7 @@
                                 <th class="px-4 py-3.5">Eng Qnty</th>
                                 <th class="px-4 py-3.5">Cost (BDT)</th>
                                 <th class="px-4 py-3.5">Cost Per Eng</th>
-                                <th class="px-4 py-3.5 text-right">Actions</th>
+                                <th class="px-4 py-3.5 text-right no-print">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -181,7 +242,7 @@
                                     <td class="px-4 py-4 whitespace-nowrap font-mono font-bold text-emerald-600">{{ number_format($ad->engage_qty) }}</td>
                                     <td class="px-4 py-4 whitespace-nowrap font-mono font-black text-rose-600">BDT {{ number_format($ad->cost_amount, 2) }}</td>
                                     <td class="px-4 py-4 whitespace-nowrap font-mono">{{ number_format($ad->cost_per_engage, 4) }}</td>
-                                    <td class="px-4 py-4 whitespace-nowrap text-right space-x-1.5">
+                                    <td class="px-4 py-4 whitespace-nowrap text-right space-x-1.5 no-print">
                                         <a href="{{ route('our-ads.show', $ad) }}" class="inline-flex items-center px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-semibold text-xs rounded-lg transition">View</a>
                                         <a href="{{ route('our-ads.edit', $ad) }}" class="inline-flex items-center px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-lg transition">Edit</a>
                                     </td>
@@ -198,7 +259,7 @@
                 </div>
 
                 @if($ads->hasPages())
-                    <div class="p-4 border-t border-slate-200 bg-slate-50/50">
+                    <div class="p-4 border-t border-slate-200 bg-slate-50/50 no-print">
                         {{ $ads->links() }}
                     </div>
                 @endif

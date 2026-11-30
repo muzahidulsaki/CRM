@@ -1,4 +1,56 @@
 <x-app-layout>
+
+    <!-- 🖨️ স্ট্যান্ডার্ড প্রিন্ট ও পিডিএফ CSS স্টাইল -->
+    <style>
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            .printable-collection-section, .printable-collection-section * {
+                visibility: visible !important;
+            }
+            .printable-collection-section {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            table {
+                font-size: 9px !important;
+                border-collapse: collapse !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            th, td {
+                padding: 6px 8px !important;
+                border: 1px solid #94a3b8 !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            thead th {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+            }
+            tfoot tr {
+                background-color: #f1f5f9 !important;
+            }
+            @page {
+                size: landscape;
+                margin: 8mm;
+            }
+        }
+    </style>
+
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -10,6 +62,18 @@
                 </p>
             </div>
             <div class="flex items-center space-x-3">
+                <!-- 🖨️ PDF Download & Print Buttons -->
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow-sm transition"
+                    title="Download / Save as PDF">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    {{ __('PDF Download') }}
+                </button>
+
+              
+
                 <a href="{{ route('client-payments.create') }}"
                     class="inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,8 +88,8 @@
     <div class="py-8">
         <div class="max-w-12xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
-            <!-- KPI Metric Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- KPI Metric Cards (Hidden on Print) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
                     <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{{ __('This Year Collection') }}</div>
                     <div class="text-2xl font-black text-slate-900 font-mono">BDT {{ number_format($metrics['year_collected']) }}</div>
@@ -45,8 +109,8 @@
                 </div>
             </div>
 
-            <!-- Filter Toolbar -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <!-- Filter Toolbar (Hidden on Print) -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs no-print">
                 <form action="{{ route('client-payments.index') }}" method="GET"
                     class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-3 items-end">
 
@@ -101,8 +165,8 @@
                 </form>
             </div>
 
-            <!-- Payments Table -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <!-- Payments Table (Printable Section) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden printable-collection-section">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
                         <thead class="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider">
@@ -115,7 +179,7 @@
                                 <th class="px-4 py-3">{{ __('Business Country') }}</th>
                                 <th class="px-4 py-3">{{ __('Method') }}</th>
                                 <th class="px-4 py-3 text-right">{{ __('Amount Collected') }}</th>
-                                <th class="px-4 py-3 text-right">{{ __('Actions') }}</th>
+                                <th class="px-4 py-3 text-right no-print">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -153,7 +217,7 @@
                                     <td class="px-4 py-3.5 whitespace-nowrap text-right font-black text-emerald-600 text-sm font-mono">
                                         BDT {{ number_format($p->amount) }}
                                     </td>
-                                    <td class="px-4 py-3.5 whitespace-nowrap text-right">
+                                    <td class="px-4 py-3.5 whitespace-nowrap text-right no-print">
                                         <a href="{{ route('client-payments.show', $p) }}"
                                             class="inline-flex items-center px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded transition">
                                             {{ __('Receipt ↗') }}
@@ -177,7 +241,7 @@
                                     <td class="px-4 py-3.5 text-right font-black text-emerald-700 text-sm font-mono">
                                         BDT {{ number_format($sumTotal) }}
                                     </td>
-                                    <td></td>
+                                    <td class="no-print"></td>
                                 </tr>
                             </tfoot>
                         @endif
@@ -185,7 +249,7 @@
                 </div>
 
                 @if ($payments->hasPages())
-                    <div class="p-4 border-t border-slate-200 bg-white">
+                    <div class="p-4 border-t border-slate-200 bg-white no-print">
                         {{ $payments->links() }}
                     </div>
                 @endif

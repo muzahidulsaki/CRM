@@ -1,6 +1,78 @@
 <x-app-layout>
+
+   <style>
+        /* 🖨️ হুবহু ডিজাইনের মতো প্রিন্ট ও পিডিএফ আউটপুট নিশ্চিত করার জন্য */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            .printable-matrix-section, .printable-matrix-section * {
+                visibility: visible !important;
+            }
+            .printable-matrix-section {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            table {
+                font-size: 8.5px !important;
+                border-collapse: collapse !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            th, td {
+                padding: 5px 6px !important;
+                border: 1px solid #080808 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* টেবিল হেডার ব্যাকগ্রাউন্ড ও টেক্সট কালার ফোর্স করা */
+            thead th {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* ٹوٹل কলাম ব্যাকগ্রাউন্ড */
+            td:nth-child(2) {
+                background-color: #e0e7ff !important;
+                color: #312e81 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* গ্রিন হাইলাইট ডেটা সেল */
+            td[style*="background-color: #ecfdf5"] {
+                background-color: #ecfdf5 !important;
+                color: #065f46 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* ফুটার বা গ্র্যান্ড টোটাল */
+            tfoot td {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            @page {
+                size: landscape;
+                margin: 6mm;
+            }
+        }
+    </style>
+    
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 no-print">
             <div>
                 <h2 class="font-bold text-2xl text-slate-800 leading-tight">
                     {{ __('Order & Country Report (Matrix)') }}
@@ -8,14 +80,28 @@
                 <p class="text-xs text-slate-500 mt-1">Cross-breakdown matrix report categorized by services on rows and
                     countries on columns.</p>
             </div>
+
+            <!-- 🖨️ PDF & Print Buttons -->
+            <div class="flex items-center gap-2">
+
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center px-4 py-2 bg-slate-800 border border-transparent rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:bg-slate-900 shadow-xs transition"
+                    title="Print Matrix Report">
+                    <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    {{ __('Print') }}
+                </button>
+            </div>
         </div>
     </x-slot>
 
     <div class="py-8">
         <div class="max-w-full mx-auto sm:px-6 lg:px-8 space-y-6">
 
-            <!-- Filter Toolbar with Reset Button -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <!-- Filter Toolbar with Reset Button (Hidden on Print) -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs no-print">
                 <form action="{{ route('reports.order-report') }}" method="GET"
                     class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
                     <div>
@@ -51,8 +137,8 @@
                 </form>
             </div>
 
-       <!-- Matrix Excel-like Table with Solid CSS Grid Borders -->
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden" style="border-left: 2px solid #1e293b; border-right: 1px solid #1e293b;">
+           <!-- Matrix Excel-like Table with Solid CSS Grid Borders -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden printable-matrix-section" style="border-left: 2px solid #1e293b; border-right: 1px solid #1e293b;">
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-xs font-mono text-center" style="border-collapse: collapse; width: 100%;">
                         <thead style="background-color: #0f172a; color: #ffffff; font-weight: bold; text-transform: uppercase;">

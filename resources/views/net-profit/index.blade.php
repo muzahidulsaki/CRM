@@ -1,20 +1,112 @@
 <x-app-layout>
+
+
+    <!-- 🖨️ স্ট্যান্ডার্ড ও প্রফেশনাল প্রিন্ট ও পিডিএফ CSS স্টাইল -->
+    <style>
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            .printable-profit-section, .printable-profit-section * {
+                visibility: visible !important;
+            }
+            .printable-profit-section {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 10px !important;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            table {
+                font-size: 11px !important;
+                border-collapse: collapse !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            th, td {
+                padding: 12px 16px !important;
+                border: 1px solid #94a3b8 !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            thead th {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+            }
+            tr[style*="background-color"] {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* 💡 ফুটার বা টোটাল প্রফিট রো-এর টেক্সট কালার স্পষ্ট সাদা করা হলো */
+            tfoot tr {
+                background-color: #0f172a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            tfoot td {
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            tfoot td.text-emerald-400, tfoot .text-emerald-400 {
+                color: #34d399 !important; /* প্রফিটের অ্যামাউন্ট উজ্জ্বল সবুজ দেখানোর জন্য */
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            @page {
+                size: portrait;
+                margin: 15mm;
+            }
+        }
+    </style>
+
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
             <div>
                 <h2 class="font-bold text-2xl text-slate-800 leading-tight">
                     {{ __('Net Profit & P&L Report') }}
                 </h2>
                 <p class="text-xs text-slate-500 mt-1">Comprehensive financial statement showing total earnings, expenses, and net profit.</p>
             </div>
+
+            <!-- 🖨️ PDF Download & Print Buttons -->
+            <div class="flex items-center space-x-3">
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow-sm transition"
+                    title="Download / Save as PDF">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    {{ __('PDF Download') }}
+                </button>
+
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center px-3.5 py-2 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold rounded-lg shadow-sm transition"
+                    title="Print P&L Statement">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    {{ __('Print') }}
+                </button>
+            </div>
         </div>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        <div class="printable-profit-section max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
-            <!-- 1. Executive KPI Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+            <!-- 1. Executive KPI Summary Cards (Hidden on Print) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 no-print">
                 <!-- Total Income Card -->
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition">
                     <div class="flex items-center justify-between mb-2">
@@ -76,8 +168,8 @@
                 </div>
             </div>
 
-            <!-- 2. Filter Toolbar -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <!-- 2. Filter Toolbar (Hidden on Print) -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs no-print">
                 <form action="{{ route('net-profit.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Default Month') }}</label>
