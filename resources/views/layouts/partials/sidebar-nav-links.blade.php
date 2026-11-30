@@ -129,6 +129,24 @@
                             class="font-bold {{ request()->routeIs('orders.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Client Orders') }}</span>
                     </a>
                 </li>
+
+                <!-- Order Report (Matrix) Menu -->
+                <li>
+                    <a href="{{ route('reports.order-report') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('reports.order-report') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
+                        <svg style="{{ request()->routeIs('reports.order-report') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('reports.order-report') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+                        </svg>
+                        <span style="{{ request()->routeIs('reports.order-report') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('reports.order-report') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">
+                            {{ __('Service Report') }}
+                        </span>
+                    </a>
+                </li>
+
                 {{-- <li>
                     <a href="{{ route('ads-reports.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('ads-reports.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -376,7 +394,7 @@
                 </li>
 
 
-               <!-- Net Profit Report Menu (Matching Total Collection & Expenses) -->
+                <!-- Net Profit Report Menu (Matching Total Collection & Expenses) -->
                 <li>
                     <a href="{{ route('net-profit.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('net-profit.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">

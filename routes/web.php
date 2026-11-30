@@ -8,7 +8,7 @@ use App\Http\Controllers\VideoEditorLedgerController;
 use App\Http\Controllers\OtherIncomeController;
 use App\Http\Controllers\OurAdController;
 use App\Http\Controllers\NetProfitController;
-
+use App\Http\Controllers\OrderReportController;
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -150,6 +150,8 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     Route::resource('daily-reports', \App\Http\Controllers\EmployeeDailyReportController::class)->parameters(['daily-reports' => 'dailyReport']);
 
     Route::get('/net-profit-report', [NetProfitController::class, 'index'])->name('net-profit.index');
+
+    Route::get('/reports/order-report', [OrderReportController::class, 'index'])->name('reports.order-report');
 
     // Worklogs
     Route::resource('worklogs', \App\Http\Controllers\WorklogController::class)->only(['index', 'store', 'destroy']);
