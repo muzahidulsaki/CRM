@@ -317,6 +317,22 @@
                     </select>
                 </div>
 
+                <!-- Country Filter -->
+                <div class="flex-1 min-w-[130px]">
+                    <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
+                        {{ __('Country') }}
+                    </label>
+                    <select name="country"
+                        class="w-full text-xs py-1.5 pl-2.5 pr-7 rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 font-medium">
+                        <option value="">{{ __('All Countries') }}</option>
+                        @foreach (['Saudi Arab', 'UAE', 'Qatar', 'Oman', 'Malaysia', 'Kuwait', 'Bahrain', 'Bangladesh', 'USA', 'UK', 'Canada', 'Australia', 'Others'] as $cnt)
+                            <option value="{{ $cnt }}" @selected(request('country') === $cnt)>
+                                {{ __($cnt) }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <!-- 3. Order Source (Expanded & Large) -->
                 <div class="flex-1 min-w-[120px]">
                     <label class="block text-[11px] font-semibold text-gray-700 mb-1 truncate">
@@ -1220,19 +1236,24 @@
                                         </span>
                                     </td>
 
-                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-rose-600">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-rose-600">
                                         ${{ number_format(floatval($meta['dollar_due'] ?? 0), 2) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-gray-800">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-gray-800">
                                         ${{ number_format(floatval($meta['total_dollar_cost'] ?? 0), 2) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-gray-900">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-semibold text-gray-900">
                                         {{ !empty($meta['total_days']) ? $meta['total_days'] . ' days' : '-' }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-gray-900">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-gray-900">
                                         {{ number_format($order->total_amount) }}
                                     </td>
-                                    <td class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-amber-800">
+                                    <td
+                                        class="py-3 px-3 whitespace-nowrap text-center font-mono font-bold text-amber-800">
                                         ${{ number_format(floatval($meta['total_dollar'] ?? ($order->total_amount > 0 ? $order->total_amount / 150 : 0)), 2) }}
                                     </td>
                                     <td class="py-3 px-3 whitespace-nowrap text-center font-mono text-gray-700">
@@ -1368,7 +1389,8 @@
                                     </td>
                                     <td class="py-3.5 px-4 text-center">
                                         <div class="font-semibold text-gray-800">{{ $order->title }}</div>
-                                        <div class="flex items-center gap-1 mt-0.5" style="display: flex; justify-content: center; align-items: center;">
+                                        <div class="flex items-center gap-1 mt-0.5"
+                                            style="display: flex; justify-content: center; align-items: center;">
                                             <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-2xs rounded-md">
                                                 {{ __($order->service_category) }}
                                             </span>
@@ -1490,7 +1512,8 @@
                                         @endif
                                     </td>
 
-                                    <td class="py-3.5 px-4 whitespace-nowrap text-center" style="display: flex; justify-content: center; align-items: center;">
+                                    <td class="py-3.5 px-4 whitespace-nowrap text-center"
+                                        style="display: flex; justify-content: center; align-items: center;">
                                         @if ($order->project)
                                             <a href="{{ route('projects.show', $order->project) }}"
                                                 class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">

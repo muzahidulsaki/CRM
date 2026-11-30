@@ -26,7 +26,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                         </svg>
-                        <span>{{ __('Central Dashboard') }}</span>
+                        <span>{{ __('Dashboard') }}</span>
                     </a>
                 </li>
             </ul>
@@ -323,7 +323,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V5.257c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185zM9.75 9h.008v.008H9.75V9zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 4.5h.008v.008h-.008V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                         </svg>
-                        <span>{{ __('Collections & Money Receipts') }}</span>
+                        <span>{{ __('Total Collection') }}</span>
                     </a>
                 </li>
                 <li>
@@ -349,7 +349,7 @@
                     </a>
                 </li>
                 <!-- Others Income Menu -->
-                
+
 
                 <li>
                     <a href="{{ route('other-incomes.index') }}"

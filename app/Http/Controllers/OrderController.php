@@ -75,6 +75,24 @@ class OrderController extends Controller
             $baseQuery->where('order_type', $currentType);
         }
 
+
+      // Country Filter Handler (Strictly from leads.current_country)
+        if ($country = $request->input('country')) {
+            $baseQuery->where(function ($q) use ($country) {
+                // ১. অর্ডারের সাথে সরাসরি যুক্ত lead_id থেকে চেক করবে
+                $q->whereHas('lead', function ($lq) use ($country) {
+                    $lq->where('current_country', 'like', "%{$country}%");
+                })
+                // ২. অথবা কাস্টমারের সাথে যুক্ত লিড (customer_id) থেকে চেক করবে
+                ->orWhereIn('customer_id', function ($sub) use ($country) {
+                    $sub->select('customer_id')
+                        ->from('leads')
+                        ->whereNotNull('customer_id')
+                        ->where('current_country', 'like', "%{$country}%");
+                });
+            });
+        }
+
         // নতুন ও আগের রিনিউয়াল এবং ইনিশিয়াল ডিউ ফিল্টার হ্যান্ডেলিং
         if ($dueType = $request->input('due_type')) {
             $today = now()->toDateString();
@@ -859,7 +877,7 @@ class OrderController extends Controller
 
 
 
-public function show(Request $request, Order $order): View
+    public function show(Request $request, Order $order): View
     {
         $order->load(['customer', 'quotation', 'lead', 'salesPerson', 'projectManager', 'project.tasks', 'clientPayments.receivedBy']);
 

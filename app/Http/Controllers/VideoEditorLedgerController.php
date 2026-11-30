@@ -19,43 +19,207 @@ class VideoEditorLedgerController extends Controller
    /**
      * Display a listing of video editors and their ledger summaries.
      */
-    public function index(Request $request)
+    // public function index(Request $request)
+    // {
+    //     $editorId  = $request->input('editor_id');
+    //     $month     = $request->input('month');
+    //     $startDate = $request->input('start_date');
+    //     $endDate   = $request->input('end_date');
+
+    //     // Default to current month if no filter or reset is active
+    //     if (!$request->hasAny(['month', 'start_date', 'end_date', 'editor_id', 'all'])) {
+    //         $month = date('Y-m');
+    //     }
+
+    //     // Determine cutoff date for Carry-Forward Prev Balance (Opening Due)
+    //     $cutoffDate = null;
+    //     if ($startDate) {
+    //         $cutoffDate = $startDate;
+    //     } elseif ($month) {
+    //         $cutoffDate = $month . '-01';
+    //     }
+
+    //     $allEditors = VideoEditor::where('status', 'active')->orderBy('name')->get();
+
+    //     $editorsQuery = VideoEditor::where('status', 'active');
+    //     if ($editorId) {
+    //         $editorsQuery->where('id', $editorId);
+    //     }
+
+    //     // Load ledgers for the selected period
+    //     $editors = $editorsQuery->with(['ledgers' => function ($q) use ($month, $startDate, $endDate) {
+    //         if ($startDate && $endDate) {
+    //             $q->whereBetween('ledger_date', [$startDate, $endDate]);
+    //         } elseif ($startDate) {
+    //             $q->whereDate('ledger_date', $startDate);
+    //         } elseif ($endDate) {
+    //             $q->whereDate('ledger_date', '<=', $endDate);
+    //         } elseif ($month) {
+    //             $q->where('month_year', $month);
+    //         }
+    //         $q->latest('id');
+    //     }])->orderBy('name')->get();
+
+    //     // Calculate unpaid balance strictly BEFORE the cutoff date in a single query
+    //     $prevBalances = collect();
+    //     if ($cutoffDate) {
+    //         $prevBalances = VideoEditorLedger::whereDate('ledger_date', '<', $cutoffDate)
+    //             ->selectRaw('video_editor_id, COALESCE(SUM(receivable_amount - pay_amount), 0) as opening_due')
+    //             ->groupBy('video_editor_id')
+    //             ->pluck('opening_due', 'video_editor_id');
+    //     }
+
+    //     $editorSummaries = $editors->map(function ($editor) use ($prevBalances, $cutoffDate) {
+    //         $ledgers = $editor->ledgers;
+
+    //         $totalPendingSec    = $ledgers->sum('pending_second');
+    //         $totalReceivableSec = $ledgers->sum('receivable_second');
+    //         $totalPendingAmt    = $ledgers->sum('pending_amount');
+    //         $totalReceivableAmt = $ledgers->sum('receivable_amount');
+    //         $totalPaid          = $ledgers->sum('pay_amount');
+
+    //         if ($cutoffDate) {
+    //             // Filtered by Month or Date Range: Carry-Forward Prev Balance
+    //             $prevBalance  = max(0, round(floatval($prevBalances[$editor->id] ?? 0), 2));
+    //             $totalBalance = round($prevBalance + $totalReceivableAmt, 2);
+    //         } else {
+    //             // All Time (?all=1): Show last order's running prev balance as reference without double-counting
+    //             $orderedLedgers = $ledgers->sortBy('id')->values();
+    //             $running        = 0.00;
+    //             $lastOrderPrev  = 0.00;
+
+    //             foreach ($orderedLedgers as $l) {
+    //                 $lastOrderPrev = $running;
+    //                 $running = max(0, round($running + floatval($l->receivable_amount) - floatval($l->pay_amount), 2));
+    //             }
+
+    //             $prevBalance  = $lastOrderPrev;
+    //             $totalBalance = round($totalReceivableAmt, 2);
+    //         }
+
+    //         $netBalance = max(0, round($totalBalance - $totalPaid, 2));
+
+    //         return [
+    //             'editor'               => $editor,
+    //             'order_count'          => $ledgers->count(),
+    //             'total_pending_sec'    => $totalPendingSec,
+    //             'total_receivable_sec' => $totalReceivableSec,
+    //             'total_pending_amt'    => $totalPendingAmt,
+    //             'total_receivable_amt' => $totalReceivableAmt,
+    //             'prev_balance'         => $prevBalance,
+    //             'total_balance'        => $totalBalance,
+    //             'total_paid'           => $totalPaid,
+    //             'net_balance'          => $netBalance,
+    //             'ledgers'              => $ledgers,
+    //         ];
+    //     });
+
+    //     // Period label for header
+    //     if ($startDate && $endDate) {
+    //         $periodLabel = \Carbon\Carbon::parse($startDate)->format('d M Y') . ' - ' . \Carbon\Carbon::parse($endDate)->format('d M Y');
+    //     } elseif ($startDate) {
+    //         $periodLabel = \Carbon\Carbon::parse($startDate)->format('d M Y');
+    //     } elseif ($month) {
+    //         $periodLabel = \Carbon\Carbon::parse($month . '-01')->format('F Y');
+    //     } else {
+    //         $periodLabel = 'All Time';
+    //     }
+
+    //     // Excel (CSV) Export
+    //     if ($request->input('export') === 'excel') {
+    //         $fileName = 'video-editor-ledger-' . now()->format('Y-m-d') . '.csv';
+    //         $headers = [
+    //             'Content-Type'        => 'text/csv; charset=UTF-8',
+    //             'Content-Disposition' => "attachment; filename=\"{$fileName}\"",
+    //         ];
+
+    //         $callback = function () use ($editorSummaries) {
+    //             $handle = fopen('php://output', 'w');
+    //             fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+    //             fputcsv($handle, [
+    //                 'S/N', 'Editor Name', 'Contact', 'Rate/Sec', 'Orders',
+    //                 'Pending Sec', 'Receivable Sec', 'Pending Amount (BDT)',
+    //                 'Receivable Amount (BDT)', 'Prev Balance (BDT)',
+    //                 'Total Balance (BDT)', 'Pay Amount (BDT)', 'Net Balance (BDT)'
+    //             ]);
+
+    //             foreach ($editorSummaries as $i => $s) {
+    //                 fputcsv($handle, [
+    //                     $i + 1,
+    //                     $s['editor']->name,
+    //                     $s['editor']->whatsapp ?? $s['editor']->mobile,
+    //                     $s['editor']->rate,
+    //                     $s['order_count'],
+    //                     $s['total_pending_sec'],
+    //                     $s['total_receivable_sec'],
+    //                     number_format($s['total_pending_amt'], 2, '.', ''),
+    //                     number_format($s['total_receivable_amt'], 2, '.', ''),
+    //                     number_format($s['prev_balance'], 2, '.', ''),
+    //                     number_format($s['total_balance'], 2, '.', ''),
+    //                     number_format($s['total_paid'], 2, '.', ''),
+    //                     number_format($s['net_balance'], 2, '.', ''),
+    //                 ]);
+    //             }
+    //             fclose($handle);
+    //         };
+
+    //         return response()->stream($callback, 200, $headers);
+    //     }
+
+    //     // AJAX Auto-Filter Response
+    //     if ($request->ajax()) {
+    //         return response()->json([
+    //             'html'         => view('video_editors.ledgers.partials._table', compact('editorSummaries'))->render(),
+    //             'period_label' => $periodLabel,
+    //         ]);
+    //     }
+
+    //     return view('video_editors.ledgers.index', compact(
+    //         'editorSummaries',
+    //         'allEditors',
+    //         'periodLabel',
+    //         'month',
+    //         'startDate',
+    //         'endDate',
+    //         'editorId'
+    //     ));
+    // }
+
+public function index(Request $request)
     {
-        $editorId  = $request->input('editor_id');
-        $month     = $request->input('month');
-        $startDate = $request->input('start_date');
-        $endDate   = $request->input('end_date');
+        $editorId  =$request->input('editor_id');
+        $month     =$request->input('month');
+        $startDate =$request->input('start_date');
+        $endDate   =$request->input('end_date');
 
         // Default to current month if no filter or reset is active
-        if (!$request->hasAny(['month', 'start_date', 'end_date', 'editor_id', 'all'])) {
-            $month = date('Y-m');
+        if (!$request->hasAny(['month', 'start_date', 'end_date', 'editor_id', 'all'])) {$month = date('Y-m');
         }
 
         // Determine cutoff date for Carry-Forward Prev Balance (Opening Due)
         $cutoffDate = null;
         if ($startDate) {
-            $cutoffDate = $startDate;
+            $cutoffDate =$startDate;
         } elseif ($month) {
-            $cutoffDate = $month . '-01';
+            $cutoffDate =$month . '-01';
         }
 
         $allEditors = VideoEditor::where('status', 'active')->orderBy('name')->get();
 
         $editorsQuery = VideoEditor::where('status', 'active');
         if ($editorId) {
-            $editorsQuery->where('id', $editorId);
+            $editorsQuery->where('id',$editorId);
         }
 
         // Load ledgers for the selected period
-        $editors = $editorsQuery->with(['ledgers' => function ($q) use ($month, $startDate, $endDate) {
-            if ($startDate && $endDate) {
-                $q->whereBetween('ledger_date', [$startDate, $endDate]);
+        $editors =$editorsQuery->with(['ledgers' => function ($q) use ($month, $startDate,$endDate) {
+            if ($startDate && $endDate) {$q->whereBetween('ledger_date', [$startDate,$endDate]);
             } elseif ($startDate) {
-                $q->whereDate('ledger_date', $startDate);
+                $q->whereDate('ledger_date',$startDate);
             } elseif ($endDate) {
-                $q->whereDate('ledger_date', '<=', $endDate);
+                $q->whereDate('ledger_date', '<=',$endDate);
             } elseif ($month) {
-                $q->where('month_year', $month);
+                $q->where('month_year',$month);
             }
             $q->latest('id');
         }])->orderBy('name')->get();
@@ -63,41 +227,39 @@ class VideoEditorLedgerController extends Controller
         // Calculate unpaid balance strictly BEFORE the cutoff date in a single query
         $prevBalances = collect();
         if ($cutoffDate) {
-            $prevBalances = VideoEditorLedger::whereDate('ledger_date', '<', $cutoffDate)
+            $prevBalances = VideoEditorLedger::whereDate('ledger_date', '<',$cutoffDate)
                 ->selectRaw('video_editor_id, COALESCE(SUM(receivable_amount - pay_amount), 0) as opening_due')
                 ->groupBy('video_editor_id')
                 ->pluck('opening_due', 'video_editor_id');
         }
 
-        $editorSummaries = $editors->map(function ($editor) use ($prevBalances, $cutoffDate) {
-            $ledgers = $editor->ledgers;
+        $editorSummaries = $editors->map(function ($editor) use ($prevBalances,$cutoffDate) {
+            $ledgers =$editor->ledgers;
 
-            $totalPendingSec    = $ledgers->sum('pending_second');
-            $totalReceivableSec = $ledgers->sum('receivable_second');
-            $totalPendingAmt    = $ledgers->sum('pending_amount');
-            $totalReceivableAmt = $ledgers->sum('receivable_amount');
-            $totalPaid          = $ledgers->sum('pay_amount');
+            $totalPendingSec    =$ledgers->sum('pending_second');
+            $totalReceivableSec =$ledgers->sum('receivable_second');
+            $totalPendingAmt    =$ledgers->sum('pending_amount');
+            $totalReceivableAmt =$ledgers->sum('receivable_amount');
+            $totalPaid          =$ledgers->sum('pay_amount');
 
             if ($cutoffDate) {
                 // Filtered by Month or Date Range: Carry-Forward Prev Balance
-                $prevBalance  = max(0, round(floatval($prevBalances[$editor->id] ?? 0), 2));
-                $totalBalance = round($prevBalance + $totalReceivableAmt, 2);
+                $prevBalance  = max(0, round(floatval($prevBalances[$editor->id] ?? 0), 2));$totalBalance = round($prevBalance +$totalReceivableAmt, 2);
             } else {
                 // All Time (?all=1): Show last order's running prev balance as reference without double-counting
-                $orderedLedgers = $ledgers->sortBy('id')->values();
-                $running        = 0.00;
+                $orderedLedgers = $ledgers->sortBy('id')->values();$running        = 0.00;
                 $lastOrderPrev  = 0.00;
 
-                foreach ($orderedLedgers as $l) {
-                    $lastOrderPrev = $running;
+                foreach ($orderedLedgers as$l) {
+                    $lastOrderPrev =$running;
                     $running = max(0, round($running + floatval($l->receivable_amount) - floatval($l->pay_amount), 2));
                 }
 
-                $prevBalance  = $lastOrderPrev;
+                $prevBalance  =$lastOrderPrev;
                 $totalBalance = round($totalReceivableAmt, 2);
             }
 
-            $netBalance = max(0, round($totalBalance - $totalPaid, 2));
+            $netBalance = max(0, round($totalBalance -$totalPaid, 2));
 
             return [
                 'editor'               => $editor,
@@ -114,9 +276,35 @@ class VideoEditorLedgerController extends Controller
             ];
         });
 
+        // Calculate Overall Card Totals (Attached to active filters)
+        $cardTotals = [
+            'pending_sec'    => $editorSummaries->sum('total_pending_sec'),
+            'receivable_sec' => $editorSummaries->sum('total_receivable_sec'),
+            'pending_amt'    => $editorSummaries->sum('total_pending_amt'),
+            'receivable_amt' => $editorSummaries->sum('total_receivable_amt'),
+            'prev_balance'   => $editorSummaries->sum('prev_balance'),
+            'total_balance'  => $editorSummaries->sum('total_balance'),
+            'total_paid'     => $editorSummaries->sum('total_paid'),
+            'net_balance'    => $editorSummaries->sum('net_balance'),
+            'order_count'    => $editorSummaries->sum('order_count'),
+        ];
+
+        // Calculate Today Pay and This Month Pay from Payouts table or ledgers based on filters
+        $todayDate = now()->format('Y-m-d');$currentMonthYear = now()->format('Y-m');
+
+        $payoutsQuery = VideoEditorPayout::query();
+        if ($editorId) {
+            $payoutsQuery->where('video_editor_id',$editorId);
+        }
+
+        $todayPay = (clone $payoutsQuery)->whereDate('payment_date',$todayDate)->sum('amount');
+
+        $thisMonthPay = (clone$payoutsQuery)->where(function($q) use ($currentMonthYear) {
+            $q->where('payment_date', 'like', "{$currentMonthYear}%");
+        })->sum('amount');
+
         // Period label for header
-        if ($startDate && $endDate) {
-            $periodLabel = \Carbon\Carbon::parse($startDate)->format('d M Y') . ' - ' . \Carbon\Carbon::parse($endDate)->format('d M Y');
+        if ($startDate && $endDate) {$periodLabel = \Carbon\Carbon::parse($startDate)->format('d M Y') . ' - ' . \Carbon\Carbon::parse($endDate)->format('d M Y');
         } elseif ($startDate) {
             $periodLabel = \Carbon\Carbon::parse($startDate)->format('d M Y');
         } elseif ($month) {
@@ -126,15 +314,13 @@ class VideoEditorLedgerController extends Controller
         }
 
         // Excel (CSV) Export
-        if ($request->input('export') === 'excel') {
-            $fileName = 'video-editor-ledger-' . now()->format('Y-m-d') . '.csv';
+        if ($request->input('export') === 'excel') {$fileName = 'video-editor-ledger-' . now()->format('Y-m-d') . '.csv';
             $headers = [
                 'Content-Type'        => 'text/csv; charset=UTF-8',
                 'Content-Disposition' => "attachment; filename=\"{$fileName}\"",
             ];
 
-            $callback = function () use ($editorSummaries) {
-                $handle = fopen('php://output', 'w');
+            $callback = function () use ($editorSummaries) {$handle = fopen('php://output', 'w');
                 fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
                 fputcsv($handle, [
                     'S/N', 'Editor Name', 'Contact', 'Rate/Sec', 'Orders',
@@ -143,15 +329,12 @@ class VideoEditorLedgerController extends Controller
                     'Total Balance (BDT)', 'Pay Amount (BDT)', 'Net Balance (BDT)'
                 ]);
 
-                foreach ($editorSummaries as $i => $s) {
+                foreach ($editorSummaries as $i =>$s) {
                     fputcsv($handle, [
-                        $i + 1,
-                        $s['editor']->name,
+                        $i + 1,$s['editor']->name,
                         $s['editor']->whatsapp ?? $s['editor']->mobile,
-                        $s['editor']->rate,
-                        $s['order_count'],
-                        $s['total_pending_sec'],
-                        $s['total_receivable_sec'],
+                        $s['editor']->rate,$s['order_count'],
+                        $s['total_pending_sec'],$s['total_receivable_sec'],
                         number_format($s['total_pending_amt'], 2, '.', ''),
                         number_format($s['total_receivable_amt'], 2, '.', ''),
                         number_format($s['prev_balance'], 2, '.', ''),
@@ -163,19 +346,33 @@ class VideoEditorLedgerController extends Controller
                 fclose($handle);
             };
 
-            return response()->stream($callback, 200, $headers);
+            return response()->stream($callback, 200,$headers);
         }
 
-        // AJAX Auto-Filter Response
+        // AJAX Auto-Filter Response (Includes Cards Data)
         if ($request->ajax()) {
             return response()->json([
                 'html'         => view('video_editors.ledgers.partials._table', compact('editorSummaries'))->render(),
                 'period_label' => $periodLabel,
+                'cards'        => [
+                    'pending_amt'    => 'BDT ' . number_format($cardTotals['pending_amt'], 2), 'pending_sub'    =>$cardTotals['pending_sec'] . 's pending work',
+                    'receivable_amt' => 'BDT ' . number_format($cardTotals['receivable_amt'], 2),
+                    'receivable_sub' => $cardTotals['receivable_sec'] . 's (' .$cardTotals['order_count'] . ' orders)',
+                    'total_balance'  => 'BDT ' . number_format($cardTotals['total_balance'], 2),
+                    'total_sub'      => 'Prev Due: BDT ' . number_format($cardTotals['prev_balance'], 2),
+                    'total_paid'     => 'BDT ' . number_format($cardTotals['total_paid'], 2),
+                    'today_pay'      => 'BDT ' . number_format($todayPay, 2),
+                    'this_month_pay' => 'BDT ' . number_format($thisMonthPay, 2),
+                    'net_balance'    => 'BDT ' . number_format($cardTotals['net_balance'], 2),
+                ],
             ]);
         }
 
         return view('video_editors.ledgers.index', compact(
             'editorSummaries',
+            'cardTotals',
+            'todayPay',
+            'thisMonthPay',
             'allEditors',
             'periodLabel',
             'month',
@@ -184,6 +381,7 @@ class VideoEditorLedgerController extends Controller
             'editorId'
         ));
     }
+
 
     /**
      * Show individual editor's detailed ledger history with dynamic Running Balance.
