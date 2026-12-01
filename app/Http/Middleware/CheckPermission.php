@@ -13,7 +13,7 @@ class CheckPermission
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, string $permission): Response
+    public function handle(Request $request, Closure $next, string ...$permissions): Response
     {
         if (!auth()->check()) {
             return redirect()->route('login');
@@ -25,8 +25,18 @@ class CheckPermission
             return $next($request);
         }
 
-        if (!$user->hasPermission($permission)) {
-            abort(403, "Unauthorized: You do not have the required permission [{$permission}].");
+        $flatPermissions = [];
+        foreach ($permissions as $entry) {
+            foreach (explode('|', $entry) as $slug) {
+                $slug = trim($slug);
+                if ($slug !== '') {
+                    $flatPermissions[] = $slug;
+                }
+            }
+        }
+
+        if (!$user->hasAnyPermission($flatPermissions)) {
+            abort(403, 'Unauthorized: You do not have the required permission [' . implode(' / ', $flatPermissions) . '].');
         }
 
         return $next($request);

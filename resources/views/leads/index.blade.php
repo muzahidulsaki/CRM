@@ -22,6 +22,7 @@
                     </svg>
                     {{ __('Pipeline (Kanban)') }}
                 </a>
+                @if (Auth::user()?->hasPermission('leads.create'))
                 <a href="{{ route('leads.create') }}"
                     class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 shadow-sm transition">
                     <svg class="w-4 h-4 me-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -29,6 +30,7 @@
                     </svg>
                     {{ __('New Lead Entry') }}
                 </a>
+                @endif
             </div>
         </div>
     </x-slot>
@@ -441,6 +443,7 @@
                                                 <span>{{ __('View Details') }}</span>
                                             </a>
 
+                                            @if (Auth::user()?->hasPermission('leads.edit'))
                                             <a href="{{ route('leads.edit', array_filter(['lead' => $lead, 'return_to' => request()->fullUrl()])) }}"
                                                 class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg transition">
                                                 <svg class="w-4 h-4 text-amber-500" fill="none"
@@ -451,8 +454,9 @@
                                                 </svg>
                                                 <span>{{ __('Edit Lead') }}</span>
                                             </a>
+                                            @endif
 
-                                            @if (!$lead->customer_id && $lead->lead_status !== 'Lost')
+                                            @if (!$lead->customer_id && $lead->lead_status !== 'Lost' && Auth::user()?->hasAnyPermission(['leads.convert', 'orders.create']))
                                                 <form method="POST" action="{{ route('leads.convert', $lead) }}">
                                                     @csrf
                                                     <button type="submit"

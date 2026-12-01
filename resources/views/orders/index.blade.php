@@ -12,6 +12,7 @@
                 <p class="text-sm text-gray-500 mt-1">
                     {{ __('Orders segmented into Creative, Ads Campaign, and Software & Web spreadsheet formats') }}</p>
             </div>
+            @if (Auth::user()?->hasPermission('orders.create'))
             <div class="flex items-center gap-2">
                 <a href="{{ route('orders.create') }}"
                     class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 shadow-sm transition">
@@ -21,6 +22,7 @@
                     {{ __('New Order Entry') }}
                 </a>
             </div>
+            @endif
         </div>
     </x-slot>
 

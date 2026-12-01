@@ -2,6 +2,7 @@
     $unreadNotificationCount = \App\Models\CrmNotification::where('is_read', false)->count();
     $recentNotifications = \App\Models\CrmNotification::where('is_read', false)->latest()->take(5)->get();
     $currentUser = Auth::user();
+    $currentUser?->loadMissing('role.permissions');
     $currentLocale = app()->getLocale();
 @endphp
 
@@ -99,6 +100,7 @@
         </div>
 
         <!-- Fast "+ Create" Action Dropdown -->
+        @if ($currentUser?->hasAnyPermission(['leads.create', 'quotations.create', 'quotations.manage', 'orders.create', 'invoices.manage', 'tasks.manage', 'tickets.view', 'tickets.manage', 'tickets.resolve']))
         <div class="relative" x-data="{ open: false }" @click.outside="open = false">
             <button @click="open = !open" type="button"
                 class="inline-flex items-center gap-1.5 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition">
@@ -120,8 +122,11 @@
                 x-transition:leave-end="transform opacity-0 scale-95"
                 class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-slate-900/10 focus:outline-none">
 
+                @if ($currentUser?->hasAnyPermission(['leads.create', 'quotations.create', 'quotations.manage', 'orders.create']))
                 <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     {{ __('Sales & Clients') }}</div>
+                @endif
+                @if ($currentUser?->hasPermission('leads.create'))
                 <a href="{{ route('leads.create') }}"
                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition">
                     <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,6 +135,8 @@
                     </svg>
                     <span>{{ __('New Lead Entry') }}</span>
                 </a>
+                @endif
+                @if ($currentUser?->hasAnyPermission(['quotations.create', 'quotations.manage']))
                 <a href="{{ route('quotations.create') }}"
                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition">
                     <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,6 +145,8 @@
                     </svg>
                     <span>{{ __('Create Quotation') }}</span>
                 </a>
+                @endif
+                @if ($currentUser?->hasPermission('orders.create'))
                 <a href="{{ route('orders.create') }}"
                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition">
                     <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -146,10 +155,14 @@
                     </svg>
                     <span>{{ __('Confirm New Order') }}</span>
                 </a>
+                @endif
 
+                @if ($currentUser?->hasAnyPermission(['invoices.manage', 'tasks.manage', 'tickets.view', 'tickets.manage', 'tickets.resolve']))
                 <div class="my-1 border-t border-slate-100"></div>
                 <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     {{ __('Billing & Service') }}</div>
+                @endif
+                @if ($currentUser?->hasPermission('invoices.manage'))
                 <a href="{{ route('invoices.create') }}"
                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition">
                     <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,6 +171,8 @@
                     </svg>
                     <span>{{ __('Generate Invoice') }}</span>
                 </a>
+                @endif
+                @if ($currentUser?->hasPermission('tasks.manage'))
                 <a href="{{ route('tasks.create') }}"
                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition">
                     <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -166,6 +181,8 @@
                     </svg>
                     <span>{{ __('Assign New Task') }}</span>
                 </a>
+                @endif
+                @if ($currentUser?->hasAnyPermission(['tickets.view', 'tickets.manage', 'tickets.resolve']))
                 <a href="{{ route('support-tickets.create') }}"
                     class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition">
                     <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,8 +191,10 @@
                     </svg>
                     <span>{{ __('Open Support Ticket') }}</span>
                 </a>
+                @endif
             </div>
         </div>
+        @endif
 
         <!-- Notification Bell Dropdown -->
         <div class="relative" x-data="{ open: false }" @click.outside="open = false">
@@ -286,7 +305,7 @@
                         </svg>
                         <span>{{ __('Edit Profile') }}</span>
                     </a>
-                    @if ($currentUser->isAdmin())
+                    @if ($currentUser->hasPermission('settings.manage'))
                         <a href="{{ route('settings.index') }}"
                             class="flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 rounded-xl transition">
                             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"

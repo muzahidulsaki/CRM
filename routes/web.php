@@ -1,14 +1,14 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NetProfitController;
 use App\Http\Controllers\OrderController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\VideoEditorController;
-use App\Http\Controllers\VideoEditorLedgerController;
+use App\Http\Controllers\OrderReportController;
 use App\Http\Controllers\OtherIncomeController;
 use App\Http\Controllers\OurAdController;
-use App\Http\Controllers\NetProfitController;
-use App\Http\Controllers\OrderReportController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VideoEditorController;
+use App\Http\Controllers\VideoEditorLedgerController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -24,142 +24,274 @@ Route::get('/', function () {
 Route::get('/locale/{lang}', [\App\Http\Controllers\LocaleController::class, 'switch'])->name('locale.switch');
 
 Route::middleware(['auth', 'verified', 'staff'])->group(function () {
-    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])
+        ->middleware('permission:dashboard.view')
+        ->name('dashboard');
 
-    // Admin only routes
-    Route::middleware('role:admin')->group(function () {
-        // Roles & Permissions
+    // ==========================================
+    // System Administration Routes (Permission Controlled)
+    // ==========================================
+    Route::middleware('permission:roles.manage')->group(function () {
         Route::get('/roles', [\App\Http\Controllers\RoleController::class, 'index'])->name('roles.index');
         Route::put('/roles/{role}', [\App\Http\Controllers\RoleController::class, 'update'])->name('roles.update');
+    });
 
-        // Users
+    Route::middleware('permission:users.manage')->group(function () {
         Route::get('/users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
         Route::post('/users', [\App\Http\Controllers\UserController::class, 'store'])->name('users.store');
         Route::put('/users/{user}', [\App\Http\Controllers\UserController::class, 'update'])->name('users.update');
+    });
 
-        // Settings
+    Route::middleware('permission:settings.manage')->group(function () {
         Route::get('/settings', [\App\Http\Controllers\SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [\App\Http\Controllers\SettingController::class, 'update'])->name('settings.update');
+    });
 
-        // Phase 8: Automation, APIs & Webhooks (SRS Section 39, 40)
+    // Phase 8: Automation, APIs & Webhooks (SRS Section 39, 40)
+    Route::middleware('permission:automation.manage')->group(function () {
         Route::get('/automation', [\App\Http\Controllers\AutomationController::class, 'index'])->name('automation.index');
         Route::post('/automation/tokens', [\App\Http\Controllers\AutomationController::class, 'storeToken'])->name('automation.tokens.store');
         Route::patch('/automation/tokens/{token}/toggle', [\App\Http\Controllers\AutomationController::class, 'toggleToken'])->name('automation.tokens.toggle');
         Route::delete('/automation/tokens/{token}', [\App\Http\Controllers\AutomationController::class, 'destroyToken'])->name('automation.tokens.destroy');
         Route::post('/automation/run-reminders', [\App\Http\Controllers\AutomationController::class, 'runReminders'])->name('automation.reminders.run');
         Route::post('/automation/test-whatsapp', [\App\Http\Controllers\AutomationController::class, 'testWhatsApp'])->name('automation.whatsapp.test');
+    });
 
-        // Phase 9: Database & File Backups (SRS Section 53)
+    // Phase 9: Database & File Backups (SRS Section 53)
+    Route::middleware('permission:backups.manage')->group(function () {
         Route::get('/backups', [\App\Http\Controllers\BackupController::class, 'index'])->name('backups.index');
         Route::post('/backups/create', [\App\Http\Controllers\BackupController::class, 'create'])->name('backups.create');
         Route::get('/backups/download/{filename}', [\App\Http\Controllers\BackupController::class, 'download'])->name('backups.download');
         Route::delete('/backups/{filename}', [\App\Http\Controllers\BackupController::class, 'destroy'])->name('backups.destroy');
     });
 
-
-
     // ==========================================
     // Phase 2: CRM, Leads, Quotations & Customers
     // ==========================================
-    // Leads & Pipeline
-    Route::get('/leads/pipeline', [\App\Http\Controllers\LeadController::class, 'pipeline'])->name('leads.pipeline');
-    Route::post('/leads/check-duplicate', [\App\Http\Controllers\LeadController::class, 'checkDuplicate'])->name('leads.check-duplicate');
-    Route::post('/leads/{lead}/convert', [\App\Http\Controllers\LeadController::class, 'convert'])->name('leads.convert');
-    Route::patch('/leads/{lead}/status', [\App\Http\Controllers\LeadController::class, 'updateStatus'])->name('leads.update-status');
-    Route::resource('leads', \App\Http\Controllers\LeadController::class);
+    Route::get('/leads/pipeline', [\App\Http\Controllers\LeadController::class, 'pipeline'])
+        ->middleware('permission:leads.view,leads.create,leads.edit')
+        ->name('leads.pipeline');
+    Route::post('/leads/check-duplicate', [\App\Http\Controllers\LeadController::class, 'checkDuplicate'])
+        ->middleware('permission:leads.create,leads.edit')
+        ->name('leads.check-duplicate');
+    Route::post('/leads/{lead}/convert', [\App\Http\Controllers\LeadController::class, 'convert'])
+        ->middleware('permission:leads.convert,orders.create')
+        ->name('leads.convert');
+    Route::patch('/leads/{lead}/status', [\App\Http\Controllers\LeadController::class, 'updateStatus'])
+        ->middleware('permission:leads.edit')
+        ->name('leads.update-status');
+
+    Route::resource('leads', \App\Http\Controllers\LeadController::class)
+        ->only(['create', 'store'])
+        ->middleware('permission:leads.create');
+    Route::resource('leads', \App\Http\Controllers\LeadController::class)
+        ->only(['edit', 'update'])
+        ->middleware('permission:leads.edit');
+    Route::resource('leads', \App\Http\Controllers\LeadController::class)
+        ->only(['destroy'])
+        ->middleware('permission:leads.delete');
+    Route::resource('leads', \App\Http\Controllers\LeadController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:leads.view,leads.create,leads.edit');
 
     // Lead Follow-ups & Timeline
-    Route::post('/leads/{lead}/follow-ups', [\App\Http\Controllers\LeadFollowUpController::class, 'store'])->name('leads.follow-ups.store');
-    Route::patch('/follow-ups/{followUp}/complete', [\App\Http\Controllers\LeadFollowUpController::class, 'complete'])->name('follow-ups.complete');
-    Route::delete('/follow-ups/{followUp}', [\App\Http\Controllers\LeadFollowUpController::class, 'destroy'])->name('follow-ups.destroy');
+    Route::post('/leads/{lead}/follow-ups', [\App\Http\Controllers\LeadFollowUpController::class, 'store'])
+        ->middleware('permission:leads.edit,leads.create')
+        ->name('leads.follow-ups.store');
+    Route::patch('/follow-ups/{followUp}/complete', [\App\Http\Controllers\LeadFollowUpController::class, 'complete'])
+        ->middleware('permission:leads.edit,leads.create')
+        ->name('follow-ups.complete');
+    Route::delete('/follow-ups/{followUp}', [\App\Http\Controllers\LeadFollowUpController::class, 'destroy'])
+        ->middleware('permission:leads.edit,leads.delete')
+        ->name('follow-ups.destroy');
 
     // Quotations
-    Route::patch('/quotations/{quotation}/status', [\App\Http\Controllers\QuotationController::class, 'updateStatus'])->name('quotations.update-status');
-    Route::resource('quotations', \App\Http\Controllers\QuotationController::class);
+    Route::patch('/quotations/{quotation}/status', [\App\Http\Controllers\QuotationController::class, 'updateStatus'])
+        ->middleware('permission:quotations.manage')
+        ->name('quotations.update-status');
+    Route::resource('quotations', \App\Http\Controllers\QuotationController::class)
+        ->only(['create', 'store'])
+        ->middleware('permission:quotations.create,quotations.manage');
+    Route::resource('quotations', \App\Http\Controllers\QuotationController::class)
+        ->only(['edit', 'update', 'destroy'])
+        ->middleware('permission:quotations.manage');
+    Route::resource('quotations', \App\Http\Controllers\QuotationController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:quotations.create,quotations.manage');
 
     // Customers (Customer 360°)
-    Route::post('/customers/{customer}/portal-account', [\App\Http\Controllers\CustomerController::class, 'createPortalAccount'])->name('customers.portal-account');
-    Route::post('/customers/{customer}/portal-reset-password', [\App\Http\Controllers\CustomerController::class, 'resetPortalPassword'])->name('customers.portal-reset-password');
-    Route::patch('/customers/{customer}/portal-toggle', [\App\Http\Controllers\CustomerController::class, 'togglePortalAccess'])->name('customers.portal-toggle');
-    Route::resource('customers', \App\Http\Controllers\CustomerController::class);
+    Route::middleware('permission:customers.manage')->group(function () {
+        Route::post('/customers/{customer}/portal-account', [\App\Http\Controllers\CustomerController::class, 'createPortalAccount'])->name('customers.portal-account');
+        Route::post('/customers/{customer}/portal-reset-password', [\App\Http\Controllers\CustomerController::class, 'resetPortalPassword'])->name('customers.portal-reset-password');
+        Route::patch('/customers/{customer}/portal-toggle', [\App\Http\Controllers\CustomerController::class, 'togglePortalAccess'])->name('customers.portal-toggle');
+        Route::resource('customers', \App\Http\Controllers\CustomerController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
+    });
+    Route::resource('customers', \App\Http\Controllers\CustomerController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:customers.view,customers.manage');
 
     // ==========================================
     // Phase 3: Orders, Projects & Task Management
     // ==========================================
-    // Orders
-    Route::get('/orders/search-clients', [\App\Http\Controllers\OrderController::class, 'searchClients'])->name('orders.search-clients');
-    Route::post('/orders/{order}/initialize-project', [\App\Http\Controllers\OrderController::class, 'initializeProject'])->name('orders.initialize-project');
-    Route::post('/orders/{order}/payments', [\App\Http\Controllers\OrderController::class, 'addPayment'])->name('orders.add-payment');
-    Route::patch('/orders/{order}/status', [\App\Http\Controllers\OrderController::class, 'updateStatus'])->name('orders.update-status');
-    Route::resource('orders', \App\Http\Controllers\OrderController::class);
-    Route::post('/orders/{order}/refund', [\App\Http\Controllers\OrderController::class, 'recordRefund'])->name('orders.refund');
-    Route::post('/orders/update-lead-temperature', [OrderController::class, 'updateLeadTemperature'])->name('orders.update-lead-temperature');
+    Route::get('/orders/search-clients', [OrderController::class, 'searchClients'])
+        ->middleware('permission:orders.view,orders.create,orders.edit')
+        ->name('orders.search-clients');
+    Route::post('/orders/{order}/initialize-project', [OrderController::class, 'initializeProject'])
+        ->middleware('permission:orders.edit,projects.manage')
+        ->name('orders.initialize-project');
+    Route::post('/orders/{order}/payments', [OrderController::class, 'addPayment'])
+        ->middleware('permission:payments.record,orders.edit')
+        ->name('orders.add-payment');
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])
+        ->middleware('permission:orders.status,orders.edit')
+        ->name('orders.update-status');
+    Route::post('/orders/{order}/refund', [OrderController::class, 'recordRefund'])
+        ->middleware('permission:orders.refund')
+        ->name('orders.refund');
+    Route::post('/orders/update-lead-temperature', [OrderController::class, 'updateLeadTemperature'])
+        ->middleware('permission:orders.edit,orders.view')
+        ->name('orders.update-lead-temperature');
 
+    Route::resource('orders', OrderController::class)
+        ->only(['create', 'store'])
+        ->middleware('permission:orders.create');
+    Route::resource('orders', OrderController::class)
+        ->only(['edit', 'update'])
+        ->middleware('permission:orders.edit');
+    Route::resource('orders', OrderController::class)
+        ->only(['destroy'])
+        ->middleware('permission:orders.delete');
+    Route::resource('orders', OrderController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:orders.view,orders.create,orders.edit');
 
-    // Ads Campaign Reports & Daily Tracking (CRM Format.xlsx Parity)
-    Route::post('/ads-reports/{adsReport}/toggle-check', [\App\Http\Controllers\AdsCampaignReportController::class, 'toggleCheck'])->name('ads-reports.toggle-check');
-    Route::resource('ads-reports', \App\Http\Controllers\AdsCampaignReportController::class)->parameters(['ads-reports' => 'adsReport']);
+    // Service / Order Matrix Report
+    Route::get('/reports/order-report', [OrderReportController::class, 'index'])
+        ->middleware('permission:orders.report')
+        ->name('reports.order-report');
+
+    // Ads Campaign Reports & Daily Tracking
+    Route::post('/ads-reports/{adsReport}/toggle-check', [\App\Http\Controllers\AdsCampaignReportController::class, 'toggleCheck'])
+        ->middleware('permission:ads_reports.manage')
+        ->name('ads-reports.toggle-check');
+    Route::resource('ads-reports', \App\Http\Controllers\AdsCampaignReportController::class)
+        ->parameters(['ads-reports' => 'adsReport'])
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:ads_reports.manage');
+    Route::resource('ads-reports', \App\Http\Controllers\AdsCampaignReportController::class)
+        ->parameters(['ads-reports' => 'adsReport'])
+        ->only(['index', 'show'])
+        ->middleware('permission:ads_reports.view,ads_reports.manage');
+
+    // Our Ads Report
+    Route::resource('our-ads', OurAdController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:our_ads.manage');
+    Route::resource('our-ads', OurAdController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:our_ads.view,our_ads.manage');
 
     // Projects
-    Route::patch('/projects/{project}/status', [\App\Http\Controllers\ProjectController::class, 'updateStatus'])->name('projects.update-status');
-    Route::resource('projects', \App\Http\Controllers\ProjectController::class);
+    Route::patch('/projects/{project}/status', [\App\Http\Controllers\ProjectController::class, 'updateStatus'])
+        ->middleware('permission:projects.manage')
+        ->name('projects.update-status');
+    Route::resource('projects', \App\Http\Controllers\ProjectController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:projects.manage');
+    Route::resource('projects', \App\Http\Controllers\ProjectController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:projects.view,projects.manage');
 
     // Tasks & QA Workflow
-    Route::get('/tasks/kanban', [\App\Http\Controllers\TaskController::class, 'kanban'])->name('tasks.kanban');
-    Route::post('/tasks/{task}/submit-work', [\App\Http\Controllers\TaskController::class, 'submitWork'])->name('tasks.submit-work');
-    Route::post('/tasks/{task}/qa-review', [\App\Http\Controllers\TaskController::class, 'qaReview'])->name('tasks.qa-review');
-    Route::patch('/tasks/{task}/status', [\App\Http\Controllers\TaskController::class, 'updateStatus'])->name('tasks.update-status');
-    Route::resource('tasks', \App\Http\Controllers\TaskController::class);
+    Route::get('/tasks/kanban', [\App\Http\Controllers\TaskController::class, 'kanban'])
+        ->middleware('permission:tasks.view,tasks.manage,tasks.qa')
+        ->name('tasks.kanban');
+    Route::post('/tasks/{task}/submit-work', [\App\Http\Controllers\TaskController::class, 'submitWork'])
+        ->middleware('permission:tasks.view,tasks.manage,work_logs.create')
+        ->name('tasks.submit-work');
+    Route::post('/tasks/{task}/qa-review', [\App\Http\Controllers\TaskController::class, 'qaReview'])
+        ->middleware('permission:tasks.qa')
+        ->name('tasks.qa-review');
+    Route::patch('/tasks/{task}/status', [\App\Http\Controllers\TaskController::class, 'updateStatus'])
+        ->middleware('permission:tasks.manage,tasks.qa,tasks.view')
+        ->name('tasks.update-status');
+    Route::resource('tasks', \App\Http\Controllers\TaskController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:tasks.manage');
+    Route::resource('tasks', \App\Http\Controllers\TaskController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:tasks.view,tasks.manage,tasks.qa');
 
     // ==========================================
     // Phase 4: Team, Video Editor Billing & Payouts
     // ==========================================
-    // Video Editor Billing
-    Route::post('/video-billings/calculate-ajax', [\App\Http\Controllers\VideoBillingController::class, 'calculateAjax'])->name('video-billings.calculate-ajax');
-    Route::resource('video-billings', \App\Http\Controllers\VideoBillingController::class);
+    Route::post('/video-billings/calculate-ajax', [\App\Http\Controllers\VideoBillingController::class, 'calculateAjax'])
+        ->middleware('permission:video_billing.view,video_billing.manage')
+        ->name('video-billings.calculate-ajax');
+    Route::patch('/video-billings/{videoBilling}/approve', [\App\Http\Controllers\VideoBillingController::class, 'approve'])
+        ->middleware('permission:video_billing.manage')
+        ->name('video-billings.approve');
+    Route::resource('video-billings', \App\Http\Controllers\VideoBillingController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:video_billing.manage,video_billing.view');
+    Route::resource('video-billings', \App\Http\Controllers\VideoBillingController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:video_billing.view,video_billing.manage');
 
-    // Employees (Team Management & Financial Ledger)
-    Route::resource('employees', \App\Http\Controllers\EmployeeController::class);
+    // Employees (Team Management)
+    Route::resource('employees', \App\Http\Controllers\EmployeeController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:employees.manage');
+    Route::resource('employees', \App\Http\Controllers\EmployeeController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:employees.view,employees.manage');
 
-    // Video Editors Management & Ledgers
-    Route::get('/video-editors/ledgers', [VideoEditorLedgerController::class, 'index'])->name('video-editors.ledgers.index');
+    // Video Editors Management & Ledgers (Static routes before wildcard {videoEditor})
+    Route::get('/video-editors/ledgers', [VideoEditorLedgerController::class, 'index'])
+        ->middleware('permission:video_editor_ledger.view,video_editor_ledger.payment')
+        ->name('video-editors.ledgers.index');
+    Route::get('/video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])
+        ->middleware('permission:video_editor_ledger.view,video_editor_ledger.payment')
+        ->name('video-editors.ledgers.show');
+    Route::post('/video-editors/{videoEditor}/ledger-payment', [VideoEditorLedgerController::class, 'storePayment'])
+        ->middleware('permission:video_editor_ledger.payment')
+        ->name('video-editors.ledgers.payment');
 
-    Route::get('/video-editors', [VideoEditorController::class, 'index'])->name('video-editors.index');
-    Route::get('/video-editors/create', [VideoEditorController::class, 'create'])->name('video-editors.create');
-    Route::post('/video-editors', [VideoEditorController::class, 'store'])->name('video-editors.store');
+    Route::middleware('permission:video_editors.manage')->group(function () {
+        Route::get('/video-editors/create', [VideoEditorController::class, 'create'])->name('video-editors.create');
+        Route::post('/video-editors', [VideoEditorController::class, 'store'])->name('video-editors.store');
+        Route::get('/video-editors/{videoEditor}/edit', [VideoEditorController::class, 'edit'])->name('video-editors.edit');
+        Route::put('/video-editors/{videoEditor}', [VideoEditorController::class, 'update'])->name('video-editors.update');
+        Route::delete('/video-editors/{videoEditor}', [VideoEditorController::class, 'destroy'])->name('video-editors.destroy');
+    });
+    Route::middleware('permission:video_editors.view,video_editors.manage')->group(function () {
+        Route::get('/video-editors', [VideoEditorController::class, 'index'])->name('video-editors.index');
+        Route::get('/video-editors/{videoEditor}', [VideoEditorController::class, 'show'])->name('video-editors.show');
+    });
 
-    // Dynamic parameter route must be BELOW static routes like 'ledgers' and 'create'
-    Route::get('/video-editors/{videoEditor}', [VideoEditorController::class, 'show'])->name('video-editors.show');
-
-    Route::get('/video-editors/{videoEditor}/edit', [VideoEditorController::class, 'edit'])->name('video-editors.edit');
-    Route::put('/video-editors/{videoEditor}', [VideoEditorController::class, 'update'])->name('video-editors.update');
-    Route::delete('/video-editors/{videoEditor}', [VideoEditorController::class, 'destroy'])->name('video-editors.destroy');
-
-
-
-    Route::get('video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])->name('video-editors.ledgers.show');
-    Route::post('video-editors/{videoEditor}/ledger-payment', [VideoEditorLedgerController::class, 'storePayment'])->name('video-editors.ledgers.payment');
-
-    Route::get('video-editors/ledgers', [VideoEditorLedgerController::class, 'index'])->name('video-editors.ledgers.index');
-    Route::get('video-editors/{videoEditor}/ledger', [VideoEditorLedgerController::class, 'show'])->name('video-editors.ledgers.show');
-    Route::post('video-editors/{videoEditor}/ledger-payment', [VideoEditorLedgerController::class, 'storePayment'])->name('video-editors.ledgers.payment');
-
-
-    // Employee Daily Reports (Accountability & Progress Tracking)
-    Route::post('/daily-reports/{dailyReport}/feedback', [\App\Http\Controllers\EmployeeDailyReportController::class, 'feedback'])->name('daily-reports.feedback');
-    Route::resource('daily-reports', \App\Http\Controllers\EmployeeDailyReportController::class)->parameters(['daily-reports' => 'dailyReport']);
-
-    Route::get('/net-profit-report', [NetProfitController::class, 'index'])->name('net-profit.index');
-
-    Route::get('/reports/order-report', [OrderReportController::class, 'index'])->name('reports.order-report');
+    // Employee Daily Reports
+    Route::post('/daily-reports/{dailyReport}/feedback', [\App\Http\Controllers\EmployeeDailyReportController::class, 'feedback'])
+        ->middleware('permission:daily_reports.feedback')
+        ->name('daily-reports.feedback');
+    Route::resource('daily-reports', \App\Http\Controllers\EmployeeDailyReportController::class)
+        ->parameters(['daily-reports' => 'dailyReport'])
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:daily_reports.manage');
+    Route::resource('daily-reports', \App\Http\Controllers\EmployeeDailyReportController::class)
+        ->parameters(['daily-reports' => 'dailyReport'])
+        ->only(['index', 'show'])
+        ->middleware('permission:daily_reports.view,daily_reports.manage,daily_reports.feedback');
 
     // Worklogs
-    Route::resource('worklogs', \App\Http\Controllers\WorklogController::class)->only(['index', 'store', 'destroy']);
+    Route::patch('/worklogs/{worklog}/approve', [\App\Http\Controllers\WorklogController::class, 'approve'])
+        ->middleware('permission:work_logs.approve')
+        ->name('worklogs.approve');
+    Route::resource('worklogs', \App\Http\Controllers\WorklogController::class)
+        ->only(['index', 'store', 'destroy'])
+        ->middleware('permission:work_logs.create,work_logs.approve');
 
-    // Admin & Project Manager Only: Approvals & Payouts (SRS Section 43)
-    Route::middleware('role:admin,project_manager')->group(function () {
-        Route::patch('/video-billings/{videoBilling}/approve', [\App\Http\Controllers\VideoBillingController::class, 'approve'])->name('video-billings.approve');
-        Route::patch('/worklogs/{worklog}/approve', [\App\Http\Controllers\WorklogController::class, 'approve'])->name('worklogs.approve');
+    // Payouts
+    Route::middleware('permission:payouts.manage')->group(function () {
         Route::get('/payouts/pending-ajax/{employee}', [\App\Http\Controllers\EmployeePayoutController::class, 'getEmployeePendingAjax'])->name('payouts.pending-ajax');
         Route::resource('payouts', \App\Http\Controllers\EmployeePayoutController::class);
     });
@@ -167,33 +299,73 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     // ==========================================
     // Phase 5: Support & Ticketing System (Internal)
     // ==========================================
-    Route::patch('/support-tickets/{supportTicket}/assign', [\App\Http\Controllers\SupportTicketController::class, 'assign'])->name('support-tickets.assign');
-    Route::patch('/support-tickets/{supportTicket}/status', [\App\Http\Controllers\SupportTicketController::class, 'updateStatus'])->name('support-tickets.status');
-    Route::post('/support-tickets/{supportTicket}/reply', [\App\Http\Controllers\SupportTicketController::class, 'reply'])->name('support-tickets.reply');
-    Route::resource('support-tickets', \App\Http\Controllers\SupportTicketController::class);
+    Route::patch('/support-tickets/{supportTicket}/assign', [\App\Http\Controllers\SupportTicketController::class, 'assign'])
+        ->middleware('permission:tickets.manage')
+        ->name('support-tickets.assign');
+    Route::patch('/support-tickets/{supportTicket}/status', [\App\Http\Controllers\SupportTicketController::class, 'updateStatus'])
+        ->middleware('permission:tickets.manage,tickets.resolve')
+        ->name('support-tickets.status');
+    Route::post('/support-tickets/{supportTicket}/reply', [\App\Http\Controllers\SupportTicketController::class, 'reply'])
+        ->middleware('permission:tickets.resolve,tickets.manage')
+        ->name('support-tickets.reply');
+    Route::resource('support-tickets', \App\Http\Controllers\SupportTicketController::class)
+        ->only(['edit', 'update', 'destroy'])
+        ->middleware('permission:tickets.manage');
+    Route::resource('support-tickets', \App\Http\Controllers\SupportTicketController::class)
+        ->only(['create', 'store', 'index', 'show'])
+        ->middleware('permission:tickets.view,tickets.manage,tickets.resolve');
 
     // ==========================================
     // Phase 6: Accounts, Finance, Renewal & Expenses
     // ==========================================
     // Invoices
-    Route::resource('invoices', \App\Http\Controllers\InvoiceController::class);
+    Route::resource('invoices', \App\Http\Controllers\InvoiceController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:invoices.manage');
+    Route::resource('invoices', \App\Http\Controllers\InvoiceController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:invoices.view,invoices.manage');
 
-    Route::resource('other-incomes', OtherIncomeController::class);
-
-    Route::resource('our-ads', OurAdController::class);
+    // Others Income
+    Route::resource('other-incomes', OtherIncomeController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:other_incomes.manage');
+    Route::resource('other-incomes', OtherIncomeController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:other_incomes.view,other_incomes.manage');
 
     // Client Collections & Money Receipts
-    Route::resource('client-payments', \App\Http\Controllers\ClientPaymentController::class)->except(['edit', 'update']);
+    Route::resource('client-payments', \App\Http\Controllers\ClientPaymentController::class)
+        ->only(['create', 'store'])
+        ->middleware('permission:payments.record');
+    Route::resource('client-payments', \App\Http\Controllers\ClientPaymentController::class)
+        ->only(['destroy'])
+        ->middleware('permission:payments.delete');
+    Route::resource('client-payments', \App\Http\Controllers\ClientPaymentController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:payments.view,payments.record');
 
     // Service Renewals & Recurring Alerts
-    Route::post('/renewals/{renewal}/renew', [\App\Http\Controllers\ServiceRenewalController::class, 'renew'])->name('renewals.renew');
-    Route::resource('renewals', \App\Http\Controllers\ServiceRenewalController::class);
+    Route::middleware('permission:renewals.manage')->group(function () {
+        Route::post('/renewals/{renewal}/renew', [\App\Http\Controllers\ServiceRenewalController::class, 'renew'])->name('renewals.renew');
+        Route::resource('renewals', \App\Http\Controllers\ServiceRenewalController::class);
+    });
 
     // Expenses
-    Route::resource('expenses', \App\Http\Controllers\ExpenseController::class);
+    Route::resource('expenses', \App\Http\Controllers\ExpenseController::class)
+        ->only(['create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('permission:expenses.manage');
+    Route::resource('expenses', \App\Http\Controllers\ExpenseController::class)
+        ->only(['index', 'show'])
+        ->middleware('permission:expenses.view,expenses.manage');
 
-    // Financial Dashboard & Cashflow (SRS Section 43: Admin, PM & Sales Manager)
-    Route::middleware('role:admin,project_manager,sales_manager')->group(function () {
+    // Net Profit Report
+    Route::get('/net-profit-report', [NetProfitController::class, 'index'])
+        ->middleware('permission:net_profit.view')
+        ->name('net-profit.index');
+
+    // Financial Dashboard & Finance Reports
+    Route::middleware('permission:reports.financial')->group(function () {
         Route::get('/finance', [\App\Http\Controllers\FinanceController::class, 'index'])->name('finance.index');
         Route::get('/reports/finance', [\App\Http\Controllers\ReportController::class, 'finance'])->name('reports.finance');
     });
@@ -201,19 +373,30 @@ Route::middleware(['auth', 'verified', 'staff'])->group(function () {
     // ==========================================
     // Phase 7: Business Intelligence & Reports
     // ==========================================
-    Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
-    Route::get('/reports/sales', [\App\Http\Controllers\ReportController::class, 'sales'])->name('reports.sales');
-    Route::get('/reports/production', [\App\Http\Controllers\ReportController::class, 'production'])->name('reports.production');
-    Route::get('/reports/support', [\App\Http\Controllers\ReportController::class, 'support'])->name('reports.support');
-    Route::get('/reports/export/{type}', [\App\Http\Controllers\ReportController::class, 'export'])->name('reports.export');
-
+    Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])
+        ->middleware('permission:reports.view')
+        ->name('reports.index');
+    Route::get('/reports/sales', [\App\Http\Controllers\ReportController::class, 'sales'])
+        ->middleware('permission:reports.sales,reports.view')
+        ->name('reports.sales');
+    Route::get('/reports/production', [\App\Http\Controllers\ReportController::class, 'production'])
+        ->middleware('permission:reports.production,reports.view')
+        ->name('reports.production');
+    Route::get('/reports/support', [\App\Http\Controllers\ReportController::class, 'support'])
+        ->middleware('permission:reports.support,reports.view')
+        ->name('reports.support');
+    Route::get('/reports/export/{type}', [\App\Http\Controllers\ReportController::class, 'export'])
+        ->middleware('permission:reports.export,reports.view')
+        ->name('reports.export');
 
     // ==========================================
     // Phase 8: Notifications
     // ==========================================
-    Route::get('/notifications', [\App\Http\Controllers\AutomationController::class, 'notifications'])->name('notifications.index');
-    Route::patch('/notifications/{notification}/read', [\App\Http\Controllers\AutomationController::class, 'markAsRead'])->name('notifications.read');
-    Route::post('/notifications/read-all', [\App\Http\Controllers\AutomationController::class, 'markAllAsRead'])->name('notifications.read-all');
+    Route::middleware('permission:notifications.view')->group(function () {
+        Route::get('/notifications', [\App\Http\Controllers\AutomationController::class, 'notifications'])->name('notifications.index');
+        Route::patch('/notifications/{notification}/read', [\App\Http\Controllers\AutomationController::class, 'markAsRead'])->name('notifications.read');
+        Route::post('/notifications/read-all', [\App\Http\Controllers\AutomationController::class, 'markAllAsRead'])->name('notifications.read-all');
+    });
 });
 
 // ==========================================

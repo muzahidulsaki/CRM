@@ -1,3 +1,7 @@
+@php
+    $navUser = Auth::user();
+    $navUser?->loadMissing('role.permissions');
+@endphp
 <!-- Navigation Menu Groups with Collapsible Accordion Dropdowns -->
 <nav class="flex flex-1 flex-col gap-y-4" x-data="{
     crmOpen: {{ request()->routeIs('leads.*') || request()->routeIs('quotations.*') || request()->routeIs('customers.*') ? 'true' : 'true' }},
@@ -11,6 +15,7 @@
     <ul role="list" class="flex flex-1 flex-col gap-y-4">
 
         <!-- Group 1: Main Dashboard -->
+        @if ($navUser?->hasPermission('dashboard.view'))
         <li>
             <div
                 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2 flex items-center justify-between">
@@ -31,8 +36,10 @@
                 </li>
             </ul>
         </li>
+        @endif
 
         <!-- Group 2: CRM & Sales (Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['leads.view', 'leads.create', 'leads.edit']))
         <li>
             <button type="button" @click="crmOpen = !crmOpen"
                 class="w-full text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -99,8 +106,10 @@
                 </li> --}}
             </ul>
         </li>
+        @endif
 
         <!-- Group 3: Operations & Projects (Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['orders.view', 'orders.create', 'orders.edit', 'orders.report', 'our_ads.view', 'our_ads.manage']))
         <li>
             <button type="button" @click="opsOpen = !opsOpen"
                 class="w-full text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -116,6 +125,7 @@
                 x-transition:leave="transition ease-in duration-100"
                 x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1"
                 role="list" class="space-y-1">
+                @if ($navUser?->hasAnyPermission(['orders.view', 'orders.create', 'orders.edit']))
                 <li>
                     <a href="{{ route('orders.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('orders.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -129,8 +139,10 @@
                             class="font-bold {{ request()->routeIs('orders.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Client Orders') }}</span>
                     </a>
                 </li>
+                @endif
 
                 <!-- Order Report (Matrix) Menu -->
+                @if ($navUser?->hasPermission('orders.report'))
                 <li>
                     <a href="{{ route('reports.order-report') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('reports.order-report') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -146,6 +158,7 @@
                         </span>
                     </a>
                 </li>
+                @endif
 
                 {{-- <li>
                     <a href="{{ route('ads-reports.index') }}"
@@ -160,6 +173,7 @@
                         <span>{{ __('Client Ads Reports') }}</span>
                     </a>
                 </li> --}}
+                @if ($navUser?->hasAnyPermission(['our_ads.view', 'our_ads.manage']))
                 <li>
                     <a href="{{ route('our-ads.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('our-ads.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -173,6 +187,7 @@
                             class="font-bold {{ request()->routeIs('our-ads.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Our Ads Report') }}</span>
                     </a>
                 </li>
+                @endif
                 {{-- <li>
                     <a href="{{ route('projects.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('projects.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -208,8 +223,10 @@
                 </li> --}}
             </ul>
         </li>
+        @endif
 
         <!-- Group 4: Creative & Team Management (Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['daily_reports.view', 'daily_reports.manage', 'daily_reports.feedback', 'video_editors.view', 'video_editors.manage', 'video_editor_ledger.view', 'video_editor_ledger.payment']))
         <li>
             <button type="button" @click="teamOpen = !teamOpen"
                 class="w-full text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -271,6 +288,7 @@
                 </li> --}}
 
                 <!-- Employee Daily Reports Menu (Highlighted Yellow) -->
+                @if ($navUser?->hasAnyPermission(['daily_reports.view', 'daily_reports.manage', 'daily_reports.feedback']))
                 <li>
                     <a href="{{ route('daily-reports.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('daily-reports.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 hover:text-yellow-300 ' }}">
@@ -287,8 +305,10 @@
                         </span>
                     </a>
                 </li>
+                @endif
 
                 <!-- 1. Video Editors Menu -->
+                @if ($navUser?->hasAnyPermission(['video_editors.view', 'video_editors.manage']))
                 <li>
                     <a href="{{ route('video-editors.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('video-editors.index') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -302,8 +322,10 @@
                             class="font-bold {{ request()->routeIs('video-editors.index') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Video Editors') }}</span>
                     </a>
                 </li>
+                @endif
 
                 <!-- 2. Video Editor Ledger Menu -->
+                @if ($navUser?->hasAnyPermission(['video_editor_ledger.view', 'video_editor_ledger.payment']))
                 <li>
                     <a href="{{ route('video-editors.ledgers.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('video-editors.ledgers.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -317,6 +339,7 @@
                             class="font-bold {{ request()->routeIs('video-editors.ledgers.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Video Editor Ledger') }}</span>
                     </a>
                 </li>
+                @endif
 
 
                 {{-- @if (Auth::user()->isAdmin() || Auth::user()->hasRole('project_manager'))
@@ -334,8 +357,10 @@
                 @endif --}}
             </ul>
         </li>
+        @endif
 
         <!-- Group 5: Accounting & Finance (Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['net_profit.view', 'payments.view', 'payments.record', 'other_incomes.view', 'other_incomes.manage', 'expenses.view', 'expenses.manage']))
         <li>
             <button type="button" @click="financeOpen = !financeOpen"
                 class="w-full text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -376,6 +401,7 @@
               
               
                 <!-- Net Profit Report Menu (Matching Total Collection & Expenses) -->
+                @if ($navUser?->hasPermission('net_profit.view'))
                 <li>
                     <a href="{{ route('net-profit.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('net-profit.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -393,8 +419,10 @@
                         </span>
                     </a>
                 </li>
+                @endif
 
                 <!-- Total Collection Menu (Matching Video Editors & Daily Reports) -->
+                @if ($navUser?->hasAnyPermission(['payments.view', 'payments.record']))
                 <li>
                     <a href="{{ route('client-payments.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('client-payments.*') ? 'bg-yellow-500 text-slate-900 shadow-sm font-bold' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -412,8 +440,10 @@
                         </span>
                     </a>
                 </li>
+                @endif
 
-   <li>
+                @if ($navUser?->hasAnyPermission(['other_incomes.view', 'other_incomes.manage']))
+                <li>
                     <a href="{{ route('other-incomes.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('other-incomes.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
                         <svg style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15 !important;' }}"
@@ -426,6 +456,7 @@
                             class="font-bold {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Others Income') }}</span>
                     </a>
                 </li>
+                @endif
 
                 {{-- <li>
                     <a href="{{ route('renewals.index') }}"
@@ -438,6 +469,7 @@
                         <span>{{ __('Hosting & Service Renewals') }}</span>
                     </a>
                 </li> --}}
+                @if ($navUser?->hasAnyPermission(['expenses.view', 'expenses.manage']))
                 <li>
                     <a href="{{ route('expenses.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('expenses.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
@@ -451,6 +483,7 @@
                             class="font-bold {{ request()->routeIs('expenses.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Total Expenses') }}</span>
                     </a>
                 </li>
+                @endif
                 <!-- Others Income Menu -->
 
 
@@ -472,8 +505,10 @@
                 @endif --}}
             </ul>
         </li>
+        @endif
 
         <!-- Group 6: Support & Helpdesk (Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['tickets.view', 'tickets.manage', 'tickets.resolve']))
         <li>
             <button type="button" @click="supportOpen = !supportOpen"
                 class="w-full text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -520,8 +555,10 @@
                 </li>
             </ul>
         </li>
+        @endif
 
         <!-- Group 7: Reports & Analytics (Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['reports.view', 'reports.sales', 'reports.production']))
         <li>
             <button type="button" @click="reportsOpen = !reportsOpen"
                 class="w-full text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -537,6 +574,7 @@
                 x-transition:leave="transition ease-in duration-100"
                 x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1"
                 role="list" class="space-y-1">
+                @if ($navUser?->hasPermission('reports.view'))
                 <li>
                     <a href="{{ route('reports.index') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('reports.index') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -548,6 +586,8 @@
                         <span>{{ __('Central Business Reports') }}</span>
                     </a>
                 </li>
+                @endif
+                @if ($navUser?->hasAnyPermission(['reports.sales', 'reports.view']))
                 <li>
                     <a href="{{ route('reports.sales') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('reports.sales') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -561,6 +601,8 @@
                         <span>{{ __('Sales Performance') }}</span>
                     </a>
                 </li>
+                @endif
+                @if ($navUser?->hasAnyPermission(['reports.production', 'reports.view']))
                 <li>
                     <a href="{{ route('reports.production') }}"
                         class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('reports.production') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -572,11 +614,13 @@
                         <span>{{ __('Video & Team Production') }}</span>
                     </a>
                 </li>
+                @endif
             </ul>
         </li>
+        @endif
 
-        <!-- Group 8: System Administration (Admin Only, Collapsible) -->
-        @if (Auth::user()->isAdmin())
+        <!-- Group 8: System Administration (Permission Controlled, Collapsible) -->
+        @if ($navUser?->hasAnyPermission(['automation.manage', 'backups.manage', 'users.manage', 'roles.manage', 'settings.manage']))
             <li>
                 <button type="button" @click="adminOpen = !adminOpen"
                     class="w-full text-[10px] font-bold uppercase tracking-wider text-rose-400 px-3 mb-1.5 flex items-center justify-between hover:text-white transition focus:outline-none group">
@@ -593,6 +637,7 @@
                     x-transition:leave="transition ease-in duration-100"
                     x-transition:leave-start="opacity-100 translate-y-0"
                     x-transition:leave-end="opacity-0 -translate-y-1" role="list" class="space-y-1">
+                    @if ($navUser?->hasPermission('automation.manage'))
                     <li>
                         <a href="{{ route('automation.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('automation.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -604,6 +649,8 @@
                             <span>{{ __('Automation & API Tokens') }}</span>
                         </a>
                     </li>
+                    @endif
+                    @if ($navUser?->hasPermission('backups.manage'))
                     <li>
                         <a href="{{ route('backups.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('backups.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -615,6 +662,8 @@
                             <span>{{ __('Database Backups') }}</span>
                         </a>
                     </li>
+                    @endif
+                    @if ($navUser?->hasPermission('users.manage'))
                     <li>
                         <a href="{{ route('users.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('users.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -626,6 +675,8 @@
                             <span>{{ __('User Accounts') }}</span>
                         </a>
                     </li>
+                    @endif
+                    @if ($navUser?->hasPermission('roles.manage'))
                     <li>
                         <a href="{{ route('roles.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('roles.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -637,6 +688,8 @@
                             <span>{{ __('Roles & Permissions (RBAC)') }}</span>
                         </a>
                     </li>
+                    @endif
+                    @if ($navUser?->hasPermission('settings.manage'))
                     <li>
                         <a href="{{ route('settings.index') }}"
                             class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-medium transition {{ request()->routeIs('settings.*') ? 'bg-indigo-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:bg-slate-800/70 hover:text-white' }}">
@@ -650,6 +703,7 @@
                             <span>{{ __('System Settings') }}</span>
                         </a>
                     </li>
+                    @endif
                 </ul>
             </li>
         @endif

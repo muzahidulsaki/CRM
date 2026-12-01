@@ -119,6 +119,21 @@ class User extends Authenticatable
         return $this->role->permissions->contains('slug', $permissionSlug);
     }
 
+    public function hasAnyPermission(string|array $permissions): bool
+    {
+        if ($this->hasRole('admin')) {
+            return true;
+        }
+
+        if (!$this->role) {
+            return false;
+        }
+
+        $slugs = is_array($permissions) ? $permissions : [$permissions];
+
+        return $this->role->permissions->whereIn('slug', $slugs)->isNotEmpty();
+    }
+
     public function isAdmin(): bool
     {
         return $this->hasRole('admin');
