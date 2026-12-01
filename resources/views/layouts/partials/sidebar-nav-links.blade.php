@@ -373,6 +373,26 @@
                         <span>{{ __('Total Collection') }}</span>
                     </a>
                 </li> --}}
+              
+              
+                <!-- Net Profit Report Menu (Matching Total Collection & Expenses) -->
+                <li>
+                    <a href="{{ route('net-profit.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('net-profit.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
+
+                        <svg style="{{ request()->routeIs('net-profit.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('net-profit.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+
+                        <span style="{{ request()->routeIs('net-profit.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('net-profit.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">
+                            {{ __('Net Profit Report') }}
+                        </span>
+                    </a>
+                </li>
 
                 <!-- Total Collection Menu (Matching Video Editors & Daily Reports) -->
                 <li>
@@ -393,23 +413,17 @@
                     </a>
                 </li>
 
-
-                <!-- Net Profit Report Menu (Matching Total Collection & Expenses) -->
-                <li>
-                    <a href="{{ route('net-profit.index') }}"
-                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('net-profit.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-
-                        <svg style="{{ request()->routeIs('net-profit.*') ? '' : 'color: #facc15 !important;' }}"
-                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('net-profit.*') ? 'text-slate-900' : '!text-yellow-400' }}"
+   <li>
+                    <a href="{{ route('other-incomes.index') }}"
+                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('other-incomes.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
+                        <svg style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15 !important;' }}"
+                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : '!text-yellow-400' }}"
                             fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-
-                        <span style="{{ request()->routeIs('net-profit.*') ? '' : 'color: #facc15;' }}"
-                            class="font-bold {{ request()->routeIs('net-profit.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">
-                            {{ __('Net Profit Report') }}
-                        </span>
+                        <span style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15;' }}"
+                            class="font-bold {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Others Income') }}</span>
                     </a>
                 </li>
 
@@ -440,19 +454,7 @@
                 <!-- Others Income Menu -->
 
 
-                <li>
-                    <a href="{{ route('other-incomes.index') }}"
-                        class="group flex items-center gap-x-3 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('other-incomes.*') ? 'bg-yellow-500 text-slate-900 shadow-sm' : 'text-yellow-400 hover:bg-slate-800/70 hover:text-yellow-300' }}">
-                        <svg style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15 !important;' }}"
-                            class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : '!text-yellow-400' }}"
-                            fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span style="{{ request()->routeIs('other-incomes.*') ? '' : 'color: #facc15;' }}"
-                            class="font-bold {{ request()->routeIs('other-incomes.*') ? 'text-slate-900' : 'text-yellow-400 group-hover:text-yellow-300' }}">{{ __('Others Income') }}</span>
-                    </a>
-                </li>
+             
 
 
                 {{-- @if (Auth::user()->isAdmin() || Auth::user()->hasRole(['project_manager', 'sales_manager']))
